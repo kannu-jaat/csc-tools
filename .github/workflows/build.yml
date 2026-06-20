@@ -27,11 +27,16 @@ jobs:
           flutter-version: '3.19.0' 
           channel: 'stable'
 
-      # YEH NAYA JADOO HAI: Jo Android folder banakar uska version theek karega
-      - name: Fix Android Folder & Min SDK
+      # 1. Fresh Android configuration generate karna
+      - name: Generate Android Project
+        run: flutter create --platforms=android .
+
+      # 2. Android ki setting file me directly versions fix karna (Taaki crash na ho)
+      - name: Configure Android SDK Versions
         run: |
-          flutter create --platforms=android .
-          sed -i 's/flutter.minSdkVersion/24/g' android/app/build.gradle
+          echo "flutter.minSdkVersion=24" >> android/local.properties
+          echo "flutter.targetSdkVersion=34" >> android/local.properties
+          echo "flutter.compileSdkVersion=34" >> android/local.properties
 
       - name: Get Dependencies
         run: flutter pub get
