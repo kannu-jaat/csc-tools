@@ -1,36 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<!-- Mirrored from https://smartcsctools.org/whatsapp-image-print.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 17:58:34 GMT -->
 <head>
-    <script async src="../pagead2.googlesyndication.com/pagead/js/fd109.txt?client=ca-pub-6791318178265120"
-     crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WhatsApp Image Print Tool - Document & ID Scanner & Print Tool | Smart Csc Tools</title>
-    <meta name="description" content="Free online Smart ID Scanner & Print Tool for CSC. Scan Aadhar, PAN, Voter ID cards, enhance quality, and print on A4 paper with perfect layout. 100% private & secure.">
-    <meta name="keywords" content="Smart ID Scanner, CSC ID Print Tool, WhatsApp Image Print, Aadhar Card Scanner, PAN Card Scanner, ID Card A4 Print, Document Scanner Online, Smart CSC Tools, ID Card Cropper">
-    <meta name="author" content="Smart CSC Tools">
+    <title>WhatsApp Image Print Tool - Document & ID Scanner & Print Tool | Kannu Jaat Print Portal</title>
+    <meta name="description" content="Free online ID Scanner & Print Tool by Kannu Jaat Print Portal. Scan Aadhar, PAN, Voter ID cards, enhance quality, and print on A4, 4×6 and other paper sizes with perfect layout. 100% private & secure.">
+    <meta name="keywords" content="Kannu Jaat Print Portal, Kannu Jaat, ID Scanner, CSC ID Print Tool, WhatsApp Image Print, Aadhar Card Scanner, PAN Card Scanner, ID Card A4 Print, ID Card 4x6 Print, Document Scanner Online, ID Card Cropper">
+    <meta name="author" content="Kannu Jaat Print Portal">
     <meta name="robots" content="index, follow">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Smart ID Scanner & Print Tool | WhatsApp Image Print">
-    <meta property="og:description" content="Scan, enhance, and print ID cards perfectly on A4 paper. 100% local processing for maximum privacy.">
-    <meta property="og:image" content="whatsapp-image-print.html">
+    <meta property="og:title" content="ID Scanner & Print Tool | Kannu Jaat Print Portal">
+    <meta property="og:description" content="Scan, enhance, and print ID cards perfectly on A4, 4×6 and more paper sizes. 100% local processing for maximum privacy.">
+    <meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="Smart ID Scanner & Print Tool | WhatsApp Image Print">
-    <meta property="twitter:description" content="Scan, enhance, and print ID cards perfectly on A4 paper. 100% local processing for maximum privacy.">
+    <meta property="twitter:title" content="ID Scanner & Print Tool | Kannu Jaat Print Portal">
+    <meta property="twitter:description" content="Scan, enhance, and print ID cards perfectly on A4, 4×6 and more paper sizes. 100% local processing for maximum privacy.">
     
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Smart ID Scanner & Print Tool",
-      "description": "Professional tool for scanning and printing ID cards and documents on A4 paper.",
+      "name": "Kannu Jaat Print Portal - ID Scanner & Print Tool",
+      "description": "Professional tool for scanning and printing ID cards and documents on A4, 4x6 and other paper sizes.",
       "applicationCategory": "UtilityApplication",
       "operatingSystem": "Any",
       "offers": {
@@ -40,46 +36,136 @@
       },
       "author": {
         "@type": "Organization",
-        "name": "Smart CSC Tools"
+        "name": "Kannu Jaat Print Portal"
       }
     }
     </script>
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com/"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- jsPDF -->
-    <script src="../cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script>
-        // Define onOpenCvReady globally before the OpenCV script loads
-        window.onOpenCvReady = function() {
-            console.log("OpenCV.js is ready");
-            if (typeof state !== 'undefined') {
-                state.isCvReady = true;
+    /* ---------------------------------------------------------------------------
+       OpenCV loader
+       - The old code marked the engine "ready" when the .js file finished
+         downloading. The WASM engine starts AFTER that, so the badge said
+         "Ready" while the engine was not usable yet (and `state` could still be
+         undefined) -> "OpenCV engine is still loading" on Start Scanning.
+       - This loader only reports ready when cv.Mat really works, tries several
+         sources, retries automatically when the internet comes back, and lets
+         Start Scanning WAIT for the engine instead of failing.
+       Optional: put a copy of opencv.js next to this page -> it is used first
+       (fastest, works offline).
+       --------------------------------------------------------------------------- */
+    (function () {
+        var SOURCES = [
+            'opencv.js',
+            'https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.10.0-release.1/dist/opencv.js',
+            'https://unpkg.com/@techstark/opencv-js@4.10.0-release.1/dist/opencv.js',
+            'https://docs.opencv.org/4.10.0/opencv.js'
+        ];
+        var DOWNLOAD_TIMEOUT = 120000;  // ms to download one source (slow connections)
+        var INIT_TIMEOUT = 90000;       // ms for the WASM engine to start (slow phones)
+
+        var status = 'loading';         // 'loading' | 'ready' | 'failed'
+        var attempt = 0;
+        var resolveFn = function () {};
+        var BADGE_BASE = 'flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full border ';
+
+        function usable() {
+            var c = window.cv;
+            return !!(c && typeof c.Mat === 'function' && typeof c.imread === 'function');
+        }
+
+        function renderBadge() {
+            var el = document.getElementById('cv-status');
+            if (!el) return;
+            if (status === 'ready') {
+                el.className = BADGE_BASE + 'text-emerald-600 bg-emerald-50 border-emerald-100';
+                el.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4"></i> Engine Ready';
+                el.onclick = null; el.style.cursor = '';
+            } else if (status === 'failed') {
+                el.className = BADGE_BASE + 'text-red-600 bg-red-50 border-red-100';
+                el.innerHTML = '<i data-lucide="refresh-cw" class="w-4 h-4"></i> Engine failed - tap to retry';
+                el.onclick = function () { window.retryOpenCv(); };
+                el.style.cursor = 'pointer';
+            } else {
+                el.className = BADGE_BASE + 'text-amber-600 bg-amber-50 border-amber-100';
+                el.innerHTML = '<span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span></span> Engine Loading';
+                el.onclick = null; el.style.cursor = '';
             }
-            const status = document.getElementById('cv-status');
-            if (status) {
-                status.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4"></i> Engine Ready';
-                status.classList.remove('text-amber-600', 'bg-amber-50');
-                status.classList.add('text-emerald-600', 'bg-emerald-50');
-                if (window.lucide) lucide.createIcons();
+            if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
+        }
+
+        function setStatus(s) { status = s; renderBadge(); }
+
+        function finish(ok) {
+            setStatus(ok ? 'ready' : 'failed');
+            resolveFn(ok);
+        }
+
+        function loadSource(i, myAttempt) {
+            if (myAttempt !== attempt) return;
+            if (i >= SOURCES.length) { finish(false); return; }
+
+            var s = document.createElement('script');
+            var done = false, dlTimer = null, initTimer = null, pollTimer = null, hooked = false;
+
+            function stop() { clearTimeout(dlTimer); clearTimeout(initTimer); clearTimeout(pollTimer); }
+            function fail(reason) {
+                if (done) return;
+                done = true; stop();
+                console.warn('OpenCV source failed (' + SOURCES[i] + '): ' + reason);
+                if (s.parentNode) s.parentNode.removeChild(s);
+                try { window.cv = undefined; } catch (e) {}
+                loadSource(i + 1, myAttempt);
             }
-        };
-    </script>
-    <!-- OpenCV.js (Using a faster CDN) -->
-    <script async src="../cdn.jsdelivr.net/npm/%40techstark/opencv-js%404.10.0-release.1/dist/opencv.js" type="text/javascript" onload="onOpenCvReady();"></script>
-    <script>
-        // Timeout check for local users
-        setTimeout(() => {
-            if (typeof cv === 'undefined' || !window.state || !window.state.isCvReady) {
-                const status = document.getElementById('cv-status');
-                if (status && status.innerText.includes('Loading')) {
-                    status.innerHTML = '<i data-lucide="alert-circle" class="w-4 h-4"></i> Slow Connection...';
-                    console.warn("OpenCV.js is taking longer than expected to load. Please check your internet connection.");
+            function poll() {
+                if (done || myAttempt !== attempt) return;
+                if (usable()) { done = true; stop(); console.log('OpenCV.js is ready (' + SOURCES[i] + ')'); finish(true); return; }
+                var c = window.cv;
+                // Newer builds expose `cv` as a Promise/thenable that resolves to the real module
+                if (c && !hooked && typeof c.then === 'function') {
+                    hooked = true;
+                    try { c.then(function (m) { if (m && typeof m.Mat === 'function') window.cv = m; }, function () {}); } catch (e) {}
                 }
+                pollTimer = setTimeout(poll, 100);
             }
-        }, 10000);
+
+            s.async = true;
+            s.src = SOURCES[i];
+            s.onerror = function () { fail('download failed'); };
+            s.onload = function () {
+                clearTimeout(dlTimer);
+                if (!window.cv) { fail('not an OpenCV file'); return; }
+                initTimer = setTimeout(function () { fail('engine start timed out'); }, INIT_TIMEOUT);
+                poll();
+            };
+            dlTimer = setTimeout(function () { fail('download timed out'); }, DOWNLOAD_TIMEOUT);
+            document.head.appendChild(s);
+        }
+
+        function start() {
+            attempt++;
+            status = 'loading';
+            window.openCvPromise = new Promise(function (resolve) { resolveFn = resolve; });
+            renderBadge();
+            loadSource(0, attempt);
+        }
+
+        window.cvIsReady = function () { return status === 'ready' && usable(); };
+        window.cvStatus = function () { return status; };
+        window.waitForOpenCv = function () { return window.openCvPromise; };
+        window.retryOpenCv = function () { if (status !== 'loading') start(); return window.openCvPromise; };
+
+        document.addEventListener('DOMContentLoaded', renderBadge);
+        window.addEventListener('online', function () { if (status === 'failed') start(); });
+        start();
+    })();
     </script>
+    <style id="print-page-style">@page { size: 210mm 297mm; margin: 0; }</style>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; }
@@ -107,19 +193,23 @@
         .hidden-step { display: none; opacity: 0; transform: translateY(10px); }
         .active-step { display: block; opacity: 1; transform: translateY(0); }
         
+        /* ---- Paper preview (percent-positioned, so preview == print) ---- */
+        #paper-page { position: relative; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        #print-content { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+        .paper-img { position: absolute; display: block; box-sizing: border-box; }
+        .paper-img.with-border { border: 1px solid #94a3b8; }
+        #gap-input::-webkit-outer-spin-button, #gap-input::-webkit-inner-spin-button,
+        #margin-input::-webkit-outer-spin-button, #margin-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        #gap-input, #margin-input { -moz-appearance: textfield; appearance: textfield; background: transparent; }
+
         @media print {
-            @page {
-                size: A4;
-                margin: 0;
+            html, body {
+                background: white !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                height: auto !important;
             }
-            body { 
-                background: white !important; 
-                margin: 0 !important; 
-                padding: 0 !important; 
-            }
-            .no-print {
-                display: none !important;
-            }
+            .no-print { display: none !important; }
             main {
                 padding: 0 !important;
                 margin: 0 !important;
@@ -130,33 +220,44 @@
                 display: block !important;
                 padding: 0 !important;
                 margin: 0 !important;
+                opacity: 1 !important;
+                transform: none !important;
             }
-            #a4-page {
+            #step3-layout { display: block !important; margin: 0 !important; }
+            #preview-wrap {
+                display: block !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                background: none !important;
+                min-height: 0 !important;
+                height: 0 !important;
+                overflow: visible !important;
+            }
+            /* Paper size comes from --paper-w / --paper-h (set by JS) and the dynamic @page rule */
+            #paper-page {
                 position: absolute !important;
                 top: 0 !important;
                 left: 0 !important;
-                width: 210mm !important;
-                height: 297mm !important;
+                width: var(--paper-w) !important;
+                height: calc(var(--paper-h) - 0.3mm) !important;
+                min-width: 0 !important;
                 margin: 0 !important;
                 padding: 0 !important;
                 box-shadow: none !important;
                 transform: none !important;
                 border: none !important;
                 background: white !important;
+                overflow: hidden !important;
+                break-inside: avoid !important;
+                page-break-after: avoid !important;
             }
-            #print-content { 
-                padding: 15mm !important; 
-                display: flex !important;
-                /* Removed flex-direction: column to allow JS classes to work */
-                align-items: center !important;
-                justify-content: center !important;
-                gap: 10mm !important;
-            }
-            #print-content img {
-                display: block !important;
-                box-shadow: none !important;
-                border: none !important;
-            }
+            /* percent positions are measured against the real paper height (so 0 mm margin = true edge) */
+            #print-content { height: var(--paper-h) !important; bottom: auto !important; }
+            .paper-img { box-shadow: none !important; }
+            .paper-img.with-border { border: 0.3mm solid #94a3b8 !important; }
         }
 
         /* Custom Scrollbar */
@@ -198,7 +299,7 @@
                     <i data-lucide="scan" class="text-white w-5 h-5"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg font-extrabold tracking-tight text-slate-800 leading-none">Smart CSC <span class="text-blue-600">Scanner</span></h1>
+                    <h1 class="text-lg font-extrabold tracking-tight text-slate-800 leading-none">Kannu Jaat <span class="text-blue-600">Print Portal</span></h1>
                     <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">WhatsApp Image Print Tool</p>
                 </div>
             </div>
@@ -309,6 +410,10 @@
                 <button id="btn-proceed" disabled class="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-12 py-5 rounded-2xl font-black text-xl shadow-2xl shadow-blue-200 hover:shadow-blue-300 hover:-translate-y-1 active:translate-y-0 disabled:from-slate-300 disabled:to-slate-400 disabled:shadow-none transition-all flex items-center gap-3 mx-auto uppercase tracking-wider">
                     Start Scanning <i data-lucide="arrow-right" class="w-6 h-6"></i>
                 </button>
+                <div id="engine-error" style="display:none" class="max-w-md mx-auto mt-6 bg-red-50 border border-red-100 text-red-600 rounded-2xl px-5 py-4 text-sm font-semibold">
+                    The scanning engine could not be loaded. Please check your internet connection.
+                    <button onclick="retryEngine()" class="mt-3 block mx-auto bg-red-600 text-white px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-red-700 transition-all">Retry</button>
+                </div>
                 <p class="text-slate-400 text-xs font-bold mt-6 flex items-center justify-center gap-2 uppercase tracking-widest">
                     <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i> 100% Secure & Private
                 </p>
@@ -439,7 +544,7 @@
                 <p class="text-slate-500 max-w-xl mx-auto text-lg leading-relaxed">Download your professionally scanned document or print it directly.</p>
             </div>
 
-            <div class="flex flex-col lg:flex-row gap-8">
+            <div id="step3-layout" class="flex flex-col lg:flex-row gap-8">
                 <!-- Sidebar Controls -->
                 <div class="no-print lg:w-80 space-y-6">
                     <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/50 space-y-6">
@@ -455,6 +560,64 @@
                                     <i data-lucide="rectangle-horizontal" class="w-5 h-5"></i> Horizontal
                                 </button>
                             </div>
+                        </div>
+
+                        <div class="pt-6 border-t border-slate-100">
+                            <h3 class="font-black text-slate-800 text-xs uppercase tracking-widest flex items-center gap-2 mb-4">
+                                <i data-lucide="file" class="w-4 h-4 text-blue-500"></i> Paper Size
+                            </h3>
+                            <div class="relative">
+                                <select id="paper-size" onchange="setPaperSize(this.value)" class="w-full appearance-none bg-white border border-slate-200 hover:border-blue-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none rounded-xl pl-4 pr-10 py-3 text-xs font-bold text-slate-700 cursor-pointer transition-all">
+                                    <option value="a4" selected>A4 (210 × 297 mm)</option>
+                                    <option value="4x6">4×6 in (102 × 152 mm)</option>
+                                    <option value="5x7">5×7 in (127 × 178 mm)</option>
+                                    <option value="a3">A3 (297 × 420 mm)</option>
+                                    <option value="a5">A5 (148 × 210 mm)</option>
+                                    <option value="a6">A6 (105 × 148 mm)</option>
+                                    <option value="letter">Letter (216 × 279 mm)</option>
+                                    <option value="legal">Legal (216 × 356 mm)</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 mt-5">
+                                <div>
+                                    <label for="gap-input" class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Gap (mm)</label>
+                                    <div id="gap-box" class="flex items-stretch bg-white border border-slate-200 rounded-xl overflow-hidden transition-all focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100">
+                                        <button type="button" onclick="stepGap(-1)" aria-label="Decrease gap" class="px-3 text-slate-500 hover:bg-slate-50 hover:text-blue-600 font-black text-base leading-none">&minus;</button>
+                                        <input id="gap-input" type="number" inputmode="decimal" min="0" max="100" step="1" value="5" oninput="setGap(this.value)" onchange="commitGap()" class="w-full min-w-0 text-center text-xs font-bold text-slate-700 outline-none py-3">
+                                        <button type="button" onclick="stepGap(1)" aria-label="Increase gap" class="px-3 text-slate-500 hover:bg-slate-50 hover:text-blue-600 font-black text-base leading-none">+</button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="margin-input" class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Margin (mm)</label>
+                                    <div id="margin-box" class="flex items-stretch bg-white border border-slate-200 rounded-xl overflow-hidden transition-all focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100">
+                                        <button type="button" onclick="stepMargin(-1)" aria-label="Decrease margin" class="px-3 text-slate-500 hover:bg-slate-50 hover:text-blue-600 font-black text-base leading-none">&minus;</button>
+                                        <input id="margin-input" type="number" inputmode="decimal" min="0" max="50" step="1" value="5" oninput="setMargin(this.value)" onchange="commitMargin()" class="w-full min-w-0 text-center text-xs font-bold text-slate-700 outline-none py-3">
+                                        <button type="button" onclick="stepMargin(1)" aria-label="Increase margin" class="px-3 text-slate-500 hover:bg-slate-50 hover:text-blue-600 font-black text-base leading-none">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                    <label for="position-select" class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Position</label>
+                                    <div class="relative">
+                                        <select id="position-select" onchange="setPosition(this.value)" class="w-full appearance-none bg-white border border-slate-200 hover:border-blue-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none rounded-xl pl-3 pr-8 py-3 text-xs font-bold text-slate-700 cursor-pointer transition-all">
+                                            <option value="center" selected>Center</option>
+                                            <option value="top">Top Center</option>
+                                            <option value="bottom">Bottom Center</option>
+                                            <option value="left">Middle Left</option>
+                                            <option value="right">Middle Right</option>
+                                            <option value="top-left">Top Left</option>
+                                            <option value="top-right">Top Right</option>
+                                            <option value="bottom-left">Bottom Left</option>
+                                            <option value="bottom-right">Bottom Right</option>
+                                        </select>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    </div>
+                            </div>
+                            <p id="gap-note" class="text-[10px] font-bold text-slate-400 mt-3 leading-relaxed"></p>
+                            <p id="margin-note" class="text-[10px] font-bold text-slate-400 mt-1 leading-relaxed"></p>
+                            <p id="paper-note" class="text-[10px] font-bold text-slate-400 mt-1 leading-relaxed"></p>
                         </div>
 
                         <div class="space-y-4 pt-6 border-t border-slate-100">
@@ -499,10 +662,10 @@
                 </div>
 
                 <!-- Print Preview Area -->
-                <div class="flex-1 bg-slate-200 p-8 rounded-[40px] overflow-auto flex justify-center min-h-[600px] border-8 border-white shadow-inner">
-                    <div id="a4-page" class="bg-white shadow-2xl origin-top transition-transform" style="width: 595px; height: 842px; min-width: 595px;">
+                <div id="preview-wrap" class="flex-1 bg-slate-200 p-8 rounded-[40px] overflow-auto flex justify-center min-h-[600px] border-8 border-white shadow-inner">
+                    <div id="paper-page" class="bg-white shadow-2xl origin-top flex-shrink-0" style="width: 595px; height: 842px; min-width: 595px;">
                         <!-- Print content will be rendered here -->
-                        <div id="print-content" class="w-full h-full p-10 flex flex-col items-center gap-10">
+                        <div id="print-content">
                             <!-- ID Cards will be injected here -->
                         </div>
                     </div>
@@ -515,7 +678,7 @@
     <!-- How to Use Section -->
     <section class="no-print max-w-7xl mx-auto px-6 py-20 border-t border-slate-200">
         <div class="text-center mb-16">
-            <h2 class="text-3xl font-bold text-slate-900 mb-4">How to Use Smart ID Scanner</h2>
+            <h2 class="text-3xl font-bold text-slate-900 mb-4">How to Use Kannu Jaat Print Portal</h2>
             <p class="text-slate-500 max-w-2xl mx-auto">Follow these simple steps to scan and prepare your ID cards or documents for printing in high quality.</p>
         </div>
 
@@ -538,7 +701,7 @@
             <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
                 <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center font-bold text-xl mb-6">4</div>
                 <h3 class="font-bold text-lg mb-3">Print or Save</h3>
-                <p class="text-slate-500 text-sm leading-relaxed">Download as high-res JPG, PDF, or print directly on A4 paper with perfect layout.</p>
+                <p class="text-slate-500 text-sm leading-relaxed">Download as high-res JPG, PDF, or print directly on your chosen paper size (A4, 4×6 and more) with perfect layout.</p>
             </div>
         </div>
     </section>
@@ -548,7 +711,7 @@
         <div class="max-w-4xl mx-auto">
             <div class="text-center mb-16">
                 <h2 class="text-3xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
-                <p class="text-slate-500">Everything you need to know about our Smart ID Scanner tool.</p>
+                <p class="text-slate-500">Everything you need to know about Kannu Jaat Print Portal.</p>
             </div>
 
             <div class="space-y-4">
@@ -580,7 +743,7 @@
                     <div class="bg-blue-600 p-2 rounded-lg">
                         <i data-lucide="scan" class="text-white w-5 h-5"></i>
                     </div>
-                    <span class="text-lg font-bold tracking-tight text-slate-800">Smart CSC Tools</span>
+                    <span class="text-lg font-bold tracking-tight text-slate-800">Kannu Jaat Print Portal</span>
                 </div>
                 <div class="flex items-center gap-2 text-slate-400">
                     <i data-lucide="shield-check" class="w-5 h-5"></i>
@@ -594,7 +757,7 @@
                 </div>
             </div>
             <div class="border-t border-slate-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-slate-400 text-sm">© 2026 <a href="index.html" class="text-blue-600 font-bold">smartcsctools.org</a>. All rights reserved.</p>
+                <p class="text-slate-400 text-sm">© 2026 <a href="index.html" class="text-blue-600 font-bold">Kannu Jaat Print Portal</a>. All rights reserved.</p>
                 <div class="flex gap-4">
                     <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:text-blue-600 transition-colors cursor-pointer">
                         <i data-lucide="facebook" class="w-4 h-4"></i>
@@ -643,9 +806,13 @@
             sharpness: 0,
             rotation: 0,
             layout: 'vertical',
+            paper: 'a4',
+            gap: 5,                 // mm between ID front and back
+            margin: 5,              // mm from the paper edge (0 = borderless)
+            position: 'center',     // where the cards sit on the paper
             zoom: 1.0,
             highQuality: false,
-            isCvReady: false,
+            get isCvReady() { return window.cvIsReady(); },   // true only when OpenCV is really usable
             processedMat: null // Cache for the enhanced preview
         };
 
@@ -776,14 +943,43 @@
         setupUpload('front');
         setupUpload('back');
 
-        document.getElementById('btn-proceed').onclick = () => {
-            if (!state.isCvReady) {
-                alert("OpenCV engine is still loading. Please wait a moment.");
-                return;
+        document.getElementById('btn-proceed').onclick = async () => {
+            const btn = document.getElementById('btn-proceed');
+            hideEngineError();
+
+            if (!window.cvIsReady()) {
+                // Last attempt failed (e.g. internet was down)? Try again right now.
+                if (window.cvStatus() === 'failed') window.retryOpenCv();
+                // Do not fail: wait for the engine, then continue automatically
+                const original = btn.innerHTML;
+                btn.disabled = true;
+                btn.innerHTML = '<svg class="animate-spin w-6 h-6" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" opacity=".25"></circle><path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path></svg> Loading engine...';
+                const ok = await window.waitForOpenCv();
+                btn.innerHTML = original;
+                if (window.lucide) lucide.createIcons();
+                checkProceed();
+                if (!ok || !window.cvIsReady()) {
+                    showEngineError();
+                    return;
+                }
             }
             goToStep(2);
             startScanning('front');
         };
+
+        function showEngineError() {
+            const box = document.getElementById('engine-error');
+            if (box) box.style.display = 'block';
+        }
+        function hideEngineError() {
+            const box = document.getElementById('engine-error');
+            if (box) box.style.display = 'none';
+        }
+        function retryEngine() {
+            hideEngineError();
+            window.retryOpenCv();
+            document.getElementById('btn-proceed').click();
+        }
 
         // --- STEP 2: SCAN & ADJUST LOGIC ---
 
@@ -811,7 +1007,7 @@
             
             // Auto-detect edges after a short delay to ensure canvas is ready
             setTimeout(() => {
-                autoDetectEdges();
+                try { autoDetectEdges(); } catch (e) { console.warn('Auto-detect skipped:', e); }
             }, 300);
         }
 
@@ -1252,7 +1448,7 @@
             state.highQuality = document.getElementById('toggle-quality').checked;
             
             // Show loading state
-            const previewArea = document.getElementById('a4-page');
+            const previewArea = document.getElementById('paper-page');
             previewArea.style.opacity = '0.5';
             previewArea.style.pointerEvents = 'none';
 
@@ -1419,6 +1615,98 @@
 
         // --- STEP 3: PRINT LAYOUT LOGIC ---
 
+        // Paper sizes in millimetres (portrait: width x height)
+        const PAPER_SIZES = {
+            'a4':     { label: 'A4',                 w: 210,   h: 297   },
+            '4x6':    { label: '4×6 in',             w: 101.6, h: 152.4 },
+            '5x7':    { label: '5×7 in',             w: 127,   h: 177.8 },
+            'a3':     { label: 'A3',                 w: 297,   h: 420   },
+            'a5':     { label: 'A5',                 w: 148,   h: 210   },
+            'a6':     { label: 'A6',                 w: 105,   h: 148   },
+            'letter': { label: 'Letter (8.5×11 in)', w: 215.9, h: 279.4 },
+            'legal':  { label: 'Legal (8.5×14 in)',  w: 215.9, h: 355.6 }
+        };
+        const CARD_W_MM = 85.6;            // real ID card size
+        const CARD_H_MM = 53.98;
+        const DOC_ASPECT = 1754 / 1240;    // scanned document height / width
+        const BORDER_MM = 0.3;
+        const PREVIEW_MAX_W = 595;         // preview box (px) the paper is fitted into
+        const PREVIEW_MAX_H = 842;
+
+        // Where the cards sit on the paper: [horizontal, vertical]
+        const POSITIONS = {
+            'center':       ['center', 'middle'],
+            'top':          ['center', 'top'],
+            'bottom':       ['center', 'bottom'],
+            'left':         ['left',   'middle'],
+            'right':        ['right',  'middle'],
+            'top-left':     ['left',   'top'],
+            'top-right':    ['right',  'top'],
+            'bottom-left':  ['left',   'bottom'],
+            'bottom-right': ['right',  'bottom']
+        };
+
+        // One layout used by preview, print, PDF and JPG -> what you see is what you get.
+        // Returns every image rectangle in millimetres on the selected paper.
+        function computeLayout() {
+            const paper = PAPER_SIZES[state.paper] || PAPER_SIZES.a4;
+            const shortSide = Math.min(paper.w, paper.h);
+            const maxMargin = Math.min(50, Math.max(0, Math.floor(shortSide / 2 - 10)));
+            const mWanted = parseFloat(state.margin);
+            const margin = Math.min(maxMargin, Math.max(0, isNaN(mWanted) ? 5 : mWanted));
+            const availW = paper.w - margin * 2;
+            const availH = paper.h - margin * 2;
+            const isDoc = state.mode === 'document';
+            const vertical = state.layout === 'vertical';
+
+            // Largest gap that still keeps cards at real size (null = cards must shrink anyway)
+            let maxGap = null;
+            if (!isDoc) {
+                const m = vertical ? availH - CARD_H_MM * 2 : availW - CARD_W_MM * 2;
+                if (m >= 0) maxGap = m;
+            }
+            const wanted = Math.max(0, Number(state.gap) || 0);
+            const gap = maxGap === null ? wanted : Math.min(wanted, maxGap);
+
+            let blocks, blockW, blockH;
+            if (isDoc) {
+                blockW = availW;
+                blockH = availW * DOC_ASPECT;
+                blocks = [{ side: 'front', x: 0, y: 0, w: blockW, h: blockH }];
+            } else if (vertical) {
+                blockW = CARD_W_MM;
+                blockH = CARD_H_MM * 2 + gap;
+                blocks = [
+                    { side: 'front', x: 0, y: 0,                w: CARD_W_MM, h: CARD_H_MM },
+                    { side: 'back',  x: 0, y: CARD_H_MM + gap,  w: CARD_W_MM, h: CARD_H_MM }
+                ];
+            } else {
+                blockW = CARD_W_MM * 2 + gap;
+                blockH = CARD_H_MM;
+                blocks = [
+                    { side: 'front', x: 0,                 y: 0, w: CARD_W_MM, h: CARD_H_MM },
+                    { side: 'back',  x: CARD_W_MM + gap,   y: 0, w: CARD_W_MM, h: CARD_H_MM }
+                ];
+            }
+
+            // Real size when it fits; shrink only if the paper is too small
+            const scale = Math.min(1, availW / blockW, availH / blockH);
+            const bw = blockW * scale, bh = blockH * scale;
+
+            const [ph, pv] = POSITIONS[state.position] || POSITIONS.center;
+            const offX = ph === 'left' ? margin : ph === 'right' ? paper.w - margin - bw : (paper.w - bw) / 2;
+            const offY = pv === 'top'  ? margin : pv === 'bottom' ? paper.h - margin - bh : (paper.h - bh) / 2;
+
+            const rects = blocks.map(b => ({
+                side: b.side,
+                x: offX + b.x * scale,
+                y: offY + b.y * scale,
+                w: b.w * scale,
+                h: b.h * scale
+            }));
+            return { paper, rects, scale, gap, maxGap, margin, maxMargin };
+        }
+
         function setLayout(mode) {
             state.layout = mode;
             document.querySelectorAll('.layout-btn').forEach(btn => {
@@ -1431,43 +1719,170 @@
             updatePrintPreview();
         }
 
+        function setPaperSize(key) {
+            if (!PAPER_SIZES[key]) key = 'a4';
+            state.paper = key;
+            const sel = document.getElementById('paper-size');
+            if (sel && sel.value !== key) sel.value = key;
+            savePrefs();
+            updatePrintPreview();
+        }
+
+        // ---- Gap / Position controls ----
+        function setGap(v) {
+            const n = parseFloat(v);
+            if (isNaN(n)) return;
+            state.gap = Math.min(100, Math.max(0, n));
+            savePrefs();
+            updatePrintPreview();
+        }
+
+        // Show the value that is really used (e.g. when it was larger than the paper allows)
+        function commitGap() {
+            const input = document.getElementById('gap-input');
+            const eff = computeLayout().gap;
+            state.gap = Math.round(eff * 10) / 10;
+            input.value = state.gap;
+            savePrefs();
+            updatePrintPreview();
+        }
+
+        function stepGap(d) {
+            const input = document.getElementById('gap-input');
+            const cur = parseFloat(input.value);
+            input.value = Math.max(0, (isNaN(cur) ? state.gap : cur) + d);
+            setGap(input.value);
+            commitGap();
+        }
+
+        function setMargin(v) {
+            const n = parseFloat(v);
+            if (isNaN(n)) return;
+            state.margin = Math.min(50, Math.max(0, n));
+            savePrefs();
+            updatePrintPreview();
+        }
+
+        // Show the margin that is really used (clamped to what the paper allows)
+        function commitMargin() {
+            const input = document.getElementById('margin-input');
+            state.margin = Math.round(computeLayout().margin * 10) / 10;
+            input.value = state.margin;
+            savePrefs();
+            updatePrintPreview();
+        }
+
+        function stepMargin(d) {
+            const input = document.getElementById('margin-input');
+            const cur = parseFloat(input.value);
+            input.value = Math.max(0, (isNaN(cur) ? state.margin : cur) + d);
+            setMargin(input.value);
+            commitMargin();
+        }
+
+        function setPosition(key) {
+            if (!POSITIONS[key]) key = 'center';
+            state.position = key;
+            const sel = document.getElementById('position-select');
+            if (sel && sel.value !== key) sel.value = key;
+            savePrefs();
+            updatePrintPreview();
+        }
+
+        // Remember paper / gap / position (the page reloads on "Scan New Document")
+        const PREF_KEY = 'kannuJaatPrintPortalPrefs';
+        function savePrefs() {
+            try {
+                localStorage.setItem(PREF_KEY, JSON.stringify({ paper: state.paper, gap: state.gap, margin: state.margin, position: state.position }));
+            } catch (e) { /* storage not available - ignore */ }
+        }
+        function loadPrefs() {
+            try {
+                const p = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
+                if (p) {
+                    if (PAPER_SIZES[p.paper]) state.paper = p.paper;
+                    if (typeof p.gap === 'number' && p.gap >= 0 && p.gap <= 100) state.gap = p.gap;
+                    if (typeof p.margin === 'number' && p.margin >= 0 && p.margin <= 50) state.margin = p.margin;
+                    if (POSITIONS[p.position]) state.position = p.position;
+                }
+            } catch (e) { /* ignore */ }
+            document.getElementById('paper-size').value = state.paper;
+            document.getElementById('gap-input').value = state.gap;
+            document.getElementById('margin-input').value = state.margin;
+            document.getElementById('position-select').value = state.position;
+        }
+
+        function fmtMm(n) { return Number(n.toFixed(1)); }
+
         function updatePrintPreview() {
+            const page = document.getElementById('paper-page');
             const container = document.getElementById('print-content');
             const showBorder = document.getElementById('toggle-border').checked;
+            const { paper, rects, scale, maxGap, margin, maxMargin } = computeLayout();
+
+            // Preview shows the selected paper with its real proportions
+            const pxPerMm = Math.min(PREVIEW_MAX_W / paper.w, PREVIEW_MAX_H / paper.h);
+            const pw = Math.round(paper.w * pxPerMm);
+            const ph = Math.round(paper.h * pxPerMm);
+            page.style.width = pw + 'px';
+            page.style.minWidth = pw + 'px';
+            page.style.height = ph + 'px';
+
+            // Same paper size for the print dialog (@page) and print CSS
+            page.style.setProperty('--paper-w', paper.w + 'mm');
+            page.style.setProperty('--paper-h', paper.h + 'mm');
+            document.getElementById('print-page-style').textContent =
+                `@page { size: ${paper.w}mm ${paper.h}mm; margin: 0; }`;
+
             container.innerHTML = '';
-            
-            // Adjust layout classes
-            const isVertical = state.layout === 'vertical';
-            const isDocument = state.mode === 'document';
-            
-            // Use flex-nowrap for horizontal to force side-by-side preview
-            container.className = `w-full h-full p-4 md:p-10 flex ${isVertical ? 'flex-col' : 'flex-row flex-nowrap'} items-center justify-center gap-4 md:gap-8`;
-
-            const sides = isDocument ? ['front'] : ['front', 'back'];
-
-            sides.forEach(side => {
-                if (state.scanned[side]) {
-                    const img = document.createElement('img');
-                    img.src = state.scanned[side];
-                    
-                    if (isDocument) {
-                        // Document fills more of the page
-                        img.style.width = '85%';
-                        img.style.maxWidth = '500px';
-                    } else {
-                        if (isVertical) {
-                            img.style.width = '70%';
-                            img.style.maxWidth = '320px';
-                        } else {
-                            img.style.width = '45%';
-                            img.style.maxWidth = '260px';
-                        }
-                    }
-                    
-                    img.className = `shadow-md transition-all ${showBorder ? 'border-2 border-slate-400' : 'border-0'}`;
-                    container.appendChild(img);
-                }
+            rects.forEach(r => {
+                if (!state.scanned[r.side]) return;
+                const img = document.createElement('img');
+                img.src = state.scanned[r.side];
+                img.alt = r.side === 'front' ? 'Front side' : 'Back side';
+                img.className = 'paper-img' + (showBorder ? ' with-border' : '');
+                img.style.left   = (r.x / paper.w * 100) + '%';
+                img.style.top    = (r.y / paper.h * 100) + '%';
+                img.style.width  = (r.w / paper.w * 100) + '%';
+                img.style.height = (r.h / paper.h * 100) + '%';
+                container.appendChild(img);
             });
+
+            // Gap box: only meaningful for ID front/back
+            const gapInput = document.getElementById('gap-input');
+            const gapNote = document.getElementById('gap-note');
+            const isDoc = state.mode === 'document';
+            gapInput.disabled = isDoc;
+            document.getElementById('gap-box').style.opacity = isDoc ? '0.5' : '1';
+            gapInput.max = maxGap === null ? 100 : Math.floor(Math.min(100, maxGap));
+            gapNote.textContent = isDoc
+                ? 'Gap is used only for ID Card front/back.'
+                : (maxGap === null
+                    ? 'Gap shrinks together with the cards on this paper.'
+                    : `Gap between front & back (max ${Math.floor(Math.min(100, maxGap))} mm on this paper).`);
+
+            const marginInput = document.getElementById('margin-input');
+            marginInput.max = maxMargin;
+            const marginNote = document.getElementById('margin-note');
+            marginNote.textContent = margin === 0
+                ? 'Margin 0 = borderless. Turn on "Borderless" in your printer settings (Margins: None, Scale: 100%).'
+                : `Space kept from the paper edge (max ${maxMargin} mm). Use 0 for borderless printing.`;
+            marginNote.className = 'text-[10px] font-bold ' + (margin === 0 ? 'text-emerald-600' : 'text-slate-400') + ' mt-1 leading-relaxed';
+
+            const note = document.getElementById('paper-note');
+            if (note) {
+                const what = state.mode === 'document' ? 'Document' : 'Cards';
+                const size = `${paper.label} · ${fmtMm(paper.w)} × ${fmtMm(paper.h)} mm`;
+                if (scale < 0.995) {
+                    note.textContent = `${size} — ${what} scaled to ${Math.round(scale * 100)}% to fit this paper.` + (state.mode === 'idcard' && state.layout === 'horizontal' ? ' Vertical layout keeps actual size.' : '');
+                    note.className = 'text-[10px] font-bold text-amber-600 mt-2 leading-relaxed';
+                } else {
+                    note.textContent = state.mode === 'document'
+                        ? `${size} — Document fitted to the page.`
+                        : `${size} — Cards print at actual size (85.6 × 54 mm).`;
+                    note.className = 'text-[10px] font-bold text-slate-400 mt-2 leading-relaxed';
+                }
+            }
         }
 
         // --- OUTPUT FEATURES ---
@@ -1481,73 +1896,43 @@
             });
         }
 
+        function scanReady() {
+            return !!state.scanned.front && (state.mode === 'document' || !!state.scanned.back);
+        }
+
         async function downloadJPG() {
-            if (!state.scanned.front || (state.mode === 'idcard' && !state.scanned.back)) {
+            if (!scanReady()) {
                 alert("Please complete scanning first.");
                 return;
             }
 
             try {
+                const { paper, rects } = computeLayout();
+                const mm2px = 300 / 25.4;   // 300 DPI
+
                 const printCanvas = document.createElement('canvas');
-                const ctx = printCanvas.getContext('2d');
-                
-                // A4 at 300 DPI: 2480 x 3508
-                printCanvas.width = 2480;
-                printCanvas.height = 3508;
-                
-                ctx.fillStyle = 'white';
-                ctx.fillRect(0, 0, printCanvas.width, printCanvas.height);
+                const pctx = printCanvas.getContext('2d');
+                printCanvas.width = Math.round(paper.w * mm2px);
+                printCanvas.height = Math.round(paper.h * mm2px);
+
+                pctx.fillStyle = 'white';
+                pctx.fillRect(0, 0, printCanvas.width, printCanvas.height);
 
                 const showBorder = document.getElementById('toggle-border').checked;
-                const margin = 200;
-                const gap = 150;
+                const lw = Math.max(2, BORDER_MM * mm2px);
+                pctx.strokeStyle = '#94a3b8';
+                pctx.lineWidth = lw;
 
-                const frontImg = await loadImage(state.scanned.front);
-                ctx.strokeStyle = '#94a3b8'; // slate-400
-                ctx.lineWidth = 4;
-
-                if (state.mode === 'document') {
-                    // Document Layout (Centered and Large)
-                    const docW = 1800; // Large enough for A4
-                    const docH = (docW * frontImg.height) / frontImg.width;
-                    const x = (printCanvas.width - docW) / 2;
-                    const y = (printCanvas.height - docH) / 2;
-                    
-                    ctx.drawImage(frontImg, x, y, docW, docH);
-                    if (showBorder) ctx.strokeRect(x, y, docW, docH);
-                } else {
-                    // ID Card Layout
-                    const cardW = 1012; // 85.6mm at 300 DPI
-                    const cardH = 638;  // 53.98mm at 300 DPI
-                    const backImg = await loadImage(state.scanned.back);
-
-                    if (state.layout === 'vertical') {
-                        let x = (printCanvas.width - cardW) / 2;
-                        let y = margin;
-
-                        ctx.drawImage(frontImg, x, y, cardW, cardH);
-                        if (showBorder) ctx.strokeRect(x, y, cardW, cardH);
-                        
-                        y += cardH + gap;
-                        ctx.drawImage(backImg, x, y, cardW, cardH);
-                        if (showBorder) ctx.strokeRect(x, y, cardW, cardH);
-                    } else {
-                        // Horizontal (Side by Side)
-                        let totalW = (cardW * 2) + gap;
-                        let x = (printCanvas.width - totalW) / 2;
-                        let y = margin;
-
-                        ctx.drawImage(frontImg, x, y, cardW, cardH);
-                        if (showBorder) ctx.strokeRect(x, y, cardW, cardH);
-                        
-                        x += cardW + gap;
-                        ctx.drawImage(backImg, x, y, cardW, cardH);
-                        if (showBorder) ctx.strokeRect(x, y, cardW, cardH);
-                    }
+                for (const r of rects) {
+                    if (!state.scanned[r.side]) continue;
+                    const img = await loadImage(state.scanned[r.side]);
+                    const x = r.x * mm2px, y = r.y * mm2px, w = r.w * mm2px, h = r.h * mm2px;
+                    pctx.drawImage(img, x, y, w, h);
+                    if (showBorder) pctx.strokeRect(x + lw / 2, y + lw / 2, w - lw, h - lw);
                 }
 
                 const link = document.createElement('a');
-                link.download = `Scanned_${state.mode}.jpg`;
+                link.download = `Scanned_${state.mode}_${state.paper}.jpg`;
                 link.href = printCanvas.toDataURL('image/jpeg', 0.9);
                 link.click();
             } catch (error) {
@@ -1557,53 +1942,28 @@
         }
 
         async function downloadPDF() {
+            if (!scanReady()) {
+                alert("Please complete scanning first.");
+                return;
+            }
             const { jsPDF } = window.jspdf;
-            const doc = new jsPDF('p', 'mm', 'a4');
+            const { paper, rects } = computeLayout();
+            const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: [paper.w, paper.h] });
             const showBorder = document.getElementById('toggle-border').checked;
 
-            if (state.mode === 'document') {
-                const docW = 170; // mm
-                const img = await loadImage(state.scanned.front);
-                const docH = (docW * img.height) / img.width;
-                const x = (210 - docW) / 2;
-                const y = (297 - docH) / 2;
-                
-                doc.addImage(state.scanned.front, 'JPEG', x, y, docW, docH);
-                if (showBorder) doc.rect(x, y, docW, docH);
-            } else {
-                const cardW = 85.6;
-                const cardH = 53.98;
-                const margin = 20;
+            doc.setDrawColor(148, 163, 184);
+            doc.setLineWidth(BORDER_MM);
+            rects.forEach(r => {
+                if (!state.scanned[r.side]) return;
+                doc.addImage(state.scanned[r.side], 'JPEG', r.x, r.y, r.w, r.h);
+                if (showBorder) doc.rect(r.x + BORDER_MM / 2, r.y + BORDER_MM / 2, r.w - BORDER_MM, r.h - BORDER_MM);
+            });
 
-                let x = (210 - cardW) / 2;
-                let y = margin;
-
-                if (state.layout === 'vertical') {
-                    doc.addImage(state.scanned.front, 'JPEG', x, y, cardW, cardH);
-                    if (showBorder) doc.rect(x, y, cardW, cardH);
-
-                    y += cardH + 10;
-                    doc.addImage(state.scanned.back, 'JPEG', x, y, cardW, cardH);
-                    if (showBorder) doc.rect(x, y, cardW, cardH);
-                } else {
-                    // Horizontal layout in PDF
-                    x = (210 - (cardW * 2 + 10)) / 2;
-                    y = margin;
-                    
-                    doc.addImage(state.scanned.front, 'JPEG', x, y, cardW, cardH);
-                    if (showBorder) doc.rect(x, y, cardW, cardH);
-
-                    x += cardW + 10;
-                    doc.addImage(state.scanned.back, 'JPEG', x, y, cardW, cardH);
-                    if (showBorder) doc.rect(x, y, cardW, cardH);
-                }
-            }
-
-            doc.save(`Scanned_${state.mode}.pdf`);
+            doc.save(`Scanned_${state.mode}_${state.paper}.pdf`);
         }
 
         function triggerPrint() {
-            // Ensure the preview is updated before printing
+            // Ensure preview + @page size match the selected paper before printing
             updatePrintPreview();
             setTimeout(() => {
                 window.print();
@@ -1651,9 +2011,9 @@
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+
+        loadPrefs();
     </script>
 </body>
-
-<!-- Mirrored from https://smartcsctools.org/whatsapp-image-print.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 17:58:35 GMT -->
 </html>
 
