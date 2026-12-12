@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from https://smartcsctools.org/affidavit-format.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 18:01:52 GMT -->
+<head>
+    <script async src="../pagead2.googlesyndication.com/pagead/js/fd109.txt?client=ca-pub-6791318178265120"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Affidavit Format Generator - Stamp Paper Format| Smart CSC Tools</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Professional Affidavit Generator for Name Change, Address Change, DOB Correction, Marriage, and more. Create notary-ready affidavits on stamp paper. Free & secure tool by Smart CSC Tools.">
+    <meta name="keywords" content="affidavit generator, stamp paper, notary, legal document, name change affidavit, address change affidavit, csc affidavit, smart csctools">
+    <meta name="author" content="Smart CSC Tools">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="affidavit-format-generator.html">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="CSC Affidavit Generator - Professional Stamp Paper Tool">
+    <meta property="og:description" content="Create professional affidavits online. Free, secure, and easy to use.">
+    <meta property="og:url" content="affidavit-format-generator.html">
+    <meta property="og:type" content="website">
+    
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <link rel="stylesheet" href="../cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        
+        @media print {
+            body * { visibility: hidden; }
+            .affidavit-print-area, .affidavit-print-area * { visibility: visible; }
+            .affidavit-print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 0.5in;
+                background: white;
+            }
+            .no-print, .no-print *, .stamp-image-container { display: none !important; }
+            @page { size: A4; margin: 0.5in; }
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow-y: auto;
+            height: calc(100vh - 140px);
+            position: sticky;
+            top: 80px;
+        }
+        
+        .preview-container {
+            background: #f3f4f6;
+            border-radius: 12px;
+            padding: 20px;
+            height: calc(100vh - 140px);
+            position: sticky;
+            top: 80px;
+            overflow-y: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        
+        .a4-paper {
+            background: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        @media (max-width: 1024px) {
+            .a4-paper { max-width: 100%; min-height: auto; }
+            .form-container, .preview-container {
+                height: auto;
+                min-height: 500px;
+                position: relative;
+                top: 0;
+            }
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+            border: 2px solid #e5e7eb;
+        }
+        .form-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            outline: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4); }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4); }
+        
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 4px;
+            border-radius: 5px;
+            background: #e5e7eb;
+            outline: none;
+        }
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        
+        .stamp-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .stamp-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .stamp-card.active { border-color: #3b82f6; background: #eff6ff; transform: scale(1.02); }
+        
+        .toast {
+            animation: slideInRight 0.3s ease, fadeOut 0.3s ease 2.7s;
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        
+        .affidavit-content { line-height: 1.6; font-size: 11pt; text-align: justify; }
+        .affidavit-content h1 { font-size: 16pt; font-weight: bold; text-align: center; margin-bottom: 15px; }
+        .signature-line { border-top: 1px solid #000; width: 200px; margin-top: 40px; padding-top: 8px; }
+        
+        .faq-item {
+            transition: all 0.3s ease;
+        }
+        .faq-item:hover {
+            background: #f8fafc;
+        }
+        
+        @media (max-width: 1280px) { .affidavit-content { font-size: 10pt; } }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100">
+    
+    <!-- Back to Home Button -->
+    <a href="index.html" class="fixed top-4 left-4 z-50 no-print bg-white hover:bg-gray-100 text-gray-800 px-4 py-2 rounded-lg shadow-md flex items-center gap-2 transition-all duration-300 hover:shadow-lg">
+        <i class="fas fa-home text-blue-600"></i>
+        <span class="text-sm font-medium">Back to Home</span>
+    </a>
+    
+    <!-- Header Section -->
+    <div class="bg-white shadow-sm sticky top-0 z-40 no-print">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex flex-wrap justify-between items-center gap-3">
+                <div class="flex items-center gap-2 ml-12 sm:ml-0">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-file-signature text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-gray-800">Affidavit Format Generator</h1>
+                        <p class="text-xs text-gray-500 hidden sm:block">Professional Stamp Paper | A4 Size Preview</p>
+                    </div>
+                </div>
+                
+                <div class="flex gap-2">
+                    <div class="flex bg-gray-100 rounded-lg p-1">
+                        <button onclick="setLanguage('english')" id="lang-en" class="px-3 py-1 rounded-lg text-xs font-medium transition-all bg-blue-600 text-white">EN</button>
+                        <button onclick="setLanguage('hindi')" id="lang-hi" class="px-3 py-1 rounded-lg text-xs font-medium transition-all text-gray-600">हिंदी</button>
+                    </div>
+                    <button onclick="downloadPDF()" class="btn-primary text-white px-3 py-1.5 rounded-lg flex items-center gap-1 text-sm">
+                        <i class="fas fa-download text-xs"></i> PDF
+                    </button>
+                    <button onclick="printAffidavit()" class="bg-gray-600 hover:bg-gray-700 text-white px-3 py-1.5 rounded-lg flex items-center gap-1 text-sm">
+                        <i class="fas fa-print text-xs"></i> Print
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="container mx-auto px-4 py-4">
+        <div class="flex flex-col lg:flex-row gap-6">
+            
+            <!-- LEFT SIDE - Form Section -->
+            <div class="lg:w-2/5">
+                <div class="form-container p-5">
+                    <h2 class="text-lg font-bold mb-4 text-gray-800 flex items-center gap-2 sticky top-0 bg-white pb-2">
+                        <i class="fas fa-edit text-blue-600 text-sm"></i>
+                        Affidavit Details
+                    </h2>
+                    
+                    <!-- Stamp Paper Selection -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-semibold text-gray-700 mb-2">Select Stamp Paper Value</label>
+                        <div class="grid grid-cols-4 gap-2">
+                            <div onclick="selectStamp('10')" id="stamp-10" class="stamp-card bg-gradient-to-br from-green-50 to-emerald-100 rounded-lg p-2 text-center">
+                                <i class="fas fa-stamp text-green-600 text-lg"></i>
+                                <p class="text-sm font-bold text-green-800">₹10</p>
+                            </div>
+                            <div onclick="selectStamp('20')" id="stamp-20" class="stamp-card bg-gradient-to-br from-blue-50 to-indigo-100 rounded-lg p-2 text-center">
+                                <i class="fas fa-stamp text-blue-600 text-lg"></i>
+                                <p class="text-sm font-bold text-blue-800">₹20</p>
+                            </div>
+                            <div onclick="selectStamp('50')" id="stamp-50" class="stamp-card bg-gradient-to-br from-purple-50 to-pink-100 rounded-lg p-2 text-center">
+                                <i class="fas fa-stamp text-purple-600 text-lg"></i>
+                                <p class="text-sm font-bold text-purple-800">₹50</p>
+                            </div>
+                            <div onclick="selectStamp('100')" id="stamp-100" class="stamp-card bg-gradient-to-br from-amber-50 to-yellow-100 rounded-lg p-2 text-center">
+                                <i class="fas fa-stamp text-amber-600 text-lg"></i>
+                                <p class="text-sm font-bold text-amber-800">₹100</p>
+                            </div>
+                        </div>
+                        <div class="mt-3 flex gap-2">
+                            <button onclick="document.getElementById('customStampUpload').click()" class="flex-1 text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 rounded-lg transition">
+                                <i class="fas fa-upload"></i> Upload Custom
+                            </button>
+                            <button onclick="removeStamp()" class="flex-1 text-xs text-red-600 hover:text-red-700 py-2 rounded-lg transition">
+                                <i class="fas fa-times-circle"></i> Remove
+                            </button>
+                        </div>
+                        <input type="file" id="customStampUpload" accept="image/*" class="hidden" onchange="uploadCustomStamp()">
+                    </div>
+                    
+                    <!-- Stamp Top Space Control -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">
+                            Stamp Top Space: <span id="stampTopValue">1.0</span> inches
+                        </label>
+                        <input type="range" id="stampTopSpace" class="slider" min="0.5" max="3" step="0.1" value="1.0" oninput="adjustStampTopSpace()">
+                    </div>
+                    
+                    <!-- Affidavit Type Selection -->
+                    <div class="mb-3">
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Select Affidavit Type</label>
+                        <select id="affidavitType" onchange="changeAffidavitType()" class="form-input w-full rounded-lg p-2 text-sm bg-gray-50">
+                            <option value="name_change">📝 Name Change Affidavit</option>
+                            <option value="address_change">🏠 Address Change Affidavit</option>
+                            <option value="dob_correction">🎂 DOB Correction Affidavit</option>
+                            <option value="education_correction">🎓 Education Certificate Correction</option>
+                            <option value="passport_correction">🛂 Passport Details Correction</option>
+                            <option value="marriage">💍 Marriage Affidavit</option>
+                            <option value="general">📄 General Affidavit</option>
+                            <option value="custom">✨ Custom Affidavit</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Form Fields -->
+                    <div class="space-y-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Name of Deponent</label>
+                            <input type="text" id="deponentName" oninput="updatePreview()" class="form-input w-full rounded-lg p-2 text-sm" placeholder="Enter full name">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Father / Husband Name</label>
+                            <input type="text" id="fatherName" oninput="updatePreview()" class="form-input w-full rounded-lg p-2 text-sm" placeholder="Father's or Husband's name">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Mother Name</label>
+                            <input type="text" id="motherName" oninput="updatePreview()" class="form-input w-full rounded-lg p-2 text-sm" placeholder="Mother's name">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Full Address</label>
+                            <textarea id="address" rows="2" oninput="updatePreview()" class="form-input w-full rounded-lg p-2 text-sm" placeholder="Complete postal address"></textarea>
+                        </div>
+                        <div id="incorrectInfoGroup" style="display: none;">
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Incorrect Information</label>
+                            <textarea id="incorrectInfo" rows="1" oninput="updatePreview()" class="form-input w-full rounded-lg p-2 text-sm" placeholder="Enter incorrect information"></textarea>
+                        </div>
+                        <div id="correctInfoGroup" style="display: none;">
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Correct Information</label>
+                            <textarea id="correctInfo" rows="1" oninput="updatePreview()" class="form-input w-full rounded-lg p-2 text-sm" placeholder="Enter correct information"></textarea>
+                        </div>
+                        
+                        <!-- Verified Place Field -->
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Verified at (Place/City)</label>
+                            <input type="text" id="verifiedPlace" oninput="updatePreview()" class="form-input w-full rounded-lg p-2 text-sm" placeholder="e.g., New Delhi, Mumbai, Lucknow">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Additional Notes</label>
+                            <textarea id="additionalNotes" rows="2" oninput="updatePreview()" class="form-input w-full rounded-lg p-2 text-sm" placeholder="Any additional information"></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="mt-4 grid grid-cols-2 gap-2 sticky bottom-0 bg-white pt-2">
+                        <button onclick="autoFillExample()" class="btn-secondary text-white px-3 py-2 rounded-lg flex items-center justify-center gap-1 text-sm">
+                            <i class="fas fa-magic text-xs"></i> Auto Fill
+                        </button>
+                        <button onclick="resetForm()" class="bg-gray-200 text-gray-700 px-3 py-2 rounded-lg hover:bg-gray-300 flex items-center justify-center gap-1 text-sm">
+                            <i class="fas fa-undo-alt text-xs"></i> Reset
+                        </button>
+                    </div>
+                    
+                    <div class="mt-3 p-2 bg-blue-50 rounded-lg">
+                        <div class="flex gap-1 text-xs text-blue-800">
+                            <i class="fas fa-shield-alt text-xs mt-0.5"></i>
+                            <span>Stamp visible in preview only | Not in PDF/Print</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- RIGHT SIDE - A4 Paper Preview -->
+            <div class="lg:w-3/5">
+                <div class="preview-container">
+                    <div class="a4-paper">
+                        <div id="affidavitContent" class="bg-white" style="min-height: 297mm;">
+                            <div id="stampImageContainer" class="stamp-image-container no-print" style="display: none;">
+                                <img id="stampPaperImage" class="stamp-bg-image" alt="Stamp Paper">
+                            </div>
+                            <div id="stampSpaceDiv" style="height: 0px;"></div>
+                            <div id="affidavitTextContainer" class="p-6">
+                                <div id="affidavitText" class="affidavit-content"></div>
+                            </div>
+                            <div class="text-center pb-4 text-gray-400 text-xs no-print">
+                                Generated by Smart CSC Tools - Affidavit Format Generator
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- How to Use Section -->
+    <div class="container mx-auto px-4 py-8 no-print">
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 flex items-center gap-3">
+                <i class="fas fa-info-circle text-blue-600 text-2xl"></i>
+                How to Use This Affidavit Generator
+            </h2>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-2xl font-bold text-blue-600">1</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">Select Stamp Paper</h3>
+                    <p class="text-sm text-gray-600">Choose stamp value (₹10/₹20/₹50/₹100) or upload custom stamp image</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-2xl font-bold text-blue-600">2</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">Choose Affidavit Type</h3>
+                    <p class="text-sm text-gray-600">Select from 8+ affidavit types including name change, address change, etc.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-2xl font-bold text-blue-600">3</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">Fill Your Details</h3>
+                    <p class="text-sm text-gray-600">Enter personal information, address, and verification place</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-2xl font-bold text-blue-600">4</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">Download or Print</h3>
+                    <p class="text-sm text-gray-600">Get PDF or print directly for notary attestation</p>
+                </div>
+            </div>
+            
+            <div class="mt-6 p-4 bg-amber-50 rounded-lg border border-amber-200">
+                <div class="flex gap-3">
+                    <i class="fas fa-gavel text-amber-600 text-xl"></i>
+                    <div>
+                        <p class="text-sm text-amber-800 font-semibold">Legal Note:</p>
+                        <p class="text-xs text-amber-700">This tool generates affidavit format for reference. Please get it notarized from a licensed notary public or oath commissioner on actual stamp paper as per your state's regulations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- FAQ Section with Schema -->
+    <div class="container mx-auto px-4 py-8 no-print">
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 flex items-center gap-3">
+                <i class="fas fa-question-circle text-blue-600 text-2xl"></i>
+                Frequently Asked Questions (FAQs)
+            </h2>
+            
+            <div class="space-y-4">
+                <div class="faq-item border rounded-lg p-4">
+                    <h3 class="font-semibold text-lg mb-2">What is an affidavit and when is it needed?</h3>
+                    <p class="text-gray-600 text-sm">An affidavit is a written sworn statement of fact voluntarily made by an affiant under an oath. It is needed for name change, address proof, date of birth correction, marriage registration, passport applications, and various legal proceedings.</p>
+                </div>
+                
+                <div class="faq-item border rounded-lg p-4">
+                    <h3 class="font-semibold text-lg mb-2">Is this affidavit generator free to use?</h3>
+                    <p class="text-gray-600 text-sm">Yes, this tool is completely free to use. You can generate unlimited affidavits without any charges. No registration or login required.</p>
+                </div>
+                
+                <div class="faq-item border rounded-lg p-4">
+                    <h3 class="font-semibold text-lg mb-2">Do I need stamp paper for affidavit?</h3>
+                    <p class="text-gray-600 text-sm">Yes, affidavits typically require non-judicial stamp paper of appropriate value (₹10, ₹20, ₹50, or ₹100 depending on state). This tool helps you visualize the stamp paper in preview, but you must purchase actual stamp paper from licensed vendors.</p>
+                </div>
+                
+                <div class="faq-item border rounded-lg p-4">
+                    <h3 class="font-semibold text-lg mb-2">Can I upload my own stamp paper image?</h3>
+                    <p class="text-gray-600 text-sm">Yes, you can upload your own stamp paper image using the "Upload Custom" button. The image will appear in preview only and not in the final PDF or print.</p>
+                </div>
+                
+                <div class="faq-item border rounded-lg p-4">
+                    <h3 class="font-semibold text-lg mb-2">Is the generated affidavit legally valid?</h3>
+                    <p class="text-gray-600 text-sm">The format generated is legally correct. However, for it to be legally valid, you must print it on actual stamp paper and get it notarized/attested by a notary public or oath commissioner.</p>
+                </div>
+                
+                <div class="faq-item border rounded-lg p-4">
+                    <h3 class="font-semibold text-lg mb-2">What is the stamp paper value required for affidavit?</h3>
+                    <p class="text-gray-600 text-sm">Stamp paper value varies by state. Generally, ₹10 stamp paper is sufficient for most affidavits. Some states require ₹20, ₹50, or ₹100. Check your local state stamp act for exact requirements.</p>
+                </div>
+                
+                <div class="faq-item border rounded-lg p-4">
+                    <h3 class="font-semibold text-lg mb-2">Can I use this affidavit for court purposes?</h3>
+                    <p class="text-gray-600 text-sm">This affidavit format is suitable for general legal purposes like name change, address proof, etc. For court-specific affidavits, consult a legal professional.</p>
+                </div>
+                
+                <div class="faq-item border rounded-lg p-4">
+                    <h3 class="font-semibold text-lg mb-2">Is my data stored or shared?</h3>
+                    <p class="text-gray-600 text-sm">No, this tool is 100% client-side. Your data never leaves your browser. No information is stored on our servers or shared with any third party.</p>
+                </div>
+            </div>
+            
+            <!-- FAQ Schema -->
+            <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "What is an affidavit and when is it needed?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "An affidavit is a written sworn statement of fact voluntarily made by an affiant under an oath. It is needed for name change, address proof, date of birth correction, marriage registration, passport applications, and various legal proceedings."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Is this affidavit generator free to use?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes, this tool is completely free to use. You can generate unlimited affidavits without any charges."
+                        }
+                    }
+                ]
+            }
+            </script>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 mt-8 no-print">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-between gap-8">
+                <div>
+                    <h3 class="font-bold text-lg mb-3">Smart CSC Tools</h3>
+                    <p class="text-sm text-gray-400">India’s No.1 Free Platform for CSC VLEs – All Documents, PDF Tools, ID Card Tools & Online Utilities.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                        <li><a href="privacy.html" class="hover:text-white transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3">Other Tools</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Marriage Bio Data</a></li>
+                        <li><a href="#" class="hover:text-white transition">Wedding Invitation</a></li>
+                        <li><a href="#" class="hover:text-white transition">Legal Document Maker</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3">Contact</h4>
+                    <p class="text-sm text-gray-400">Email: support@smartcsctools.org</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-6 text-center text-sm text-gray-500">
+                <p>&copy; 2026 Smart CSC Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <div id="toast" class="fixed bottom-5 right-5 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg hidden z-50 text-sm">
+        <i class="fas fa-check-circle mr-2"></i>
+        <span id="toastMessage"></span>
+    </div>
+    
+    <script>
+        const stampImages = {
+            '10': 'https://smartcsctools.org/images/stamp-10.jpg',
+            '20': 'https://smartcsctools.org/images/stamp-20.jpg',
+            '50': 'https://smartcsctools.org/images/stamp-50.jpg',
+            '100': 'https://smartcsctools.org/images/stamp-100.jpg'
+        };
+        
+        let customStampData = null;
+        let currentLanguage = 'english';
+        let currentAffidavitType = 'name_change';
+        let currentStampValue = null;
+        
+        // Complete Affidavit Templates with proper legal format
+        const templates = {
+            english: {
+                name_change: {
+                    title: "AFFIDAVIT FOR NAME CHANGE",
+                    body: "I, {name}, son/daughter/wife of {father}, resident of {address}, do hereby solemnly affirm and state on oath as under:\n\n1. That my original name as recorded in my educational certificates and other documents is {incorrect}.\n\n2. That I wish to change my name from {incorrect} to {correct} for personal and professional reasons.\n\n3. That I have relinquished all rights and claims associated with my previous name {incorrect}.\n\n4. That I have published a public notice regarding this name change in the leading newspapers, namely '[Newspaper Name]' and '[Newspaper Name]'.\n\n5. That I shall use the name {correct} for all future purposes and dealings.\n\n6. That I have no intention to defraud or deceive anyone through this name change.\n\nI, the above named deponent, do hereby verify that the contents of this affidavit are true and correct to the best of my knowledge and belief. No part of it is false and nothing material has been concealed therefrom."
+                },
+                address_change: {
+                    title: "AFFIDAVIT FOR ADDRESS CHANGE",
+                    body: "I, {name}, son/daughter/wife of {father}, do hereby solemnly affirm and declare as under:\n\n1. That my previous residential address was {incorrect}.\n\n2. That I have permanently shifted to my current address: {address}.\n\n3. That I am residing at the said address since [Date of shifting].\n\n4. That I am making this affidavit for the purpose of updating my address in various official records including Aadhaar, Voter ID, Passport, Bank Accounts, etc.\n\n5. That I have valid address proof documents for my current address.\n\nI, the above named deponent, do hereby verify that the contents of this affidavit are true and correct to the best of my knowledge and belief. No part of it is false and nothing material has been concealed therefrom."
+                },
+                dob_correction: {
+                    title: "AFFIDAVIT FOR DATE OF BIRTH CORRECTION",
+                    body: "I, {name}, son/daughter/wife of {father}, resident of {address}, do hereby solemnly affirm and declare as under:\n\n1. That my correct date of birth is {correct}.\n\n2. That due to a clerical/typographical error, my date of birth has been incorrectly recorded as {incorrect} in certain documents.\n\n3. That I possess valid documentary evidence supporting my correct date of birth, including Birth Certificate/School Leaving Certificate/Passport.\n\n4. That I request the concerned authorities to correct my date of birth from {incorrect} to {correct} in all official records.\n\n5. That I am making this affidavit to support my application for date of birth correction.\n\nI, the above named deponent, do hereby verify that the contents of this affidavit are true and correct to the best of my knowledge and belief. No part of it is false and nothing material has been concealed therefrom."
+                },
+                education_correction: {
+                    title: "AFFIDAVIT FOR EDUCATION CERTIFICATE CORRECTION",
+                    body: "I, {name}, son/daughter/wife of {father}, resident of {address}, do hereby solemnly affirm and declare as under:\n\n1. That I possess an educational certificate from [Board/University Name] wherein an error has occurred.\n\n2. That the certificate incorrectly shows: {incorrect}.\n\n3. That the correct information should be: {correct}.\n\n4. That this error occurred due to administrative/clerical mistake at the time of issuance.\n\n5. That I request the concerned educational board/university to make the necessary correction in my certificate.\n\nI, the above named deponent, do hereby verify that the contents of this affidavit are true and correct to the best of my knowledge and belief. No part of it is false and nothing material has been concealed therefrom."
+                },
+                passport_correction: {
+                    title: "AFFIDAVIT FOR PASSPORT DETAILS CORRECTION",
+                    body: "I, {name}, son/daughter/wife of {father}, resident of {address}, do hereby solemnly affirm and declare as under:\n\n1. That I am the holder of Passport Number [Passport Number] issued from [Passport Office].\n\n2. That there is an error in my passport regarding: {incorrect}.\n\n3. That the correct information that should be reflected is: {correct}.\n\n4. That I request the Passport Office to make the necessary correction in my passport.\n\nI, the above named deponent, do hereby verify that the contents of this affidavit are true and correct to the best of my knowledge and belief. No part of it is false and nothing material has been concealed therefrom."
+                },
+                marriage: {
+                    title: "MARRIAGE AFFIDAVIT",
+                    body: "I, {name}, son/daughter/wife of {father}, resident of {address}, do hereby solemnly affirm and declare as under:\n\n1. That I am legally married to {correct} (Spouse Name).\n\n2. That our marriage was solemnized on [Date of Marriage] as per [Hindu/Muslim/Christian/Special Marriage Act] rites and customs.\n\n3. That both parties are of legal age and consenting to this marriage.\n\n4. That there is no legal impediment to this marriage.\n\n5. That neither party has any spouse living at the time of marriage.\n\n6. That we are living together as husband and wife since the date of marriage.\n\nI, the above named deponent, do hereby verify that the contents of this affidavit are true and correct to the best of my knowledge and belief. No part of it is false and nothing material has been concealed therefrom."
+                },
+                general: {
+                    title: "GENERAL AFFIDAVIT",
+                    body: "I, {name}, son/daughter/wife of {father}, resident of {address}, do hereby solemnly affirm and declare as under:\n\n{additional}\n\nI, the above named deponent, do hereby verify that the contents of this affidavit are true and correct to the best of my knowledge and belief. No part of it is false and nothing material has been concealed therefrom."
+                },
+                custom: {
+                    title: "CUSTOM AFFIDAVIT",
+                    body: "I, {name}, son/daughter/wife of {father}, resident of {address}, do hereby solemnly affirm and declare as under:\n\n{additional}\n\nI, the above named deponent, do hereby verify that the contents of this affidavit are true and correct to the best of my knowledge and belief. No part of it is false and nothing material has been concealed therefrom."
+                }
+            },
+            hindi: {
+                name_change: {
+                    title: "नाम परिवर्तन हलफनामा",
+                    body: "मैं, {name}, पुत्र/पुत्री/पत्नी {father}, निवासी {address}, शपथपूर्वक घोषित करता/करती हूं कि:\n\n1. कि मेरे शैक्षिक प्रमाण पत्रों एवं अन्य दस्तावेजों में मेरा मूल नाम {incorrect} दर्ज है।\n\n2. कि मैं व्यक्तिगत एवं व्यावसायिक कारणों से अपना नाम {incorrect} से बदलकर {correct} करना चाहता/चाहती हूं।\n\n3. कि मैंने प्रमुख समाचार पत्रों में इस नाम परिवर्तन की सूचना प्रकाशित करवा दी है।\n\n4. कि मैं भविष्य के सभी कार्यों में {correct} नाम का ही प्रयोग करूंगा/करूंगी।\n\n5. कि इस नाम परिवर्तन से किसी को कोई हानि नहीं होगी।\n\nमैं उपरोक्त घोषणा करता/करती हूं कि यह हलफनामा मेरी जानकारी और विश्वास के अनुसार सत्य एवं सही है।"
+                },
+                address_change: {
+                    title: "पता परिवर्तन हलफनामा",
+                    body: "मैं, {name}, पुत्र/पुत्री/पत्नी {father}, निवासी {address}, शपथपूर्वक घोषित करता/करती हूं कि:\n\n1. कि मेरा पिछला पता {incorrect} था।\n\n2. कि मैं स्थायी रूप से अपने वर्तमान पते {address} पर आ गया/गई हूं।\n\n3. कि मैं आधार, वोटर आईडी, पासपोर्ट, बैंक खातों में पता अद्यतन करने हेतु यह हलफनामा दे रहा/रही हूं।\n\nमैं उपरोक्त घोषणा करता/करती हूं कि यह हलफनामा मेरी जानकारी और विश्वास के अनुसार सत्य एवं सही है।"
+                },
+                dob_correction: {
+                    title: "जन्म तिथि सुधार हलफनामा",
+                    body: "मैं, {name}, पुत्र/पुत्री/पत्नी {father}, निवासी {address}, शपथपूर्वक घोषित करता/करती हूं कि:\n\n1. कि मेरी सही जन्म तिथि {correct} है।\n\n2. कि कुछ दस्तावेजों में त्रुटिवश मेरी जन्म तिथि {incorrect} दर्ज हो गई है।\n\n3. कि मेरे पास अपनी सही जन्म तिथि के प्रमाण हैं।\n\nमैं उपरोक्त घोषणा करता/करती हूं कि यह हलफनामा मेरी जानकारी और विश्वास के अनुसार सत्य एवं सही है।"
+                },
+                education_correction: {
+                    title: "शैक्षिक प्रमाण पत्र सुधार हलफनामा",
+                    body: "मैं, {name}, पुत्र/पुत्री/पत्नी {father}, निवासी {address}, शपथपूर्वक घोषित करता/करती हूं कि:\n\n1. कि मेरे शैक्षिक प्रमाण पत्र में त्रुटि है: {incorrect}।\n\n2. कि सही जानकारी {correct} होनी चाहिए।\n\n3. कि यह त्रुटि प्रशासनिक/लेखन संबंधी गलती के कारण हुई है।\n\nमैं उपरोक्त घोषणा करता/करती हूं कि यह हलफनामा मेरी जानकारी और विश्वास के अनुसार सत्य एवं सही है।"
+                },
+                passport_correction: {
+                    title: "पासपोर्ट विवरण सुधार हलफनामा",
+                    body: "मैं, {name}, पुत्र/पुत्री/पत्नी {father}, निवासी {address}, शपथपूर्वक घोषित करता/करती हूं कि:\n\n1. कि मेरे पासपोर्ट में {incorrect} में त्रुटि है।\n\n2. कि सही जानकारी {correct} है।\n\n3. कि मैं पासपोर्ट कार्यालय से सुधार का अनुरोध करता/करती हूं।\n\nमैं उपरोक्त घोषणा करता/करती हूं कि यह हलफनामा मेरी जानकारी और विश्वास के अनुसार सत्य एवं सही है।"
+                },
+                marriage: {
+                    title: "विवाह हलफनामा",
+                    body: "मैं, {name}, पुत्र/पुत्री/पत्नी {father}, निवासी {address}, शपथपूर्वक घोषित करता/करती हूं कि:\n\n1. कि मेरा विवाह {correct} से [तिथि] को हुआ है।\n\n2. कि दोनों पक्ष विधिक आयु के हैं।\n\n3. कि इस विवाह में कोई विधिक बाधा नहीं है।\n\n4. कि विवाह के समय दोनों पक्ष अविवाहित थे।\n\nमैं उपरोक्त घोषणा करता/करती हूं कि यह हलफनामा मेरी जानकारी और विश्वास के अनुसार सत्य एवं सही है।"
+                },
+                general: {
+                    title: "सामान्य हलफनामा",
+                    body: "मैं, {name}, पुत्र/पुत्री/पत्नी {father}, निवासी {address}, शपथपूर्वक घोषित करता/करती हूं कि:\n\n{additional}\n\nमैं उपरोक्त घोषणा करता/करती हूं कि यह हलफनामा मेरी जानकारी और विश्वास के अनुसार सत्य एवं सही है।"
+                },
+                custom: {
+                    title: "कस्टम हलफनामा",
+                    body: "मैं, {name}, पुत्र/पुत्री/पत्नी {father}, निवासी {address}, शपथपूर्वक घोषित करता/करती हूं कि:\n\n{additional}\n\nमैं उपरोक्त घोषणा करता/करती हूं कि यह हलफनामा मेरी जानकारी और विश्वास के अनुसार सत्य एवं सही है।"
+                }
+            }
+        };
+        
+        function getCurrentDate() {
+            return new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+        
+        function uploadCustomStamp() {
+            const file = document.getElementById('customStampUpload').files[0];
+            if (!file) return;
+            if (file.size > 2 * 1024 * 1024) { showToast('File size should be less than 2MB', 'error'); return; }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                customStampData = e.target.result;
+                currentStampValue = 'custom';
+                document.getElementById('stampPaperImage').src = customStampData;
+                document.getElementById('stampImageContainer').style.display = 'block';
+                ['10', '20', '50', '100'].forEach(v => document.getElementById(`stamp-${v}`).classList.remove('active'));
+                adjustStampTopSpace();
+                showToast('Custom stamp uploaded successfully');
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        function selectStamp(value) {
+            currentStampValue = value;
+            customStampData = null;
+            ['10', '20', '50', '100'].forEach(v => {
+                const el = document.getElementById(`stamp-${v}`);
+                if (el) v === value ? el.classList.add('active') : el.classList.remove('active');
+            });
+            document.getElementById('stampPaperImage').src = stampImages[value];
+            document.getElementById('stampImageContainer').style.display = 'block';
+            adjustStampTopSpace();
+            showToast(`₹${value} Stamp Paper selected`);
+        }
+        
+        function removeStamp() {
+            currentStampValue = null;
+            customStampData = null;
+            ['10', '20', '50', '100'].forEach(v => document.getElementById(`stamp-${v}`)?.classList.remove('active'));
+            document.getElementById('stampImageContainer').style.display = 'none';
+            document.getElementById('stampTopSpace').value = '1.0';
+            document.getElementById('stampTopValue').innerText = '1.0';
+            document.getElementById('stampSpaceDiv').style.height = '0px';
+            showToast('Stamp paper removed');
+        }
+        
+        function adjustStampTopSpace() {
+            const value = parseFloat(document.getElementById('stampTopSpace').value);
+            document.getElementById('stampTopValue').innerText = value;
+            if (currentStampValue) document.getElementById('stampSpaceDiv').style.height = (value * 96) + 'px';
+            else document.getElementById('stampSpaceDiv').style.height = '0px';
+        }
+        
+        function updatePreview() {
+            const name = document.getElementById('deponentName').value || '[Name]';
+            const father = document.getElementById('fatherName').value || '[Father/Husband Name]';
+            const mother = document.getElementById('motherName').value || '[Mother Name]';
+            const address = document.getElementById('address').value || '[Address]';
+            const incorrect = document.getElementById('incorrectInfo').value || '[Incorrect Information]';
+            const correct = document.getElementById('correctInfo').value || '[Correct Information]';
+            const verifiedPlace = document.getElementById('verifiedPlace').value || '[Place/City]';
+            const additional = document.getElementById('additionalNotes').value || '';
+            
+            const template = templates[currentLanguage][currentAffidavitType];
+            let bodyText = template.body;
+            
+            bodyText = bodyText.replace(/{name}/g, name);
+            bodyText = bodyText.replace(/{father}/g, father);
+            bodyText = bodyText.replace(/{mother}/g, mother);
+            bodyText = bodyText.replace(/{address}/g, address);
+            bodyText = bodyText.replace(/{incorrect}/g, incorrect);
+            bodyText = bodyText.replace(/{correct}/g, correct);
+            bodyText = bodyText.replace(/{additional}/g, additional);
+            
+            const paragraphs = bodyText.split('\n\n');
+            let formattedHtml = `<h1 class="text-center font-bold text-lg mb-4">${template.title}</h1>`;
+            
+            paragraphs.forEach(para => {
+                if (para.trim()) {
+                    const lines = para.split('\n');
+                    let paraHtml = '<div class="mb-3">';
+                    lines.forEach(line => {
+                        if (line.trim()) {
+                            if (line.match(/^\d+\./)) paraHtml += `<div class="ml-4 mb-1 text-sm">${line}</div>`;
+                            else paraHtml += `<div class="mb-1 text-sm">${line}</div>`;
+                        }
+                    });
+                    paraHtml += '</div>';
+                    formattedHtml += paraHtml;
+                }
+            });
+            
+            formattedHtml += `
+                <div class="mt-4">
+                    <div class="mb-1 text-sm">I, the above named deponent, do hereby verify that the contents of this affidavit are true and correct to the best of my knowledge and belief.</div>
+                    <div class="mb-1 text-sm">Verified at ${verifiedPlace} on this ${getCurrentDate()}.</div>
+                </div>
+                <div class="flex justify-between mt-6 pt-3">
+                    <div><div class="signature-line"></div><div class="text-xs mt-1">Deponent Signature</div></div>
+                    <div><div class="signature-line"></div><div class="text-xs mt-1">Notary / Oath Commissioner</div></div>
+                </div>
+                <div class="mt-3 text-xs">
+                    <div>Witness 1: __________________</div>
+                    <div class="mt-1">Witness 2: __________________</div>
+                </div>
+            `;
+            
+            document.getElementById('affidavitText').innerHTML = formattedHtml;
+        }
+        
+        function changeAffidavitType() {
+            currentAffidavitType = document.getElementById('affidavitType').value;
+            const correctionTypes = ['name_change', 'address_change', 'dob_correction', 'education_correction', 'passport_correction'];
+            if (correctionTypes.includes(currentAffidavitType)) {
+                document.getElementById('incorrectInfoGroup').style.display = 'block';
+                document.getElementById('correctInfoGroup').style.display = 'block';
+            } else {
+                document.getElementById('incorrectInfoGroup').style.display = 'none';
+                document.getElementById('correctInfoGroup').style.display = 'none';
+            }
+            updatePreview();
+        }
+        
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.getElementById('lang-en').classList.toggle('bg-blue-600', lang === 'english');
+            document.getElementById('lang-en').classList.toggle('text-white', lang === 'english');
+            document.getElementById('lang-hi').classList.toggle('bg-blue-600', lang === 'hindi');
+            document.getElementById('lang-hi').classList.toggle('text-white', lang === 'hindi');
+            updatePreview();
+            showToast(`Language changed to ${lang === 'english' ? 'English' : 'हिंदी'}`);
+        }
+        
+        function autoFillExample() {
+            document.getElementById('deponentName').value = 'RAHUL KUMAR SHARMA';
+            document.getElementById('fatherName').value = 'RAMESH KUMAR SHARMA';
+            document.getElementById('motherName').value = 'SUSHILA DEVI SHARMA';
+            document.getElementById('address').value = 'H.No. 123, Green Park Colony, New Delhi - 110001';
+            document.getElementById('incorrectInfo').value = 'RAHUL SHARMA';
+            document.getElementById('correctInfo').value = 'RAHUL KUMAR SHARMA';
+            document.getElementById('verifiedPlace').value = 'New Delhi';
+            document.getElementById('additionalNotes').value = 'I declare that I have changed my name for professional reasons and have published the same in newspapers.';
+            updatePreview();
+            showToast('Example data filled successfully');
+        }
+        
+        function resetForm() {
+            if (confirm('Are you sure you want to reset all fields?')) {
+                document.getElementById('deponentName').value = '';
+                document.getElementById('fatherName').value = '';
+                document.getElementById('motherName').value = '';
+                document.getElementById('address').value = '';
+                document.getElementById('incorrectInfo').value = '';
+                document.getElementById('correctInfo').value = '';
+                document.getElementById('verifiedPlace').value = '';
+                document.getElementById('additionalNotes').value = '';
+                removeStamp();
+                updatePreview();
+                showToast('Form reset successfully');
+            }
+        }
+        
+        function printAffidavit() {
+            const affidavitText = document.getElementById('affidavitText').innerHTML;
+            const stampTopSpace = document.getElementById('stampSpaceDiv').style.height;
+            const printHtml = `<!DOCTYPE html><html><head><title>Affidavit</title><style>
+                body { font-family: 'Inter', Arial, sans-serif; padding: 0.5in; margin: 0; }
+                .affidavit-content { line-height: 1.6; font-size: 12pt; text-align: justify; }
+                .affidavit-content h1 { font-size: 16pt; font-weight: bold; text-align: center; margin-bottom: 15px; }
+                .signature-line { border-top: 1px solid #000; width: 200px; margin-top: 40px; padding-top: 8px; }
+                @page { size: A4; margin: 0.5in; }
+            </style></head><body><div style="height: ${stampTopSpace};"></div><div class="affidavit-content">${affidavitText}</div></body></html>`;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(printHtml);
+            printWindow.document.close();
+            printWindow.print();
+            showToast('Print dialog opened');
+        }
+        
+        function downloadPDF() {
+            const affidavitText = document.getElementById('affidavitText').cloneNode(true);
+            const stampTopSpace = document.getElementById('stampSpaceDiv').style.height;
+            const pdfContainer = document.createElement('div');
+            pdfContainer.style.padding = '20px';
+            pdfContainer.style.backgroundColor = 'white';
+            const spacer = document.createElement('div');
+            spacer.style.height = stampTopSpace;
+            pdfContainer.appendChild(spacer);
+            pdfContainer.appendChild(affidavitText);
+            const opt = { margin: [0.5, 0.5, 0.5, 0.5], filename: `affidavit_${currentAffidavitType}_${Date.now()}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' } };
+            showToast('Generating PDF...');
+            html2pdf().set(opt).from(pdfContainer).save().then(() => showToast('PDF downloaded successfully')).catch(() => showToast('Error generating PDF', 'error'));
+        }
+        
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').innerText = message;
+            toast.classList.remove('hidden', 'bg-green-500', 'bg-red-500');
+            toast.classList.add(type === 'success' ? 'bg-green-500' : 'bg-red-500');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            updatePreview();
+            adjustStampTopSpace();
+        });
+    </script>
+</body>
+
+<!-- Mirrored from https://smartcsctools.org/affidavit-format.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 18:01:52 GMT -->
+</html>

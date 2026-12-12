@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+<!-- Mirrored from https://smartcsctools.org/disclaimer.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 18:02:05 GMT -->
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Disclaimer - Smart Csc Tools</title>
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+      * {
+        font-family: "Inter", sans-serif;
+      }
+
+      .gradient-bg {
+        background: #ab183d;
+      }
+
+      .gradient-text {
+        background: #ab183d;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .scroll-smooth {
+        scroll-behavior: smooth;
+      }
+
+      .bg-indigo-600 {
+        background-color: #ab183d !important;
+      }
+      
+      .hero-pattern {
+        background-color: #ab183d;
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+      
+      .disclaimer-section {
+        transition: all 0.3s ease;
+      }
+      
+      .disclaimer-section:hover {
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      }
+      
+      .toc-link {
+        transition: all 0.2s ease;
+      }
+      
+      .toc-link:hover {
+        color: #ab183d;
+        transform: translateX(5px);
+      }
+      
+      .warning-box {
+        border-left: 4px solid #e53e3e;
+      }
+      
+      .info-box {
+        border-left: 4px solid #3182ce;
+      }
+      
+      .success-box {
+        border-left: 4px solid #38a169;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 scroll-smooth">
+    <!-- Top Navigation Bar -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center">
+            <button
+              id="menuBtn"
+              class="md:hidden mr-4 text-gray-700 hover:text-indigo-600"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                ></path>
+              </svg>
+            </button>
+            <a href="index-2.html" class="flex items-center">
+              <span class="text-2xl font-bold gradient-text"
+                >Smart Csc Tools</span
+              >
+            </a>
+          </div>
+          <div class="hidden md:flex items-center space-x-8">
+            <a
+              href="index-2.html"
+              class="text-gray-700 hover:text-indigo-600 font-medium transition"
+              >Home</a
+            >
+            <a
+              href="index-2.html#tools"
+              class="text-gray-700 hover:text-indigo-600 font-medium transition"
+              >Tools</a
+            >
+            <a
+              href="#"
+              class="text-gray-700 hover:text-indigo-600 font-medium transition"
+              >Blog</a
+            >
+            <a
+              href="about.html"
+              class="text-gray-700 hover:text-indigo-600 font-medium transition"
+              >About Us</a
+            >
+            <a
+              href="contact.html"
+              class="text-gray-700 hover:text-indigo-600 font-medium transition"
+              >Contact</a
+            >
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden fixed inset-0 z-40 bg-white transform -translate-x-full transition-transform duration-300 pt-16">
+      <div class="p-6 space-y-6">
+        <a href="index-2.html" class="block text-gray-700 hover:text-indigo-600 font-medium transition">Home</a>
+        <a href="index-2.html#tools" class="block text-gray-700 hover:text-indigo-600 font-medium transition">Tools</a>
+        <a href="#" class="block text-gray-700 hover:text-indigo-600 font-medium transition">Blog</a>
+        <a href="about.html" class="block text-gray-700 hover:text-indigo-600 font-medium transition">About Us</a>
+        <a href="contact.html" class="block text-gray-700 hover:text-indigo-600 font-medium transition">Contact</a>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-pattern pt-24 pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center py-12">
+          <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6">
+            Disclaimer
+          </h1>
+          <p
+            class="text-lg md:text-xl text-white opacity-90 mb-8 max-w-3xl mx-auto"
+          >
+            Important legal information about the use of Smart Csc Tools and its services.
+          </p>
+          <p class="text-white opacity-80">
+            Last updated: June 1st, 2026
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-12 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+          <!-- Table of Contents -->
+          <div class="lg:w-1/4">
+            <div class="bg-gray-50 p-6 rounded-xl sticky top-24">
+              <h3 class="text-lg font-bold text-gray-800 mb-4">On this page</h3>
+              <ul class="space-y-3">
+                <li><a href="#general-disclaimer" class="toc-link text-gray-600 hover:text-indigo-600 block">General Disclaimer</a></li>
+                <li><a href="#tools-accuracy" class="toc-link text-gray-600 hover:text-indigo-600 block">Tools & Accuracy</a></li>
+                <li><a href="#educational-purpose" class="toc-link text-gray-600 hover:text-indigo-600 block">Educational Purpose</a></li>
+                <li><a href="#external-links" class="toc-link text-gray-600 hover:text-indigo-600 block">External Links</a></li>
+                <li><a href="#professional-advice" class="toc-link text-gray-600 hover:text-indigo-600 block">Professional Advice</a></li>
+                <li><a href="#limitation-liability" class="toc-link text-gray-600 hover:text-indigo-600 block">Limitation of Liability</a></li>
+                <li><a href="#user-responsibility" class="toc-link text-gray-600 hover:text-indigo-600 block">User Responsibility</a></li>
+                <li><a href="#changes" class="toc-link text-gray-600 hover:text-indigo-600 block">Changes to Disclaimer</a></li>
+                <li><a href="#contact" class="toc-link text-gray-600 hover:text-indigo-600 block">Contact Information</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Disclaimer Content -->
+          <div class="lg:w-3/4">
+            <!-- General Disclaimer -->
+            <div id="general-disclaimer" class="disclaimer-section bg-white p-8 rounded-xl shadow-sm mb-8">
+              <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">1. General Disclaimer</h2>
+              
+              <p class="text-gray-600 mb-4">
+                The information provided on the Smart CSC Tools website and all its tools is for general informational purposes only.
+While we make every effort to keep the content accurate, updated, and reliable, Smart CSC Tools makes no representations or warranties of any kind—express or implied—regarding:
+              </p>
+              <ul class="list-disc pl-6 text-gray-600 mb-6 space-y-2">
+                <li>Accuracy</li>
+                <li>Completeness</li>
+                <li>Reliability</li>
+                <li>Suitability</li>
+                <li>Availability</li>
+                 <li>Performance of tools, features, or content</li>
+              </ul>
+              <div class="warning-box bg-red-50 p-4 rounded-r-lg my-6">
+                <p class="text-gray-700 font-medium">
+                  <span class="text-red-600 font-bold">Important:</span> Any reliance you place on such information is therefore strictly at your own risk.
+                </p>
+              </div>
+              
+              <p class="text-gray-600">
+                Under no circumstances will Smart CSC Tools be liable for any loss or damage, including:
+              </p>
+              <ul class="list-disc pl-6 text-gray-600 mb-6 space-y-2">
+                <li>indirect or consequential loss</li>
+                <li>loss of data</li>
+                <li>loss of files</li>
+                <li>loss of profits</li>
+                <li>technical failure</li>
+                 <li>inability to use tools</li>
+              </ul>
+              <p class="text-gray-600">
+                arising from your use of this website.
+              </p>
+            </div>
+
+            <!-- Tools & Accuracy -->
+            <div id="tools-accuracy" class="disclaimer-section bg-white p-8 rounded-xl shadow-sm mb-8">
+              <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">2. Tools & Accuracy Disclaimer</h2>
+              
+              <p class="text-gray-600 mb-4">
+                All tools offered by Smart CSC Tools—including PDF tools, ID card tools, converters, calculators, and CSC utilities—are provided “as-is” without guarantees of accuracy or suitability.
+
+Although we continuously improve our tools, we cannot guarantee perfect output in every scenario.
+              </p>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="bg-yellow-50 p-4 rounded-lg">
+                  <h4 class="font-bold text-gray-800 mb-2">Calculation Tools</h4>
+                  <p class="text-gray-600 text-sm">Results from calculators should be verified independently before use</p>
+                </div>
+                
+                <div class="bg-yellow-50 p-4 rounded-lg">
+                  <h4 class="font-bold text-gray-800 mb-2">Document Tools</h4>
+                  <p class="text-gray-600 text-sm">Generated documents may require additional formatting or verification</p>
+                </div>
+                
+                <div class="bg-yellow-50 p-4 rounded-lg">
+                  <h4 class="font-bold text-gray-800 mb-2">Conversion Tools</h4>
+                  <p class="text-gray-600 text-sm">File conversions may not preserve all original formatting</p>
+                </div>
+                
+                <div class="bg-yellow-50 p-4 rounded-lg">
+                  <h4 class="font-bold text-gray-800 mb-2">Image Tools</h4>
+                  <p class="text-gray-600 text-sm">Image processing results may vary based on input quality</p>
+                </div>
+              </div>
+              
+              <div class="info-box bg-blue-50 p-4 rounded-r-lg my-6">
+                <p class="text-gray-700">
+                  <span class="text-blue-600 font-bold">Note:</span> We continuously work to improve our tools, but cannot guarantee they will be error-free or meet specific requirements.
+                </p>
+              </div>
+            </div>
+
+            <!-- Educational Purpose -->
+            <div id="educational-purpose" class="disclaimer-section bg-white p-8 rounded-xl shadow-sm mb-8">
+              <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">3. Educational Purpose Only</h2>
+              
+              <p class="text-gray-600 mb-4">
+                Smart CSC Tools is designed to support CSC VLEs, digital service providers, and document users by offering helpful online tools.
+However, you must understand:
+              </p>
+              
+              <ul class="list-disc pl-6 text-gray-600 mb-6 space-y-2">
+                <li>Our tools DO NOT replace official government platforms.</li>
+                <li>We do not guarantee approval of any application or document submission.</li>
+                <li>Our tools are for assistance only, not a final authoritative source.</li>
+                <li>Users should refer to official government websites for the latest information.</li>
+                <li>Requirements for government documents may change at any time.</li>
+              </ul>
+              
+              <div class="warning-box bg-red-50 p-4 rounded-r-lg my-6">
+                <p class="text-gray-700">
+                  <span class="text-red-600 font-bold">Critical:</span> Smart CSC Tools is a utility platform, not a government authority.
+                </p>
+              </div>
+            </div>
+
+            <!-- External Links -->
+            <div id="external-links" class="disclaimer-section bg-white p-8 rounded-xl shadow-sm mb-8">
+              <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">4. External Links Disclaimer</h2>
+              
+              <p class="text-gray-600 mb-4">
+                Smart CSC Tools may contain links to third-party websites. These websites are not controlled or verified by us.
+              </p>
+              
+              <p class="text-gray-600 mb-4">
+                We are not responsible for:
+              </p>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="flex items-start">
+                  <div class="bg-red-100 p-2 rounded-lg mr-3 flex-shrink-0">
+                    <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-gray-600">Content published on external websites</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-start">
+                  <div class="bg-red-100 p-2 rounded-lg mr-3 flex-shrink-0">
+                    <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-gray-600">Privacy practices of third-party services</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-start">
+                  <div class="bg-red-100 p-2 rounded-lg mr-3 flex-shrink-0">
+                    <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-gray-600">Accuracy of information on external sites</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-start">
+                  <div class="bg-red-100 p-2 rounded-lg mr-3 flex-shrink-0">
+                    <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-gray-600">Any issues caused by visiting a linked website</p>
+                  </div>
+                </div>
+              </div>
+              
+              <p class="text-gray-600">
+                Smart CSC Tools does not endorse or take responsibility for any external links or the content therein.
+
+Additionally, we are not liable for:
+              </p>
+              <ul class="list-disc pl-6 text-gray-600 mb-6 space-y-2">
+                <li>Website downtime</li>
+                <li>Temporary unavailability</li>
+                <li>Technical issues caused by external hosting or internet failure</li>
+                
+              </ul>
+            </div>
+
+            <!-- Professional Advice -->
+            <div id="professional-advice" class="disclaimer-section bg-white p-8 rounded-xl shadow-sm mb-8">
+              <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">5. Professional Advice Disclaimer</h2>
+              
+              <p class="text-gray-600 mb-4">
+                The information and tools offered by Smart CSC Tools do not constitute professional advice.
+For specific, critical, or legal matters, please consult a qualified professional.
+              </p>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+                <div class="bg-purple-50 p-4 rounded-lg">
+                  <h4 class="font-bold text-gray-800 mb-2">Legal Matters</h4>
+                  <p class="text-gray-600 text-sm">For legal advice regarding government job applications, consult a legal professional</p>
+                </div>
+                
+                <div class="bg-purple-50 p-4 rounded-lg">
+                  <h4 class="font-bold text-gray-800 mb-2">Career Guidance</h4>
+                  <p class="text-gray-600 text-sm">For career counseling, seek guidance from certified career counselors</p>
+                </div>
+                
+                <div class="bg-purple-50 p-4 rounded-lg">
+                  <h4 class="font-bold text-gray-800 mb-2">Technical Issues</h4>
+                  <p class="text-gray-600 text-sm">For complex technical requirements, consult with IT professionals</p>
+                </div>
+                
+                <div class="bg-purple-50 p-4 rounded-lg">
+                  <h4 class="font-bold text-gray-800 mb-2">Financial Matters</h4>
+                  <p class="text-gray-600 text-sm">For financial calculations and planning, consult financial advisors</p>
+                </div>
+              </div>
+              
+              <div class="info-box bg-blue-50 p-4 rounded-r-lg my-6">
+                <p class="text-gray-700">
+                  <span class="text-blue-600 font-bold">Remember:</span> Smart CSC Tools is an assistance platform, not a substitute for licensed professional guidance.
+                </p>
+              </div>
+            </div>
+
+            <!-- Limitation of Liability -->
+            <div id="limitation-liability" class="disclaimer-section bg-white p-8 rounded-xl shadow-sm mb-8">
+              <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">6. Limitation of Liability</h2>
+              
+              <p class="text-gray-600 mb-4">
+                To the fullest extent permitted by law, Smart CSC Tools shall not be liable for:
+              </p>
+              
+              <ul class="list-disc pl-6 text-gray-600 mb-6 space-y-2">
+                <li>Your access to or use of or inability to access or use the services</li>
+                <li>Any conduct or content of any third party on the services</li>
+                <li>Any content obtained from the services</li>
+                <li>Unauthorized access, use, or alteration of your transmissions or content</li>
+                <li>Errors, mistakes, or inaccuracies of content</li>
+                <li>Personal injury or property damage resulting from your use of the services</li>
+                <li>Any bugs, viruses, or similar that may be transmitted through our services</li>
+              </ul>
+              
+              <div class="warning-box bg-red-50 p-4 rounded-r-lg my-6">
+                <p class="text-gray-700 font-medium">
+                  This limitation applies regardless of legal theory—including contract, negligence, or tort.
+                </p>
+              </div>
+            </div>
+
+            <!-- User Responsibility -->
+            <div id="user-responsibility" class="disclaimer-section bg-white p-8 rounded-xl shadow-sm mb-8">
+              <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">7. User Responsibility</h2>
+              
+              <p class="text-gray-600 mb-4">
+                By using Smart CSC Tools, you acknowledge and agree that:
+              </p>
+              
+              <div class="space-y-4 my-6">
+                <div class="flex items-start">
+                  <div class="bg-green-100 p-2 rounded-lg mr-4 flex-shrink-0">
+                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-gray-600">You are responsible for verifying all information before using it for official purposes</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-start">
+                  <div class="bg-green-100 p-2 rounded-lg mr-4 flex-shrink-0">
+                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-gray-600">You will refer to official government websites for updated requirements.</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-start">
+                  <div class="bg-green-100 p-2 rounded-lg mr-4 flex-shrink-0">
+                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-gray-600">Tools may have limitations depending on input or device.</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-start">
+                  <div class="bg-green-100 p-2 rounded-lg mr-4 flex-shrink-0">
+                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-gray-600">You will use the tools in accordance with applicable laws and regulations</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="success-box bg-green-50 p-4 rounded-r-lg my-6">
+                <p class="text-gray-700">
+                  <span class="text-green-600 font-bold">Pro Tip:</span> Always double-check output before submitting any document to government or CSC platforms.
+                </p>
+              </div>
+            </div>
+
+            <!-- Changes to Disclaimer -->
+            <div id="changes" class="disclaimer-section bg-white p-8 rounded-xl shadow-sm mb-8">
+              <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">8. Changes to This Disclaimer</h2>
+              
+              <p class="text-gray-600 mb-4">
+                We reserve the right to update or change our Disclaimer at any time. We will notify users of any changes by posting the new Disclaimer on this page and updating the "Last updated" date.
+              </p>
+              
+              <p class="text-gray-600 mb-4">
+                You are advised to review this Disclaimer periodically for any changes. Changes to this Disclaimer are effective when they are posted on this page.
+              </p>
+              
+              <div class="info-box bg-blue-50 p-4 rounded-r-lg my-6">
+                <p class="text-gray-700">
+                  We may, but are not obligated to, notify users of significant changes through our website or via email if you have provided your contact information.
+                </p>
+              </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div id="contact" class="disclaimer-section bg-white p-8 rounded-xl shadow-sm">
+              <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">9. Contact Information</h2>
+              
+              <p class="text-gray-600 mb-6">
+                If you have any questions about this Disclaimer, please contact us:
+              </p>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gray-50 p-4 rounded-lg">
+                  <h4 class="font-bold text-gray-800 mb-2">By Email</h4>
+                  <a href="mailto:legal@sarkaritools.com" class="text-indigo-600 hover:underline">📧 Email: legal@smartcsctools.org</a>
+                </div>
+                
+                <div class="bg-gray-50 p-4 rounded-lg">
+                  <h4 class="font-bold text-gray-800 mb-2">Through our Website</h4>
+                  <a href="contact.html" class="text-indigo-600 hover:underline">🌐 Website Contact Page</a>
+                </div>
+              </div>
+              
+              <p class="text-gray-600 mt-6">
+                We typically respond to legal inquiries within 3-5 business days.
+              </p>
+            </div>
+
+            <!-- Final Notice Section -->
+            <div class="disclaimer-section bg-gradient-to-r from-red-50 to-orange-50 p-8 rounded-xl shadow-sm mt-8">
+              <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">Important Final Notice</h2>
+              <p class="text-gray-600 text-center mb-4">
+               By using Smart CSC Tools, you confirm that you have read, understood, and agreed to this Disclaimer.
+If you do not agree with any part of this document, you must discontinue using our tools and website immediately.
+              </p>
+              <div class="text-center">
+                <p class="text-sm text-gray-500">
+                  Last updated: June 1st, 2026
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          <div>
+            <h3 class="text-2xl font-bold mb-4">Smart Csc Tools</h3>
+            <p class="text-gray-400">
+              India’s No.1 Free Platform for CSC VLEs – All Documents, PDF Tools, ID Card Tools & Online Utilities.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="index-2.html"
+                  class="text-gray-400 hover:text-white transition"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index-2.html#tools"
+                  class="text-gray-400 hover:text-white transition"
+                  >Tools</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index-2.html#features"
+                  class="text-gray-400 hover:text-white transition"
+                  >Features</a
+                >
+              </li>
+              <li>
+                <a
+                  href="about.html"
+                  class="text-gray-400 hover:text-white transition"
+                  >About Us</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Legal</h4>
+            <ul class="space-y-2">
+              <li>
+                <a href="privacy.html" class="text-gray-400 hover:text-white transition"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a href="terms.html" class="text-gray-400 hover:text-white transition"
+                  >Terms of Service</a
+                >
+              </li>
+              <li>
+                <a href="disclaimer.html" class="text-white transition"
+                  >Disclaimer</a
+                >
+              </li>
+              <li>
+                <a
+                  href="contact.html"
+                  class="text-gray-400 hover:text-white transition"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Popular Tools</h4>
+            <ul class="space-y-2">
+              <li>
+                <a href="resume-builder.html" class="text-gray-400 hover:text-white transition"
+                  >Resume Maker</a
+                >
+              </li>
+              <li>
+                <a href="image-pdf.html" class="text-gray-400 hover:text-white transition"
+                  >PDF Converter</a
+                >
+              </li>
+              <li>
+                <a href="image-resizer.html" class="text-gray-400 hover:text-white transition"
+                  >Image Resizer</a
+                >
+              </li>
+              <li>
+                <a href="age-calculator.html" class="text-gray-400 hover:text-white transition"
+                  >Age Calculator</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+          <p>
+            &copy; 2026 Smart Csc Tools. All rights reserved. Made with ❤️ for
+            CSC Vle & Sarkari Exam.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      const menuBtn = document.getElementById("menuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("-translate-x-full");
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!menuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+          mobileMenu.classList.add('-translate-x-full');
+        }
+      });
+
+      // Smooth scrolling for table of contents links
+      document.querySelectorAll('.toc-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          const targetElement = document.querySelector(targetId);
+          
+          if (targetElement) {
+            // Close mobile menu if open
+            mobileMenu.classList.add('-translate-x-full');
+            
+            // Scroll to target
+            window.scrollTo({
+              top: targetElement.offsetTop - 100,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+      // Navbar background on scroll
+      const navbar = document.querySelector("nav");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add("shadow-xl");
+        } else {
+          navbar.classList.remove("shadow-xl");
+        }
+      });
+
+      // Highlight current section in table of contents
+      const sections = document.querySelectorAll('.disclaimer-section');
+      const tocLinks = document.querySelectorAll('.toc-link');
+      
+      window.addEventListener('scroll', () => {
+        let current = '';
+        
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          
+          if (scrollY >= (sectionTop - 150)) {
+            current = section.getAttribute('id');
+          }
+        });
+        
+        tocLinks.forEach(link => {
+          link.classList.remove('text-indigo-600', 'font-medium');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('text-indigo-600', 'font-medium');
+          }
+        });
+      });
+    </script>
+  </body>
+
+<!-- Mirrored from https://smartcsctools.org/disclaimer.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 18:02:05 GMT -->
+</html>

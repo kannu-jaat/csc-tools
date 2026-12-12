@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from https://smartcsctools.org/bank-application.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 18:01:52 GMT -->
+<head>
+    <script async src="../pagead2.googlesyndication.com/pagead/js/fd109.txt?client=ca-pub-6791318178265120"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Bank Application Generator Tool | Hindi Prarthna Patra Maker - Smart CSC Tools</title>
+    <meta name="description" content="No.1 Bank Application Generator. Select your banking need and generate a professional application instantly in Hindi & English. Download PDF or Print for CSC/CSP operators.">
+    <meta name="keywords" content="Bank Application Generator, Bank Application in Hindi, Bank Application Format, CSC Bank Tool, CSP Application print, online bank application writer, Smart CSC Tools">
+    <meta name="author" content="Smart CSC Tools">
+    <link rel="canonical" href="bank-application.html">
+    <meta property="og:title" content="Bank Application Generator Tool | Hindi Prarthna Patra Maker">
+    <meta property="og:description" content="Select your banking need and generate a professional bank application instantly in Hindi & English. Print or Download PDF.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="bank-application.html">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <script src="../cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="../cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Bank Application Generator Tool",
+      "url": "https://smartcsctools.org/bank-application.html",
+      "applicationCategory": "BusinessApplication, Utility",
+      "operatingSystem": "All",
+      "description": "An automated Bank Application Generator Tool for CSC and CSP operators to select banking needs and generate professional application instantly in Hindi & English.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "author": { "@type": "Organization", "name": "Smart CSC Tools", "url": "https://smartcsctools.org" }
+    }
+    </script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #eef2f5; color: #333; padding: 20px; line-height: 1.6; }
+        .scs-container { max-width: 1200px; margin: 0 auto; }
+        
+        /* Navigation Menu */
+        .scs-nav { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-radius: 12px; margin-bottom: 20px; padding: 0 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .scs-nav ul { display: flex; list-style: none; flex-wrap: wrap; }
+        .scs-nav ul li a { display: block; padding: 15px 20px; color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+        .scs-nav ul li a:hover { color: #60efff; background: rgba(255,255,255,0.05); }
+        .scs-nav .logo { font-size: 18px; font-weight: 800; background: linear-gradient(135deg, #60efff, #0061ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        
+        /* Hero Section */
+        .scs-hero { text-align: center; padding: 35px 25px; background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); margin-bottom: 30px; border-top: 6px solid #0056b3; }
+        .scs-hero h1 { margin: 0; color: #0f172a; font-size: 32px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 15px; }
+        .scs-hero h1 span { color: #0056b3; }
+        .scs-hero p { margin: 0 auto; color: #475569; font-size: 16px; max-width: 800px; }
+        
+        /* Main Tool Container */
+        .scs-master { background: #ffffff; border-radius: 16px; margin-bottom: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.08); overflow: hidden; }
+        .scs-flex { display: flex; flex-wrap: wrap; width: 100%; }
+        
+        /* Left Panel */
+        .scs-left { flex: 1; min-width: 320px; padding: 35px; background: #ffffff; border-right: 1px solid #eef0f5; }
+        .scs-grp { margin-bottom: 20px; }
+        .scs-lbl { display: block; font-weight: 700; font-size: 13px; margin-bottom: 8px; color: #1e293b; text-transform: uppercase; letter-spacing: 0.5px; }
+        .scs-inp, .scs-sel, .scs-txt { width: 100%; padding: 14px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 14px; transition: all 0.3s ease; background: #f8fafc; color: #0f172a; font-weight: 500; }
+        .scs-inp:focus, .scs-sel:focus, .scs-txt:focus { border-color: #0061ff; outline: none; box-shadow: 0 0 0 4px rgba(0,97,255,0.15); background: #fff; }
+        .scs-row { display: flex; gap: 15px; }
+        .scs-row > div { flex: 1; }
+        #extraDet { border-color: #f59e0b; background: #fffbeb; }
+        
+        /* Buttons */
+        .btn-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
+        .btn-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 12px; }
+        .scs-btn { padding: 14px 10px; border: none; border-radius: 10px; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px; color: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .scs-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); filter: brightness(1.05); }
+        .scs-btn-main { background: linear-gradient(135deg, #0061ff 0%, #60efff 100%); }
+        .scs-btn-print { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .scs-btn-png { background: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%); }
+        .scs-btn-pdf { background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); }
+        .scs-btn-wa { background: linear-gradient(135deg, #1D976C 0%, #93F9B9 100%); }
+        
+        /* Right Panel Preview */
+        .scs-right { flex: 1.2; min-width: 320px; background: #e2e8f0; display: flex; justify-content: center; align-items: flex-start; padding: 40px 10px; overflow: hidden; }
+        #preview-wrapper { transform: scale(0.65); transform-origin: top center; margin-bottom: -100mm; }
+        
+        /* Application Paper */
+        #scs-paper { background: white; width: 210mm; height: 296mm; padding: 20mm; box-shadow: 0 20px 50px rgba(0,0,0,0.15); font-family: 'Times New Roman', Arial, sans-serif; color: #000; box-sizing: border-box; position: relative; border: 1px solid #ccc; }
+        #paper-body { width: 100%; }
+        #paper-footer { position: absolute; bottom: 20mm; left: 20mm; right: 20mm; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .scs-left, .scs-right { padding: 20px; }
+            #preview-wrapper { transform: scale(0.45); margin-bottom: -150mm; }
+            .scs-hero h1 { font-size: 24px; }
+            .scs-nav ul li a { padding: 10px 15px; font-size: 12px; }
+        }
+        @media print { .no-print { display: none; } }
+        
+        /* Additional Sections */
+        .scs-content-box { background: #fff; padding: 35px; border-radius: 16px; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .scs-content-box h2 { color: #003366; margin-top: 0; font-size: 24px; border-bottom: 2px solid #f0f4f8; padding-bottom: 12px; margin-bottom: 20px; }
+        .scs-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px; }
+        .step-card { text-align: center; padding: 20px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; }
+        .step-icon { font-size: 30px; margin-bottom: 10px; display: inline-block; background: #fff; width: 60px; height: 60px; line-height: 60px; border-radius: 50%; }
+        .faq-item { margin-bottom: 20px; padding: 20px; background: #f8fafc; border-radius: 10px; border-left: 4px solid #0056b3; }
+        .faq-q { font-weight: 700; color: #1e293b; margin-bottom: 8px; font-size: 16px; }
+        .scs-disclaimer { background: #fffbeb; border: 1px solid #fde68a; padding: 25px; color: #92400e; font-size: 14px; margin-top: 40px; border-radius: 12px; text-align: justify; }
+        .scs-feedback { text-align: center; }
+        .btn-fb { padding: 10px 30px; border-radius: 30px; border: none; font-weight: bold; font-size: 16px; cursor: pointer; margin: 0 10px; transition: 0.2s; }
+        .btn-yes { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+        .btn-no { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
+        .btn-yes:hover, .btn-no:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+<div class="scs-container">
+    <!-- Navigation Menu -->
+    <div class="scs-nav">
+        <ul>
+            <li><a href="index.html" class="logo">🏠 Smart CSC Tools</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#tools">All Tools</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+    
+    <!-- Hero Section -->
+    <div class="scs-hero">
+        <h1>Bank Application <span>Form Generator</span></h1>
+        <p><strong>Select your banking need and generate a professional application instantly.</strong> 25+ banking topics fully supported in Hindi & English.</p>
+    </div>
+    
+    <!-- Main Tool -->
+    <div class="scs-master">
+        <div class="scs-flex">
+            <div class="scs-left">
+                <div class="scs-grp">
+                    <label class="scs-lbl">🌐 आवेदन की भाषा (Language)</label>
+                    <select id="appLang" class="scs-sel" onchange="genApp(); chkCust();">
+                        <option value="hi">हिन्दी (Hindi)</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+                <div class="scs-grp">
+                    <label class="scs-lbl">1. आवेदन का विषय चुनें (Select Topic)</label>
+                    <select id="appType" class="scs-sel" onchange="chkCust(); genApp();">
+                        <optgroup label="Popular / KYC">
+                            <option value="kyc_update" selected>KYC अपडेट हेतु (KYC Update)</option>
+                            <option value="mobile_change">मोबाइल नंबर बदलने हेतु (Mobile Change)</option>
+                            <option value="dormant_active">बंद खाता चालू कराने हेतु (Dormant Active)</option>
+                        </optgroup>
+                        <optgroup label="Aadhaar & DBT">
+                            <option value="aadhaar_link">खाते में आधार लगाने हेतु (Aadhaar Link)</option>
+                            <option value="aadhaar_delink">खाते से आधार हटाने/डिलीट हेतु (Aadhaar Delink)</option>
+                            <option value="dbt_link">NPCI/DBT आधार लिंक (DBT Link)</option>
+                            <option value="pan_update">पैन कार्ड लिंक करने हेतु (PAN Update)</option>
+                        </optgroup>
+                        <optgroup label="Account & Services">
+                            <option value="statement">बैंक स्टेटमेंट हेतु (Account Statement)</option>
+                            <option value="passbook_exchange">पुरानी/फटी पासबुक बदलकर नई हेतु</option>
+                            <option value="passbook_full">पासबुक भर जाने पर नई पासबुक हेतु</option>
+                            <option value="passbook_lost">पासबुक खो जाने पर नई पासबुक हेतु</option>
+                        </optgroup>
+                        <optgroup label="Cards & Digital Banking">
+                            <option value="atm_issue">नया ATM कार्ड हेतु (New ATM)</option>
+                            <option value="atm_block">ATM कार्ड बंद/ब्लॉक करने हेतु (ATM Block)</option>
+                            <option value="chequebook_issue">नई चेकबुक जारी करने हेतु (New Chequebook)</option>
+                            <option value="mobile_banking">मोबाइल बैंकिंग चालू करने हेतु (Mobile Banking)</option>
+                            <option value="net_banking">नेट बैंकिंग चालू करने हेतु (Net Banking)</option>
+                        </optgroup>
+                        <optgroup label="Account Corrections">
+                            <option value="name_correction">नाम सुधारने हेतु (Name Correction)</option>
+                            <option value="dob_correction">जन्म तिथि सुधारने हेतु (DOB Correction)</option>
+                            <option value="address_change">पता बदलने हेतु (Address Update)</option>
+                            <option value="sig_change">हस्ताक्षर बदलने हेतु (Signature Change)</option>
+                            <option value="nominee_add">नॉमिनी जोड़ने/बदलने हेतु (Nominee Update)</option>
+                        </optgroup>
+                        <optgroup label="Closures & Transfers">
+                            <option value="close_account">बचत खाता बंद करने हेतु (Account Closure)</option>
+                            <option value="branch_transfer">खाता दूसरी शाखा में ट्रांसफर करने हेतु (Branch Transfer)</option>
+                            <option value="wrong_tran">गलत ट्रांजैक्शन वापसी (Wrong Transaction)</option>
+                        </optgroup>
+                        <option value="custom">अन्य विषय (Custom Write)</option>
+                    </select>
+                </div>
+                <div id="customArea" style="display:none; background:#eef2f7; padding:15px; border-radius:8px; margin-bottom:15px;">
+                    <label class="scs-lbl">विषय लिखें (Subject)</label>
+                    <input type="text" id="cSub" class="scs-inp" placeholder="Example: पासबुक में नाम सुधारने हेतु"><br><br>
+                    <label class="scs-lbl">मुख्य बात (Body)</label>
+                    <textarea id="cBody" class="scs-txt" rows="4" placeholder="महोदय, सविनय निवेदन है कि..."></textarea>
+                </div>
+                <div class="scs-grp">
+                    <label class="scs-lbl">2. बैंक का नाम चुनें (Bank Name)</label>
+                    <select id="bankName" class="scs-sel" onchange="chkBank()">
+                        <option value="State Bank of India">State Bank of India</option>
+                        <option value="Bank of Baroda">Bank of Baroda</option>
+                        <option value="Punjab National Bank">Punjab National Bank</option>
+                        <option value="HDFC Bank">HDFC Bank</option>
+                        <option value="ICICI Bank">ICICI Bank</option>
+                        <option value="Axis Bank">Axis Bank</option>
+                        <option value="Other">अन्य बैंक (Other Bank)</option>
+                    </select>
+                    <input type="text" id="otherBank" class="scs-inp" style="display:none; margin-top:8px;" placeholder="बैंक का नाम यहाँ लिखें...">
+                </div>
+                <div class="scs-grp"><label class="scs-lbl">3. ग्राहक का नाम (Customer Name)</label><input type="text" id="name" class="scs-inp" placeholder="Full Name"></div>
+                <div class="scs-row">
+                    <div><label class="scs-lbl">खाता सं (A/c No.)</label><input type="text" id="acc" class="scs-inp" placeholder="Account Number"></div>
+                    <div><label class="scs-lbl">मोबाइल (Mobile)</label><input type="text" id="mob" class="scs-inp" placeholder="10 Digit Mobile"></div>
+                </div>
+                <div class="scs-grp">
+                    <label class="scs-lbl" id="extLbl">अतिरिक्त विवरण (Extra Details)</label>
+                    <input type="text" id="extraDet" class="scs-inp" placeholder="Required details...">
+                </div>
+                <div class="scs-grp"><label class="scs-lbl">पता (Address)</label><input type="text" id="add" class="scs-inp" placeholder="Village, Post, Dist"></div>
+                <div class="scs-row">
+                    <div><label class="scs-lbl">शाखा (Branch)</label><input type="text" id="br" class="scs-inp" placeholder="Branch Name"></div>
+                    <div><label class="scs-lbl">दिनांक (Date)</label><input type="date" id="dt" class="scs-inp"></div>
+                </div>
+                <div class="btn-grid-2">
+                    <button class="scs-btn scs-btn-main" onclick="genApp()">⚡ Generate</button>
+                    <button class="scs-btn scs-btn-print" onclick="prtApp()">🖨️ Print</button>
+                </div>
+                
+            </div>
+            <div class="scs-right">
+                <div id="preview-wrapper">
+                    <div id="scs-paper" contenteditable="true">
+                        <div style="text-align:center; padding-top:160px; color:#999;">
+                            <div style="font-size:70px; margin-bottom: 20px;">📄</div>
+                            <h2 style="color:#475569;">Live Preview Area</h2>
+                            <p style="font-size:18px;">बायीं तरफ फॉर्म भरें और <strong>Generate</strong> बटन दबाएं।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Feedback & Content Sections -->
+    <div class="scs-content-box scs-feedback">
+        <h3>Was this Bank Application Generator Tool helpful?</h3>
+        <button class="btn-fb btn-yes" onclick="alert('Thank you for your positive feedback!')">👍 Yes, It's Great!</button>
+        <button class="btn-fb btn-no" onclick="alert('Thank you for your feedback. We will keep improving.')">👎 No, Needs Work</button>
+    </div>
+    
+    <div class="scs-content-box">
+        <h2>🛠️ How To Use</h2>
+        <div class="scs-steps">
+            <div class="step-card"><div class="step-icon">🌐</div><h4>Step 1: Select Language</h4><p>Choose Hindi or English.</p></div>
+            <div class="step-card"><div class="step-icon">📋</div><h4>Step 2: Choose Topic</h4><p>Select from 25+ banking topics.</p></div>
+            <div class="step-card"><div class="step-icon">✍️</div><h4>Step 3: Fill Details</h4><p>Enter Bank, Name, Account No.</p></div>
+            <div class="step-card"><div class="step-icon">🖨️</div><h4>Step 4: Generate & Print</h4><p>Click Generate, then Print or PDF.</p></div>
+        </div>
+    </div>
+    
+    <div class="scs-content-box">
+        <h2>❓ FAQs</h2>
+        <div class="faq-item"><div class="faq-q">Q1. How to write a bank application for KYC update?</div><div class="faq-a">Select "KYC Update", enter Bank Name, Account Number, and click Generate. Perfect format ready to print.</div></div>
+        <div class="faq-item"><div class="faq-q">Q2. Is this tool free for CSC/CSP operators?</div><div class="faq-a">Yes, completely 100% free forever.</div></div>
+        <div class="faq-item"><div class="faq-q">Q3. All topics work in both languages?</div><div class="faq-a">Yes, all 25+ topics have complete Hindi and English templates.</div></div>
+    </div>
+    
+    <div class="scs-disclaimer">
+        <strong>Disclaimer:</strong> This Bank Application Generator Tool is an independent utility for CSC/CSP operators. We do not collect or store any personal data. Use at your own discretion.
+    </div>
+</div>
+
+<script>
+    // Complete Template Data - All 25+ topics with full Hindi & English support
+    var tpls = {
+        hi: {
+            kyc_update: { s: "खाते में KYC (केवाईसी) अपडेट करने हेतु आवेदन", b: "सविनय निवेदन है कि मेरा बचत खाता संख्या [ACC] आपकी शाखा में संचालित है। बैंक के नियमानुसार, मुझे अपने खाते में केवाईसी (KYC) अपडेट करानी है। इस हेतु मैं अपने आधार कार्ड और पैन कार्ड की स्व-हस्ताक्षरित छायाप्रति संलग्न कर रहा हूँ।<br><br>अतः श्रीमान से अनुरोध है कि मेरे केवाईसी दस्तावेज स्वीकार करें और खाते को अपडेट करने की कृपा करें।" },
+            mobile_change: { s: "बैंक खाते में मोबाइल नंबर बदलने हेतु", b: "सविनय निवेदन है कि मेरा पुराना मोबाइल नंबर बंद हो चुका है। मैं अपने खाते [ACC] में अपना नया मोबाइल नंबर <b>[MOB]</b> रजिस्टर करवाना चाहता हूँ।<br><br>अतः आपसे अनुरोध है कि मेरे खाते में नया मोबाइल नंबर अपडेट करने की कृपा करें।" },
+            dormant_active: { s: "निष्क्रिय (Dormant) खाते को पुनः चालू कराने हेतु", b: "सविनय निवेदन है कि मेरा खाता संख्या [ACC] निष्क्रिय हो गया है। मैं अब इसे नियमित रूप से संचालित करना चाहता हूँ। अतः कृपया मेरे खाते को पुनः सक्रिय करें।" },
+            aadhaar_link: { s: "खाते में आधार कार्ड लिंक करने हेतु", b: "सविनय निवेदन है कि मैं अपने खाता संख्या [ACC] में अपना आधार कार्ड नंबर <b>[EXT]</b> लिंक करवाना चाहता हूँ। मैंने आधार कार्ड की फोटोकॉपी संलग्न कर दी है। अतः कृपया लिंक करें।" },
+            aadhaar_delink: { s: "खाते से आधार कार्ड हटाने हेतु", b: "सविनय निवेदन है कि मेरे खाता [ACC] से मेरा आधार नंबर <b>[EXT]</b> हटाना है। कृपया डी-लिंक करें।" },
+            dbt_link: { s: "खाते में आधार सीडिंग (DBT Link) हेतु", b: "सविनय निवेदन है कि मैं अपने खाता [ACC] को DBT योजनाओं हेतु आधार <b>[EXT]</b> से लिंक करवाना चाहता हूँ।" },
+            pan_update: { s: "खाते में पैन कार्ड लिंक करने हेतु", b: "सविनय निवेदन है कि मैं अपने खाता [ACC] में पैन कार्ड <b>[EXT]</b> लिंक करवाना चाहता हूँ।" },
+            statement: { s: "बैंक स्टेटमेंट प्राप्त करने हेतु", b: "सविनय निवेदन है कि मुझे अपने खाता [ACC] का स्टेटमेंट <b>[EXT]</b> की अवधि का चाहिए। कृपया जारी करें।" },
+            passbook_exchange: { s: "पुरानी/फटी पासबुक बदलकर नई हेतु", b: "मेरी पासबुक फट गई है। कृपया मुझे नई पासबुक जारी करें।" },
+            passbook_full: { s: "पासबुक भर जाने पर नई पासबुक हेतु", b: "मेरी पासबुक पूरी भर चुकी है। कृपया नई पासबुक जारी करें।" },
+            passbook_lost: { s: "पासबुक खो जाने पर नई पासबुक हेतु", b: "मेरी पासबुक खो गई है। कृपया डुप्लीकेट पासबुक जारी करें।" },
+            atm_issue: { s: "नया ATM कार्ड जारी करने हेतु", b: "सविनय निवेदन है कि मुझे नए ATM कार्ड की आवश्यकता है। कृपया ATM कार्ड जारी करें।" },
+            atm_block: { s: "ATM कार्ड बंद/ब्लॉक करने हेतु", b: "मेरा ATM कार्ड खो गया है। कृपया तुरंत ब्लॉक करें।" },
+            chequebook_issue: { s: "नई चेकबुक जारी करने हेतु", b: "मुझे <b>[EXT]</b> पन्नों वाली नई चेकबुक की आवश्यकता है। कृपया जारी करें।" },
+            mobile_banking: { s: "मोबाइल बैंकिंग चालू करने हेतु", b: "कृपया मेरे खाते में मोबाइल बैंकिंग सेवा सक्रिय करें। मेरा मोबाइल नंबर <b>[MOB]</b> है।" },
+            net_banking: { s: "नेट बैंकिंग चालू करने हेतु", b: "कृपया मेरे खाते में नेट बैंकिंग सुविधा सक्रिय करें।" },
+            name_correction: { s: "नाम सुधारने हेतु", b: "मेरे खाते में नाम गलत है। मेरा सही नाम <b>[EXT]</b> है। कृपया सही नाम अपडेट करें।" },
+            dob_correction: { s: "जन्म तिथि सुधारने हेतु", b: "मेरी जन्म तिथि गलत दर्ज है। सही जन्म तिथि <b>[EXT]</b> है। कृपया सुधारें।" },
+            address_change: { s: "पता बदलने हेतु", b: "मेरा नया पता <b>[EXT]</b> है। कृपया खाते में पता अपडेट करें।" },
+            sig_change: { s: "हस्ताक्षर बदलने हेतु", b: "मेरे हस्ताक्षर बदल गए हैं। कृपया नए हस्ताक्षर अपडेट करें।" },
+            nominee_add: { s: "नॉमिनी जोड़ने/बदलने हेतु", b: "मैं <b>[EXT]</b> को अपना नॉमिनी बनाना चाहता हूँ। कृपया अपडेट करें।" },
+            close_account: { s: "बचत खाता बंद करने हेतु", b: "मैं अपना खाता संख्या [ACC] स्थायी रूप से बंद करना चाहता हूँ। कृपया शेष राशि वापस करें।" },
+            branch_transfer: { s: "खाता दूसरी शाखा में ट्रांसफर करने हेतु", b: "मेरा खाता <b>[EXT]</b> शाखा में ट्रांसफर करें।" },
+            wrong_tran: { s: "गलत ट्रांजैक्शन वापसी हेतु", b: "गलती से <b>[EXT]</b> खाते में पैसा चला गया है। कृपया वापस करवाएं।" },
+            custom: {s:"", b:""}
+        },
+        en: {
+            kyc_update: { s: "Application for KYC Update in Account", b: "With due respect, I hold a savings account [ACC] in your branch. I need to update my KYC details. I have enclosed self-attested copies of my Aadhaar and PAN Card.<br><br>Therefore, I request you to kindly update my KYC at the earliest." },
+            mobile_change: { s: "Application for Changing Mobile Number", b: "With due respect, I want to register my new mobile number <b>[MOB]</b> in my account [ACC]. Kindly update the same." },
+            dormant_active: { s: "Application to Reactivate Dormant Account", b: "My account [ACC] has become dormant. I wish to operate it regularly. Kindly reactivate my account." },
+            aadhaar_link: { s: "Application for Aadhaar Linking", b: "I want to link my Aadhaar number <b>[EXT]</b> to my account [ACC]. Kindly process my request." },
+            aadhaar_delink: { s: "Application for Aadhaar Delinking", b: "I wish to delink my Aadhaar number <b>[EXT]</b> from account [ACC]. Kindly do the needful." },
+            dbt_link: { s: "Application for DBT/Aadhaar Seeding", b: "I want to link my Aadhaar <b>[EXT]</b> to account [ACC] for DBT subsidies. Kindly seed the Aadhaar." },
+            pan_update: { s: "Application for PAN Card Linking", b: "I want to link my PAN Card <b>[EXT]</b> to my account [ACC]. Kindly update the same." },
+            statement: { s: "Application for Account Statement", b: "I need the account statement of my account [ACC] for the period <b>[EXT]</b>. Kindly issue the statement." },
+            passbook_exchange: { s: "Application for Replacement of Damaged Passbook", b: "My passbook for account [ACC] is damaged. Kindly issue a new passbook." },
+            passbook_full: { s: "Application for New Passbook (Old Full)", b: "My old passbook is completely full. Kindly issue a new passbook for account [ACC]." },
+            passbook_lost: { s: "Application for Duplicate Passbook (Lost)", b: "I have lost my passbook for account [ACC]. Kindly issue a duplicate passbook." },
+            atm_issue: { s: "Application for New ATM Card", b: "I need a new ATM card for my account [ACC]. Kindly issue an ATM card." },
+            atm_block: { s: "Application to Block ATM Card", b: "My ATM card has been lost. Kindly block my ATM card immediately for security." },
+            chequebook_issue: { s: "Application for New Chequebook", b: "I need a new chequebook containing <b>[EXT]</b> leaves for account [ACC]. Kindly issue the same." },
+            mobile_banking: { s: "Application for Mobile Banking Activation", b: "Please activate mobile banking service on my account [ACC]. My registered mobile number is <b>[MOB]</b>." },
+            net_banking: { s: "Application for Net Banking Activation", b: "Please activate internet banking facility for my account [ACC]." },
+            name_correction: { s: "Application for Name Correction", b: "My name is incorrectly recorded. My correct name is <b>[EXT]</b>. Kindly update my name in account [ACC]." },
+            dob_correction: { s: "Application for DOB Correction", b: "My Date of Birth is recorded incorrectly. My correct DOB is <b>[EXT]</b>. Kindly correct it." },
+            address_change: { s: "Application for Address Change", b: "My new address is <b>[EXT]</b>. Kindly update my address in account [ACC]." },
+            sig_change: { s: "Application for Signature Change", b: "My signature has changed. Kindly update my new signature in account [ACC]." },
+            nominee_add: { s: "Application for Nominee Addition/Change", b: "I wish to register <b>[EXT]</b> as my nominee for account [ACC]. Kindly update the nominee details." },
+            close_account: { s: "Application for Account Closure", b: "I wish to permanently close my savings account [ACC]. Kindly close the account and return the balance amount." },
+            branch_transfer: { s: "Application for Branch Transfer", b: "Please transfer my account [ACC] from your branch to the <b>[EXT]</b> branch." },
+            wrong_tran: { s: "Application for Wrong Transaction Reversal", b: "I mistakenly transferred money to wrong account <b>[EXT]</b>. Kindly initiate chargeback and reverse the amount to my account [ACC]." },
+            custom: {s:"", b:""}
+        }
+    };
+
+    function chkBank() { 
+        var isOther = document.getElementById('bankName').value === 'Other';
+        document.getElementById('otherBank').style.display = isOther ? 'block' : 'none'; 
+    }
+    
+    function chkCust() { 
+        var isCust = document.getElementById('appType').value === 'custom';
+        document.getElementById('customArea').style.display = isCust ? 'block' : 'none';
+    }
+
+    function genApp() {
+        var lang = document.getElementById('appLang').value;
+        var typ = document.getElementById('appType').value;
+        var bankSelect = document.getElementById('bankName').value;
+        var bnk = bankSelect === 'Other' ? document.getElementById('otherBank').value : bankSelect;
+        if(!bnk || bnk === "Other") bnk = "........................................";
+
+        // Get template or fallback to formal_request if missing
+        var template = tpls[lang][typ];
+        if (!template) {
+            template = tpls[lang].formal_request || { s: "Bank Application", b: "Kindly process my request for account [ACC]." };
+        }
+        
+        var sub = typ === 'custom' ? document.getElementById('cSub').value : template.s;
+        var body = typ === 'custom' ? document.getElementById('cBody').value : template.b;
+        
+        var nm = document.getElementById('name').value || '................................';
+        var ac = document.getElementById('acc').value || '.........................';
+        var mb = document.getElementById('mob').value || '.........................';
+        var ext = document.getElementById('extraDet').value || '.........................';
+        var br = document.getElementById('br').value || '.........................';
+        var rawDt = document.getElementById('dt').value;
+        var dt = rawDt ? rawDt.split('-').reverse().join('-') : '..../..../20....';
+        var adr = document.getElementById('add').value || '................................................';
+
+        body = body.replace(/\[ACC\]/g, '<b>'+ac+'</b>');
+        body = body.replace(/\[MOB\]/g, '<b>'+mb+'</b>');
+        body = body.replace(/\[EXT\]/g, '<b>'+ext+'</b>');
+
+        var ui = {
+            hi: { to: "सेवा में,", bm: "<strong>श्रीमान शाखा प्रबंधक महोदय,</strong>", br: "शाखा: ", sub: "विषय: ", sir: "महोदय,", req: "अतः श्रीमान से विनम्र निवेदन है कि मेरे उक्त आवेदन पर आवश्यक कार्यवाही करने की कृपा करें।", thx: "सधन्यवाद।", dt: "<strong>दिनांक:</strong> ", add: "<strong>पता:</strong> ", fai: "<strong>भवदीय (आवेदक),</strong>", sig: "(हस्ताक्षर)", nam: "<strong>नाम: ", acc: "खाता सं: ", mob: "मो: ", off: "For Bank Office Use Only" },
+            en: { to: "To,", bm: "<strong>The Branch Manager,</strong>", br: "Branch: ", sub: "Subject: ", sir: "Respected Sir/Madam,", req: "Therefore, I request you to kindly take the necessary action on my application. I shall be highly obliged.", thx: "Thanking You,", dt: "<strong>Date:</strong> ", add: "<strong>Address:</strong> ", fai: "<strong>Yours Faithfully,</strong>", sig: "(Signature)", nam: "<strong>Name: ", acc: "A/c No: ", mob: "Mob: ", off: "For Bank Office Use Only" }
+        };
+
+        var u = ui[lang];
+
+        var htm = '<div id="paper-body">' +
+            '<div style="line-height:1.6; margin-bottom: 25px;">'+u.to+'<br>'+u.bm+'<br>'+bnk+',<br>'+u.br+br+'</div>' +
+            '<div style="margin: 30px 0; font-weight:bold; text-decoration:underline; text-align:center; font-size: 1.1em;">'+u.sub+sub+'</div>' +
+            '<div style="text-align:justify; line-height:1.9;">'+u.sir+'<br><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'+body+'</div>' +
+            '<div style="margin-top: 25px; text-align:justify;">'+u.req+'</div>' +
+            '<div style="margin-top: 25px; font-weight:bold;">'+u.thx+'</div>' +
+            '</div>' + 
+            '<div id="paper-footer">' +
+            '<div style="display:flex; justify-content:space-between; align-items:flex-end;">' +
+            '<div style="width:50%; line-height:1.8;">'+u.dt+dt+'<br>'+u.add+adr+'</div>' +
+            '<div style="text-align:right; width:45%; line-height:1.8;">'+u.fai+'<br><br><br>'+u.sig+'.......................................<br>'+u.nam+nm+'</strong><br>'+u.acc+ac+'<br>'+u.mob+mb+'</div>' +
+            '</div>' +
+            '<div style="border:2px dashed #444; padding:15px; margin-top:30px; font-size:12pt; background:#f9f9f9;">' +
+            '<div style="text-align:center; font-weight:bold; margin-bottom:15px; text-transform:uppercase;">'+u.off+'</div>' +
+            '<div style="display:flex; justify-content:space-between;">' +
+            '<span>Received: ........................</span>' +
+            '<span>Verified: ........................</span>' +
+            '<span>Processed: ........................</span>' +
+            '</div></div></div>';
+
+        document.getElementById('scs-paper').innerHTML = htm;
+        adjustFontSize();
+    }
+
+    function adjustFontSize() {
+        var paper = document.getElementById('scs-paper');
+        var bodyArea = document.getElementById('paper-body');
+        var footerArea = document.getElementById('paper-footer');
+        var wrapper = document.getElementById('preview-wrapper');
+        wrapper.style.transform = 'scale(1)';
+        var currentFont = 16;
+        bodyArea.style.fontSize = currentFont + 'pt';
+        var maxAllowedBodyHeight = paper.clientHeight - footerArea.offsetHeight - 80;
+        while (bodyArea.scrollHeight > maxAllowedBodyHeight && currentFont > 10) {
+            currentFont -= 0.5;
+            bodyArea.style.fontSize = currentFont + 'pt';
+        }
+        wrapper.style.transform = 'scale(0.65)';
+    }
+
+    function prtApp() { 
+        var paper = document.getElementById('scs-paper');
+        if(paper.innerText.includes("Live Preview Area")) { alert("Please click Generate button first!"); return; }
+        var iframe = document.createElement('iframe');
+        iframe.style.position = 'fixed'; iframe.style.right = '0'; iframe.style.bottom = '0';
+        iframe.style.width = '0'; iframe.style.height = '0'; iframe.style.border = '0';
+        document.body.appendChild(iframe);
+        var iframeDoc = iframe.contentWindow.document;
+        iframeDoc.open();
+        iframeDoc.write(`<html><head><style>@page { size: A4 portrait; margin: 0; } body { margin: 0; background: #fff; } .print-area { width: 210mm; height: 296mm; padding: 20mm; box-sizing: border-box; position: relative; }</style></head><body><div class="print-area">${paper.innerHTML}</div></body></html>`);
+        iframeDoc.close();
+        iframe.contentWindow.focus();
+        setTimeout(() => { iframe.contentWindow.print(); setTimeout(() => document.body.removeChild(iframe), 500); }, 500);
+    }
+
+    function dwnPng() {
+        var paper = document.getElementById('scs-paper');
+        if(paper.innerText.includes("Live Preview Area")) { alert("Please Generate Application first!"); return; }
+        var wrapper = document.getElementById('preview-wrapper');
+        var oldTransform = wrapper.style.transform;
+        wrapper.style.transform = 'scale(1)';
+        paper.style.border = 'none';
+        html2canvas(paper, { scale: 2, useCORS: true }).then(canvas => {
+            var link = document.createElement('a');
+            link.download = 'Bank_Application.html';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            wrapper.style.transform = oldTransform;
+            paper.style.border = '1px solid #ccc';
+        });
+    }
+
+    function dwnApp(action) { 
+        var paper = document.getElementById('scs-paper');
+        if(paper.innerText.includes("Live Preview Area")) { alert("Please click Generate button first!"); return; }
+        var wrapper = document.getElementById('preview-wrapper');
+        var oldTransform = wrapper.style.transform;
+        wrapper.style.transform = 'scale(1)';
+        paper.style.border = 'none';
+        var opt = { margin: 0, filename: 'Bank_Application.pdf', image: { type: 'jpeg', quality: 1 }, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
+        setTimeout(() => {
+            html2pdf().set(opt).from(paper).save().then(() => {
+                wrapper.style.transform = oldTransform;
+                paper.style.border = '1px solid #ccc';
+                if(action === 'whatsapp') {
+                    setTimeout(() => {
+                        alert("✅ PDF Downloaded! Now WhatsApp will open. Please attach the downloaded file.");
+                        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent("Hello! Your Bank Application Form is ready. Please check the attached PDF."), '_blank');
+                    }, 500);
+                }
+            });
+        }, 300);
+    }
+
+    function shareWA() { dwnApp('whatsapp'); }
+    
+    window.onload = function() {
+        document.getElementById('dt').value = new Date().toISOString().split('T')[0];
+        chkCust();
+        genApp();
+    }
+</script>
+</body>
+
+<!-- Mirrored from https://smartcsctools.org/bank-application.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 18:01:53 GMT -->
+</html>

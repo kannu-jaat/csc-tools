@@ -1,0 +1,8 @@
+-O1 /storage/emulated/0/HTTrack/Websites/Tools https://smartcsctools.org +*.png +*.gif +*.jpg +*.jpeg +*.webp +*.avif +*.svg +*.css +*.js +*.woff2 +*.woff +*.ttf +*.otf +*.mp4 +*.webm -ad.doubleclick.net/* -mime:application/foobar -%k -%P -%F "<!-- Mirrored from {url} by HTTrack Website Copier/3.x [XR&CO], {date} -->" -%l en,* -u1 -s2 -%s -%u -%f -D -a -K0 -H0 -p3 -N0
+File generated automatically on Wed, 09 Dec 2026 23:26:28, do NOT edit
+
+To update a mirror, just launch httrack without any parameters
+The existing cache will be used (and modified)
+To have other options, retype all parameters and launch HTTrack
+To continue an interrupted mirror, just launch httrack without any parameters
+

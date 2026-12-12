@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+<!-- Mirrored from https://smartcsctools.org/about.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 18:02:05 GMT -->
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - Smart Csc Tools</title>
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+      * {
+        font-family: "Inter", sans-serif;
+      }
+
+      .gradient-bg {
+        background: #ab183d;
+      }
+
+      .gradient-text {
+        background: #ab183d;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .scroll-smooth {
+        scroll-behavior: smooth;
+      }
+
+      .stats-counter {
+        font-size: 3rem;
+        font-weight: 800;
+      }
+      
+      .bg-indigo-600 {
+        background-color: #ab183d !important;
+      }
+      
+      .hero-pattern {
+        background-color: #ab183d;
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+      
+      .team-card {
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+      
+      .team-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        border-color: #ab183d;
+      }
+      
+      .timeline-item {
+        position: relative;
+        padding-left: 2rem;
+      }
+      
+      .timeline-item:before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.5rem;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #ab183d;
+      }
+      
+      .timeline-item:after {
+        content: '';
+        position: absolute;
+        left: 5px;
+        top: 1.5rem;
+        width: 2px;
+        height: calc(100% - 1rem);
+        background: #ab183d;
+      }
+      
+      .timeline-item:last-child:after {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 scroll-smooth">
+    <!-- Top Navigation Bar -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center">
+            <button
+              id="menuBtn"
+              class="md:hidden mr-4 text-gray-700 hover:text-indigo-600"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                ></path>
+              </svg>
+            </button>
+            <a href="index-2.html" class="flex items-center">
+              <span class="text-2xl font-bold gradient-text"
+                >Smart Csc Tools</span
+              >
+            </a>
+          </div>
+          <div class="hidden md:flex items-center space-x-8">
+            <a
+              href="index-2.html"
+              class="text-gray-700 hover:text-indigo-600 font-medium transition"
+              >Home</a
+            >
+            <a
+              href="index-2.html#tools"
+              class="text-gray-700 hover:text-indigo-600 font-medium transition"
+              >Tools</a
+            >
+            <a
+              href="index-2.html#features"
+              class="text-gray-700 hover:text-indigo-600 font-medium transition"
+              >Features</a
+            >
+            <a
+              href="about.html"
+              class="text-indigo-600 font-medium transition"
+              >About Us</a
+            >
+            <a
+              href="contact.html"
+              class="text-gray-700 hover:text-indigo-600 font-medium transition"
+              >Contact</a
+            >
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden fixed inset-0 z-40 bg-white transform -translate-x-full transition-transform duration-300 pt-16">
+      <div class="p-6 space-y-6">
+        <a href="index-2.html" class="block text-gray-700 hover:text-indigo-600 font-medium transition">Home</a>
+        <a href="index-2.html#tools" class="block text-gray-700 hover:text-indigo-600 font-medium transition">Tools</a>
+        <a href="index-2.html#features" class="block text-gray-700 hover:text-indigo-600 font-medium transition">Features</a>
+        <a href="about.html" class="block text-indigo-600 font-medium transition">About Us</a>
+        <a href="contact.html" class="block text-gray-700 hover:text-indigo-600 font-medium transition">Contact</a>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-pattern pt-24 pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center py-12">
+          <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6">
+            About Smart CSC Tools
+          </h1>
+          <p
+            class="text-lg md:text-xl text-white opacity-90 mb-8 max-w-3xl mx-auto"
+          >
+            India’s most trusted free toolkit for CSC VLEs, government forms, and document preparation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6">
+              Our Story
+            </h2>
+            <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+              Smart CSC Tools की शुरुआत एक simple observation से हुई:  
+CSC VLEs और सरकारी सेवाएँ देने वाले लाखों लोग रोज़ document resizing,  
+ID card preparation, PDF conversion और application formatting जैसी समस्याओं से जूझते हैं।
+            </p>
+            <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+              2020 में हमारी टीम ने महसूस किया कि इन कामों के लिए महंगे software या complex apps की  
+ज़रूरत नहीं होनी चाहिए। इसलिए हमने एक ऐसा platform बनाया जो:Fast,Simple, Mobile friendly और सबसे महत्वपूर्ण — 100% Free हो .
+            </p>
+            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+              आज Smart CSC Tools पूरे India में CSC VLEs, students, agents और document users को  
+professionally formatted documents, PDF tools, ID card utilities और converters प्रदान करता है।हमारा mission है कि हर CSC user को आसानी से digital tools मिलें ताकि वे  
+तेज़ी से काम कर सकें, समय बचा सकें और अपने ग्राहकों को बेहतर सेवा दे सकें।
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a
+                href="index-2.html#tools"
+                class="bg-indigo-600 text-white px-8 py-4 rounded-lg font-semibold text-center hover:bg-indigo-700 transition"
+              >
+                👉 Explore CSC Tools  
+              </a>
+              <a
+                href="contact.html"
+                class="bg-gray-200 text-gray-800 px-8 py-4 rounded-lg font-semibold text-center hover:bg-gray-300 transition"
+              >
+                📱 Get in Touch
+              </a>
+            </div>
+          </div>
+          <div class="relative">
+            <img
+              src="images/smart-csc-team.jpg"
+              alt="Our Story"
+              class="rounded-2xl shadow-2xl"
+            />
+            <div
+              class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-xl"
+            >
+              <div class="text-3xl font-bold gradient-text">1,00,000+</div>
+              <p class="text-gray-600 font-medium">Active Users  </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="py-16 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">
+            Our Mission & Vision
+          </h2>
+          <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            We aim to empower CSC VLEs and government service users with fast, secure, and easy-to-use digital tools.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="bg-white p-8 rounded-xl shadow-lg">
+            <div class="w-16 h-16 bg-indigo-100 rounded-lg flex items-center justify-center mb-6">
+              <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Our Mission</h3>
+            <p class="text-gray-600">
+              To provide fast, secure, and completely free digital tools that help CSC VLEs and government service providers  
+complete daily document tasks like resizing ID cards, preparing PDFs, filling forms, and generating certificates  
+quickly and accurately.
+            </p>
+          </div>
+
+          <div class="bg-white p-8 rounded-xl shadow-lg">
+            <div class="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center mb-6">
+              <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Our Vision</h3>
+            <p class="text-gray-600">
+              To become India’s most trusted platform for CSC digital tools —  
+making government documentation, ID card processing, and PDF management  
+simple, accessible, and reliable for everyone.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Values Section -->
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">
+            Our Values
+          </h2>
+          <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            Smart CSC Tools का उद्देश्य है कि हर CSC VLE बिना किसी technical knowledge के  
+सरकारी दस्तावेज़ों से जुड़े सभी digital काम तेज़ी और accuracy के साथ कर सके।
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl shadow-lg text-center">
+            <div class="w-14 h-14 bg-blue-600 rounded-lg flex items-center justify-center mb-4 mx-auto">
+              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Accessibility</h3>
+            <p class="text-gray-600 text-sm">
+              हमारे सभी CSC tools हर किसी के लिए 100% free, mobile-friendly और आसानी से उपयोग करने योग्य हैं।
+            </p>
+          </div>
+
+          <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl shadow-lg text-center">
+            <div class="w-14 h-14 bg-green-600 rounded-lg flex items-center justify-center mb-4 mx-auto">
+              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Accuracy & Reliability</h3>
+            <p class="text-gray-600 text-sm">
+              हम ensure करते हैं कि हर output—PDF, ID resize, conversion, biodata—  
+perfect format में हो और CSC norms के अनुसार सही हो।
+            </p>
+          </div>
+
+          <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-xl shadow-lg text-center">
+            <div class="w-14 h-14 bg-purple-600 rounded-lg flex items-center justify-center mb-4 mx-auto">
+              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Efficiency</h3>
+            <p class="text-gray-600 text-sm">
+              हमारे tools CSC VLE का समय बचाते हैं, processing time कम करते हैं,  
+और रोज़मर्रा के कामों को तेज़ी से पूरा करने में मदद करते हैं।
+            </p>
+          </div>
+
+          <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-xl shadow-lg text-center">
+            <div class="w-14 h-14 bg-yellow-600 rounded-lg flex items-center justify-center mb-4 mx-auto">
+              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Security First</h3>
+            <p class="text-gray-600 text-sm">
+              हम आपके किसी भी document या data को store नहीं करते।  
+सारे tools browser-based और 100% secure हैं।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="py-16 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">
+            Our Journey
+          </h2>
+          <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            A small idea that grew into India’s most trusted CSC Tools platform.
+          </p>
+        </div>
+
+        <div class="max-w-3xl mx-auto">
+          <div class="space-y-8">
+            <div class="timeline-item">
+              <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="text-indigo-600 font-bold mb-2">2020</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">The Beginning of Smart CSC Tools</h3>
+                <p class="text-gray-600">
+                  हमने 5 simple tools के साथ शुरुआत की, जिनका उद्देश्य था  
+CSC VLEs को document resizing, PDF creation और basic online tasks में मदद करना।
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="text-indigo-600 font-bold mb-2">2021</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Reached 10,000+ CSC Users</h3>
+                <p class="text-gray-600">
+                  हमारी tools library 12 tools तक expand हुई—जिसमें  
+id card resize, image compression और basic converters शामिल हुए।
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="text-indigo-600 font-bold mb-2">2022</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Fully Mobile-Optimized Platform</h3>
+                <p class="text-gray-600">
+                  हमने पूरा platform mobile-first design में convert किया,  
+क्योंकि अधिकांश CSC VLE स्मार्टफोन से ही काम करते हैं।
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="text-indigo-600 font-bold mb-2">2023</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Major Expansion (20+ Tools)</h3>
+                <p class="text-gray-600">
+                  8 नए advanced tools launch किए—PDF tools, ID card tools,  
+CSC utilities और online form helpers।  
+User base 30,000 पार।
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="text-indigo-600 font-bold mb-2">2024</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">50,000+ CSC VLE Users & New Upgrades</h3>
+                <p class="text-gray-600">
+                  हमने 30+ specialized tools को introduce किया और WhatsApp Support शुरू किया।  
+आज हमारे पास 75,000+ active CSC users हैं और नए CSC Tools लगातार जोड़े जा रहे हैं।
+                </p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="text-indigo-600 font-bold mb-2">2025</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">New Upgrades</h3>
+                <p class="text-gray-600">
+                  हमने 40+ specialized tools को introduce किया और WhatsApp Support शुरू किया।  
+आज हमारे पास 1,00,000+ active CSC users हैं और नए CSC Tools लगातार जोड़े जा रहे हैं।
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">
+            Meet the People Behind Smart CSC Tools
+          </h2>
+          <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            A team committed to empowering CSC VLEs with fast, secure, and high-quality digital tools.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="team-card bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="h-48 bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center p-6">
+              <div class="w-32 h-32 bg-blue-600 rounded-full flex items-center justify-center text-white text-4xl font-bold">
+                AP
+              </div>
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold text-gray-800 mb-2">Aditya Patil</h3>
+              <p class="text-gray-600 mb-2">Founder & CEO</p>
+              <p class="text-sm text-gray-500">
+                Digital Services Expert | 15+ Years Experience in digital tools              </p>
+            </div>
+          </div>
+
+          <div class="team-card bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="h-48 bg-gradient-to-br from-green-100 to-green-50 flex items-center justify-center p-6">
+              <div class="w-32 h-32 bg-green-600 rounded-full flex items-center justify-center text-white text-4xl font-bold">
+                SS
+              </div>
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold text-gray-800 mb-2">Sangita Sharma</h3>
+              <p class="text-gray-600 mb-2">Head of Product</p>
+              <p class="text-sm text-gray-500">
+                Specialist in User Experience & CSC Workflows
+              </p>
+            </div>
+          </div>
+
+          <div class="team-card bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="h-48 bg-gradient-to-br from-purple-100 to-purple-50 flex items-center justify-center p-6">
+              <div class="w-32 h-32 bg-purple-600 rounded-full flex items-center justify-center text-white text-4xl font-bold">
+                VS
+              </div>
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold text-gray-800 mb-2">Vishal Singh</h3>
+              <p class="text-gray-600 mb-2">Lead Developer</p>
+              <p class="text-sm text-gray-500">
+                Full-Stack Developer | Web Automation Specialist 
+              </p>
+            </div>
+          </div>
+
+          <div class="team-card bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="h-48 bg-gradient-to-br from-yellow-100 to-yellow-50 flex items-center justify-center p-6">
+              <div class="w-32 h-32 bg-yellow-600 rounded-full flex items-center justify-center text-white text-4xl font-bold">
+                RS
+              </div>
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold text-gray-800 mb-2">Reena Sharma</h3>
+              <p class="text-gray-600 mb-2">Content & Outreach</p>
+              <p class="text-sm text-gray-500">
+                CSC Training & Support Specialist  
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div class="text-center">
+            <div class="stats-counter gradient-text">100K+</div>
+            <p class="text-gray-600 text-lg font-medium mt-2">Active CSC Users</p>
+          </div>
+          <div class="text-center">
+            <div class="stats-counter gradient-text">50+</div>
+            <p class="text-gray-600 text-lg font-medium mt-2">Smart Tools</p>
+          </div>
+          <div class="text-center">
+            <div class="stats-counter gradient-text">100%</div>
+            <p class="text-gray-600 text-lg font-medium mt-2">Free & Secure</p>
+          </div>
+          <div class="text-center">
+            <div class="stats-counter gradient-text">4+</div>
+            <p class="text-gray-600 text-lg font-medium mt-2">Years Serving</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-indigo-600">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-6">
+          Ready to Simplify Your CSC & Cyber Cafe Work Faster?
+        </h2>
+        <p class="text-xl text-white opacity-90 mb-8 max-w-2xl mx-auto">
+          Join thousands of Csc Vle & Users who trust Smart Csc Tools for free document creation,Pdf tools,ID Card utilities and converter.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="index-2.html#tools"
+            class="bg-white text-indigo-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 transition shadow-xl"
+          >
+            All Csc Tools
+          </a>
+          <a
+            href="contact.html"
+            class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-indigo-600 transition"
+          >
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          <div>
+            <h3 class="text-2xl font-bold mb-4">Smart Csc Tools</h3>
+            <p class="text-gray-400">
+              India’s No.1 Free Platform for CSC VLEs – All Documents, PDF Tools, ID Card Tools & Online Utilities.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="index-2.html"
+                  class="text-gray-400 hover:text-white transition"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index-2.html#tools"
+                  class="text-gray-400 hover:text-white transition"
+                  >Tools</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index-2.html#features"
+                  class="text-gray-400 hover:text-white transition"
+                  >Features</a
+                >
+              </li>
+              <li>
+                <a
+                  href="about.html"
+                  class="text-gray-400 hover:text-white transition"
+                  >About Us</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Popular Tools</h4>
+            <ul class="space-y-2">
+              <li>
+                <a href="resume-builder.html" class="text-gray-400 hover:text-white transition"
+                  >Resume Maker</a
+                >
+              </li>
+              <li>
+                <a href="image-pdf.html" class="text-gray-400 hover:text-white transition"
+                  >PDF Converter</a
+                >
+              </li>
+              <li>
+                <a href="image-resizer.html" class="text-gray-400 hover:text-white transition"
+                  >Image Resizer</a
+                >
+              </li>
+              <li>
+                <a href="age-calculator.html" class="text-gray-400 hover:text-white transition"
+                  >Age Calculator</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Legal</h4>
+            <ul class="space-y-2">
+              <li>
+                <a href="privacy.html" class="text-gray-400 hover:text-white transition"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a href="terms.html" class="text-gray-400 hover:text-white transition"
+                  >Terms of Service</a
+                >
+              </li>
+              <li>
+                <a href="disclaimer.html" class="text-gray-400 hover:text-white transition"
+                  >Disclaimer</a
+                >
+              </li>
+              <li>
+                <a
+                  href="contact.html"
+                  class="text-gray-400 hover:text-white transition"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+          <p>
+            &copy; 2026 Smart Csc Tools. All rights reserved. Made with ❤️ for
+            CSC Vle & Sarkari Exam.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      const menuBtn = document.getElementById("menuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("-translate-x-full");
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!menuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+          mobileMenu.classList.add('-translate-x-full');
+        }
+      });
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const href = this.getAttribute("href");
+          if (href !== "#") {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+              target.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          }
+        });
+      });
+
+      // Navbar background on scroll
+      const navbar = document.querySelector("nav");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add("shadow-xl");
+        } else {
+          navbar.classList.remove("shadow-xl");
+        }
+      });
+    </script>
+  </body>
+
+<!-- Mirrored from https://smartcsctools.org/about.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 18:02:05 GMT -->
+</html>

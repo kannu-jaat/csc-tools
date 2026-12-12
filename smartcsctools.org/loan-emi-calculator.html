@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from https://smartcsctools.org/loan-emi-calculator.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 17:58:10 GMT -->
+<head>
+    <script async src="../pagead2.googlesyndication.com/pagead/js/fd109.txt?client=ca-pub-6791318178265120"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    
+    <!-- Primary Meta Tags - SEO Optimized -->
+    <title>Loan EMI Calculator | Free Online EMI Calculator - Smart CSC Tools</title>
+    <meta name="title" content="Loan EMI Calculator | Free Online EMI Calculator">
+    <meta name="description" content="Calculate your loan EMI instantly with our advanced EMI calculator. Get detailed breakdown, amortization schedule, and yearly payment analysis. Free for Home Loan, Car Loan, Personal Loan.">
+    <meta name="keywords" content="emi calculator, loan calculator, home loan emi calculator, car loan emi calculator, personal loan emi calculator, monthly emi calculator, interest calculator, loan amortization schedule">
+    <meta name="author" content="Smart CSC Tools">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="revisit-after" content="1 day">
+    <meta name="language" content="English">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="loan-emi-calculator.html">
+    
+    <!-- Open Graph / Facebook Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="loan-emi-calculator.html">
+    <meta property="og:title" content="Loan EMI Calculator - Free Online Tool">
+    <meta property="og:description" content="Calculate loan EMI instantly with detailed breakdown. Free for all types of loans.">
+    <meta property="og:image" content="images/loan-emi-calculator.html">
+    <meta property="og:site_name" content="Smart CSC Tools">
+    
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="loan-emi-calculator.html">
+    <meta name="twitter:title" content="Advanced Loan EMI Calculator - Smart CSC Tools">
+    <meta name="twitter:description" content="Free online EMI calculator with amortization schedule">
+    <meta name="twitter:image" content="images/loan-emi-calculator.html">
+    
+    <!-- Schema Markup -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Advanced Loan EMI Calculator",
+        "description": "Free online EMI calculator for all types of loans with detailed breakdown and amortization schedule",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "url": "https://smartcsctools.org/loan-emi-calculator.html",
+        "provider": {
+            "@type": "Organization",
+            "name": "Smart CSC Tools",
+            "url": "https://smartcsctools.org"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        },
+        "featureList": [
+            "EMI Calculation",
+            "Amortization Schedule",
+            "Yearly Breakdown",
+            "Chart Visualization",
+            "Calculation History",
+            "Pre-set Loan Types"
+        ],
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "ratingCount": "2345"
+        }
+    }
+    </script>
+    
+    <!-- FAQ Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{
+            "@type": "Question",
+            "name": "How is EMI calculated?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "EMI is calculated using the formula: EMI = [P x R x (1+R)^N]/[(1+R)^N-1], where P is loan amount, R is monthly interest rate, and N is loan tenure in months."
+            }
+        }, {
+            "@type": "Question",
+            "name": "Is this EMI calculator free?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, our EMI calculator is completely free with no hidden charges. You can calculate unlimited loans."
+            }
+        }, {
+            "@type": "Question",
+            "name": "Can I calculate different types of loans?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, you can calculate Home Loan, Car Loan, Personal Loan, Education Loan, and any other type of loan using this calculator."
+            }
+        }]
+    }
+    </script>
+    
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [{
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://smartcsctools.org"
+        }, {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Finance Tools",
+            "item": "https://smartcsctools.org/finance-tools"
+        }, {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Loan EMI Calculator",
+            "item": "https://smartcsctools.org/loan-emi-calculator"
+        }]
+    }
+    </script>
+    
+    <!-- Styles and Scripts -->
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <link rel="stylesheet" href="../cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .emi-card {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .interest-card {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .total-card {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .emi-card:hover, .interest-card:hover, .total-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .slider-thumb::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #4f46e5;
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 10px rgba(79, 70, 229, 0.5);
+            transition: all 0.2s ease;
+        }
+        
+        .slider-thumb::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            background: #4338ca;
+        }
+        
+        .slider-thumb::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #4f46e5;
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 10px rgba(79, 70, 229, 0.5);
+        }
+        
+        .history-item {
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .history-item:hover {
+            transform: translateX(5px);
+            border-left-color: #4f46e5;
+            background-color: #f8fafc !important;
+        }
+        
+        .loan-type-btn {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .loan-type-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .loan-type-btn:active {
+            transform: translateY(0);
+        }
+        
+        .toast-message {
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #4f46e5;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #results, #results * {
+                visibility: visible;
+            }
+            #results {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="no-print">
+
+    <!-- Navigation Bar with Breadcrumbs -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50 no-print" aria-label="Breadcrumb">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+                <ol class="flex items-center space-x-2 text-sm flex-wrap">
+                    <li>
+                        <a href="index.html" class="text-gray-600 hover:text-indigo-600 transition flex items-center">
+                            <i class="fas fa-home mr-1"></i> Home
+                        </a>
+                    </li>
+                    
+                    <li class="text-gray-400">/</li>
+                    <li class="text-indigo-600 font-semibold" aria-current="page">EMI Calculator</li>
+                </ol>
+                
+                <!-- Share Buttons -->
+                <div class="flex items-center space-x-2">
+                    <button onclick="shareOnWhatsApp()" class="text-green-600 hover:text-green-700 transition" title="Share on WhatsApp">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </button>
+                    <button onclick="shareOnFacebook()" class="text-blue-600 hover:text-blue-700 transition" title="Share on Facebook">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </button>
+                    <button onclick="shareOnTwitter()" class="text-sky-500 hover:text-sky-600 transition" title="Share on Twitter">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </button>
+                    <button onclick="copyToClipboard()" class="text-gray-600 hover:text-gray-800 transition" title="Copy Link">
+                        <i class="fas fa-link text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container mx-auto px-4 py-6">
+        
+        <!-- Header Section with Stats -->
+        <header class="text-center mb-8 no-print">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-3 drop-shadow-lg">
+                Loan EMI Calculator
+            </h1>
+            <p class="text-white text-lg md:text-xl max-w-3xl mx-auto opacity-95">
+                Calculate your monthly EMI instantly.Trusted by <span class="font-bold">1,00,000+</span> users.
+                <span class="block mt-1 text-sm md:text-base">🏠 Home Loan | 🚗 Car Loan | 💼 Personal Loan | 🎓 Education Loan</span>
+            </p>
+            
+            <!-- Stats Counter -->
+            <div class="flex justify-center gap-8 mt-4 text-white">
+                <div class="flex items-center">
+                    <i class="fas fa-calculator mr-2"></i>
+                    <span class="font-semibold">2,34,892+</span> <span class="ml-1 text-sm">Calculations</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-star mr-2"></i>
+                    <span class="font-semibold">4.9/5</span> <span class="ml-1 text-sm">Rating</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="flex flex-col lg:flex-row gap-8">
+            
+            <!-- Main Calculator Card -->
+            <div class="lg:w-2/3">
+                <div class="bg-white rounded-2xl card-shadow p-4 md:p-6">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-calculator text-indigo-600 mr-3"></i>
+                            Enter Loan Details
+                        </h2>
+                        
+                        <!-- Loan Amount Input -->
+                        <div class="mb-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="block text-gray-700 text-sm font-medium" for="loanAmount">
+                                    <i class="fas fa-rupee-sign text-indigo-500 mr-1"></i> Loan Amount
+                                </label>
+                                <span id="loanAmountValue" class="text-indigo-600 font-bold bg-indigo-50 px-3 py-1 rounded-full">₹10,00,000</span>
+                            </div>
+                            <input 
+                                type="range" 
+                                id="loanAmount" 
+                                min="10000" 
+                                max="50000000" 
+                                step="10000" 
+                                value="1000000"
+                                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider-thumb"
+                                aria-label="Loan amount slider"
+                            >
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>₹10K</span>
+                                <span>₹50L</span>
+                                <span>₹1Cr</span>
+                                <span>₹2Cr</span>
+                                <span>₹5Cr</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Interest Rate Input -->
+                        <div class="mb-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="block text-gray-700 text-sm font-medium" for="interestRate">
+                                    <i class="fas fa-percent text-indigo-500 mr-1"></i> Interest Rate (% p.a.)
+                                </label>
+                                <span id="interestRateValue" class="text-indigo-600 font-bold bg-indigo-50 px-3 py-1 rounded-full">8.5%</span>
+                            </div>
+                            <input 
+                                type="range" 
+                                id="interestRate" 
+                                min="1" 
+                                max="20" 
+                                step="0.1" 
+                                value="8.5"
+                                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider-thumb"
+                                aria-label="Interest rate slider"
+                            >
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>1%</span>
+                                <span>5%</span>
+                                <span>10%</span>
+                                <span>15%</span>
+                                <span>20%</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Loan Tenure Input -->
+                        <div class="mb-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="block text-gray-700 text-sm font-medium" for="loanTenure">
+                                    <i class="fas fa-clock text-indigo-500 mr-1"></i> Loan Tenure (Years)
+                                </label>
+                                <span id="loanTenureValue" class="text-indigo-600 font-bold bg-indigo-50 px-3 py-1 rounded-full">20 Years</span>
+                            </div>
+                            <input 
+                                type="range" 
+                                id="loanTenure" 
+                                min="1" 
+                                max="30" 
+                                step="1" 
+                                value="20"
+                                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider-thumb"
+                                aria-label="Loan tenure slider"
+                            >
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>1Y</span>
+                                <span>5Y</span>
+                                <span>10Y</span>
+                                <span>20Y</span>
+                                <span>30Y</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Input Buttons -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-4">
+                            <button class="quick-amount bg-gray-100 hover:bg-indigo-100 text-gray-700 py-2 px-3 rounded-lg text-sm transition" data-amount="500000">
+                                ₹5 Lakh
+                            </button>
+                            <button class="quick-amount bg-gray-100 hover:bg-indigo-100 text-gray-700 py-2 px-3 rounded-lg text-sm transition" data-amount="1000000">
+                                ₹10 Lakh
+                            </button>
+                            <button class="quick-amount bg-gray-100 hover:bg-indigo-100 text-gray-700 py-2 px-3 rounded-lg text-sm transition" data-amount="5000000">
+                                ₹50 Lakh
+                            </button>
+                            <button class="quick-amount bg-gray-100 hover:bg-indigo-100 text-gray-700 py-2 px-3 rounded-lg text-sm transition" data-amount="10000000">
+                                ₹1 Crore
+                            </button>
+                        </div>
+                        
+                        <!-- Calculate Button -->
+                        <button id="calculateBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-4 px-4 rounded-xl transition duration-300 transform hover:-translate-y-1 flex items-center justify-center shadow-lg hover:shadow-xl">
+                            <i class="fas fa-calculator mr-2"></i>
+                            Calculate EMI
+                            <span class="ml-2 text-sm opacity-75">(Instant Result)</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Results Section -->
+                    <div id="results" class="hidden">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-chart-pie text-indigo-600 mr-3"></i>
+                            Loan EMI Breakdown
+                        </h2>
+                        
+                        <!-- Summary Cards -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                            <div class="emi-card text-white rounded-xl p-4 card-shadow">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <p class="text-sm opacity-90">Monthly EMI</p>
+                                        <p id="monthlyEmi" class="text-2xl font-bold mt-1">₹0</p>
+                                    </div>
+                                    <i class="fas fa-file-invoice-dollar text-3xl opacity-80"></i>
+                                </div>
+                            </div>
+                            <div class="interest-card text-gray-800 rounded-xl p-4 card-shadow">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <p class="text-sm">Total Interest</p>
+                                        <p id="totalInterest" class="text-2xl font-bold mt-1">₹0</p>
+                                    </div>
+                                    <i class="fas fa-percentage text-3xl opacity-80"></i>
+                                </div>
+                            </div>
+                            <div class="total-card text-white rounded-xl p-4 card-shadow">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <p class="text-sm opacity-90">Total Payment</p>
+                                        <p id="totalPayment" class="text-2xl font-bold mt-1">₹0</p>
+                                    </div>
+                                    <i class="fas fa-hand-holding-usd text-3xl opacity-80"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Additional Info Cards -->
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-gray-50 rounded-xl p-3">
+                                <p class="text-sm text-gray-600">Principal Amount</p>
+                                <p id="principalAmount" class="text-lg font-bold text-gray-800">₹0</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-xl p-3">
+                                <p class="text-sm text-gray-600">Total Months</p>
+                                <p id="totalMonths" class="text-lg font-bold text-gray-800">0</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Amortization Chart -->
+                        <div class="mb-6">
+                            <h3 class="text-lg font-medium text-gray-800 mb-3 flex items-center">
+                                <i class="fas fa-chart-bar text-indigo-600 mr-2"></i>
+                                Payment Distribution (Yearly)
+                            </h3>
+                            <div class="bg-gray-50 rounded-xl p-4 h-64">
+                                <canvas id="amortizationChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- Yearly Breakdown -->
+                        <div class="mb-6">
+                            <h3 class="text-lg font-medium text-gray-800 mb-3 flex items-center">
+                                <i class="fas fa-table text-indigo-600 mr-2"></i>
+                                Yearly Breakdown
+                                <span class="ml-auto text-sm text-gray-500">(Principal vs Interest)</span>
+                            </h3>
+                            <div class="bg-gray-50 rounded-xl p-4 max-h-80 overflow-y-auto">
+                                <table class="w-full text-sm">
+                                    <thead class="sticky top-0 bg-gray-100">
+                                        <tr class="border-b border-gray-300">
+                                            <th class="text-left py-3 px-2 font-semibold text-gray-700">Year</th>
+                                            <th class="text-right py-3 px-2 font-semibold text-gray-700">Principal</th>
+                                            <th class="text-right py-3 px-2 font-semibold text-gray-700">Interest</th>
+                                            <th class="text-right py-3 px-2 font-semibold text-gray-700">Balance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="yearlyBreakdown">
+                                        <!-- Yearly data will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="flex gap-3 justify-end">
+                            <button id="printResults" class="bg-gray-200 text-gray-700 hover:bg-gray-300 px-4 py-2 rounded-lg transition flex items-center">
+                                <i class="fas fa-print mr-2"></i> Print
+                            </button>
+                            <button id="downloadPDF" class="bg-indigo-600 text-white hover:bg-indigo-700 px-4 py-2 rounded-lg transition flex items-center">
+                                <i class="fas fa-download mr-2"></i> Save as PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="lg:w-1/3 space-y-6">
+                <!-- Common Loan Types -->
+                <div class="bg-white rounded-2xl card-shadow p-4 md:p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-bolt text-indigo-600 mr-2"></i>
+                        Quick Loan Types
+                    </h2>
+                    <div class="space-y-3">
+                        <button class="loan-type-btn w-full text-left p-4 bg-blue-50 hover:bg-blue-100 rounded-xl transition flex justify-between items-center group" data-amount="5000000" data-rate="8.5" data-tenure="20">
+                            <div>
+                                <span class="font-medium text-lg">🏠 Home Loan</span>
+                                <p class="text-xs text-gray-600 mt-1">₹50 Lakhs @ 8.5% for 20 Years</p>
+                            </div>
+                            <i class="fas fa-chevron-right text-blue-500 opacity-0 group-hover:opacity-100 transition"></i>
+                        </button>
+                        
+                        <button class="loan-type-btn w-full text-left p-4 bg-green-50 hover:bg-green-100 rounded-xl transition flex justify-between items-center group" data-amount="1000000" data-rate="10.5" data-tenure="5">
+                            <div>
+                                <span class="font-medium text-lg">🚗 Car Loan</span>
+                                <p class="text-xs text-gray-600 mt-1">₹10 Lakhs @ 10.5% for 5 Years</p>
+                            </div>
+                            <i class="fas fa-chevron-right text-green-500 opacity-0 group-hover:opacity-100 transition"></i>
+                        </button>
+                        
+                        <button class="loan-type-btn w-full text-left p-4 bg-yellow-50 hover:bg-yellow-100 rounded-xl transition flex justify-between items-center group" data-amount="200000" data-rate="12" data-tenure="3">
+                            <div>
+                                <span class="font-medium text-lg">💼 Personal Loan</span>
+                                <p class="text-xs text-gray-600 mt-1">₹2 Lakhs @ 12% for 3 Years</p>
+                            </div>
+                            <i class="fas fa-chevron-right text-yellow-500 opacity-0 group-hover:opacity-100 transition"></i>
+                        </button>
+                        
+                        <button class="loan-type-btn w-full text-left p-4 bg-purple-50 hover:bg-purple-100 rounded-xl transition flex justify-between items-center group" data-amount="10000000" data-rate="7.5" data-tenure="15">
+                            <div>
+                                <span class="font-medium text-lg">🎓 Education Loan</span>
+                                <p class="text-xs text-gray-600 mt-1">₹1 Crore @ 7.5% for 15 Years</p>
+                            </div>
+                            <i class="fas fa-chevron-right text-purple-500 opacity-0 group-hover:opacity-100 transition"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Calculation History -->
+                <div class="bg-white rounded-2xl card-shadow p-4 md:p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-semibold text-gray-800 flex items-center">
+                            <i class="fas fa-history text-indigo-600 mr-2"></i>
+                            Recent Calculations
+                        </h2>
+                        <button id="clearHistory" class="text-sm text-red-500 hover:text-red-700 flex items-center">
+                            <i class="fas fa-trash-alt mr-1"></i> Clear
+                        </button>
+                    </div>
+                    <div id="historyList" class="space-y-3 max-h-80 overflow-y-auto">
+                        <!-- History items will be added here dynamically -->
+                    </div>
+                </div>
+                
+                <!-- EMI Info Card -->
+                <div class="bg-indigo-600 rounded-2xl card-shadow p-6 text-white">
+                    <h3 class="text-lg font-semibold mb-3 flex items-center">
+                        <i class="fas fa-lightbulb mr-2"></i>
+                        What is EMI?
+                    </h3>
+                    <p class="text-sm opacity-90 leading-relaxed">
+                        EMI (Equated Monthly Installment) is the fixed amount you pay monthly to your lender until the loan is fully paid. It includes both principal and interest components.
+                    </p>
+                    <div class="mt-4 pt-4 border-t border-indigo-400">
+                        <p class="text-xs opacity-75">
+                            Formula: EMI = [P x R x (1+R)^N]/[(1+R)^N-1]
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- How to Use Section -->
+        <div class="mt-12 bg-white rounded-2xl card-shadow p-6 md:p-8 no-print">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 flex items-center">
+                <i class="fas fa-question-circle text-indigo-600 mr-3"></i>
+                How to Use EMI Calculator?
+            </h2>
+            
+            <div class="grid md:grid-cols-4 gap-4">
+                <div class="text-center p-4">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-xl font-bold text-indigo-600">1</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">Enter Loan Amount</h3>
+                    <p class="text-gray-600 text-sm">Use slider or quick amount buttons</p>
+                </div>
+                <div class="text-center p-4">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-xl font-bold text-indigo-600">2</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">Set Interest Rate</h3>
+                    <p class="text-gray-600 text-sm">Adjust rate from 1% to 20%</p>
+                </div>
+                <div class="text-center p-4">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-xl font-bold text-indigo-600">3</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">Choose Tenure</h3>
+                    <p class="text-gray-600 text-sm">Select years from 1 to 30</p>
+                </div>
+                <div class="text-center p-4">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-xl font-bold text-indigo-600">4</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">Get Results</h3>
+                    <p class="text-gray-600 text-sm">View EMI and full breakdown</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FAQ Section -->
+        <div class="mt-8 bg-white rounded-2xl card-shadow p-6 md:p-8 no-print">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 flex items-center">
+                <i class="fas fa-star text-indigo-600 mr-3"></i>
+                Frequently Asked Questions
+            </h2>
+            
+            <div class="space-y-4">
+                <div class="border rounded-xl p-4 hover:border-indigo-200 transition">
+                    <h3 class="font-semibold text-lg mb-2 flex items-center">
+                        <i class="fas fa-question-circle text-indigo-500 mr-2 text-sm"></i>
+                        How is EMI calculated?
+                    </h3>
+                    <p class="text-gray-600">EMI is calculated using the formula: EMI = [P x R x (1+R)^N]/[(1+R)^N-1], where P = Loan Amount, R = Monthly Interest Rate, N = Number of Months.</p>
+                </div>
+                
+                <div class="border rounded-xl p-4 hover:border-indigo-200 transition">
+                    <h3 class="font-semibold text-lg mb-2 flex items-center">
+                        <i class="fas fa-question-circle text-indigo-500 mr-2 text-sm"></i>
+                        Is this calculator free?
+                    </h3>
+                    <p class="text-gray-600">Yes, it's completely free with unlimited calculations. No registration or payment required.</p>
+                </div>
+                
+                <div class="border rounded-xl p-4 hover:border-indigo-200 transition">
+                    <h3 class="font-semibold text-lg mb-2 flex items-center">
+                        <i class="fas fa-question-circle text-indigo-500 mr-2 text-sm"></i>
+                        Can I calculate different loan types?
+                    </h3>
+                    <p class="text-gray-600">Yes, you can calculate Home Loan, Car Loan, Personal Loan, Education Loan, and any other type of loan using this calculator.</p>
+                </div>
+                
+                <div class="border rounded-xl p-4 hover:border-indigo-200 transition">
+                    <h3 class="font-semibold text-lg mb-2 flex items-center">
+                        <i class="fas fa-question-circle text-indigo-500 mr-2 text-sm"></i>
+                        What is the maximum loan amount?
+                    </h3>
+                    <p class="text-gray-600">You can calculate up to ₹5 Crore (50,000,000) with this calculator.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Related Tools -->
+        <div class="mt-8 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl p-6 no-print">
+            <h2 class="text-xl font-bold mb-4 text-gray-800 flex items-center">
+                <i class="fas fa-tools text-indigo-600 mr-3"></i>
+                Related Finance Tools
+            </h2>
+            <div class="flex flex-wrap gap-2">
+                <a href="fd-calculator.html" class="bg-white px-4 py-2 rounded-full text-sm hover:bg-indigo-600 hover:text-white transition shadow-sm">FD Calculator</a>
+                <a href="rd-calculator.html" class="bg-white px-4 py-2 rounded-full text-sm hover:bg-indigo-600 hover:text-white transition shadow-sm">RD Calculator</a>
+                <a href="ppf-calculator.html" class="bg-white px-4 py-2 rounded-full text-sm hover:bg-indigo-600 hover:text-white transition shadow-sm">PPF Calculator</a>
+                <a href="gst-calculator-2.html" class="bg-white px-4 py-2 rounded-full text-sm hover:bg-indigo-600 hover:text-white transition shadow-sm">GST Calculator</a>
+                <a href="sip-calculator.html" class="bg-white px-4 py-2 rounded-full text-sm hover:bg-indigo-600 hover:text-white transition shadow-sm">SIP Calculator</a>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2"></div>
+
+    <!-- Footer -->
+    <footer class="mt-12 py-6 text-center text-white opacity-80 no-print">
+        <div class="container mx-auto px-4">
+            <p>© 2026 Smart CSC Tools. All rights reserved. | 
+                <a href="privacy.html" class="hover:text-white underline">Privacy</a> | 
+                <a href="terms.html" class="hover:text-white underline">Terms</a> | 
+                <a href="contact.html" class="hover:text-white underline">Contact</a>
+            </p>
+            
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const loanAmountSlider = document.getElementById('loanAmount');
+            const interestRateSlider = document.getElementById('interestRate');
+            const loanTenureSlider = document.getElementById('loanTenure');
+            const calculateBtn = document.getElementById('calculateBtn');
+            const resultsSection = document.getElementById('results');
+            const historyList = document.getElementById('historyList');
+            const clearHistoryBtn = document.getElementById('clearHistory');
+            const printBtn = document.getElementById('printResults');
+            const downloadBtn = document.getElementById('downloadPDF');
+            
+            // Value display elements
+            const loanAmountValue = document.getElementById('loanAmountValue');
+            const interestRateValue = document.getElementById('interestRateValue');
+            const loanTenureValue = document.getElementById('loanTenureValue');
+            
+            // Result elements
+            const monthlyEmiEl = document.getElementById('monthlyEmi');
+            const totalInterestEl = document.getElementById('totalInterest');
+            const totalPaymentEl = document.getElementById('totalPayment');
+            const principalAmountEl = document.getElementById('principalAmount');
+            const totalMonthsEl = document.getElementById('totalMonths');
+            const yearlyBreakdownEl = document.getElementById('yearlyBreakdown');
+            
+            // Chart variable
+            let amortizationChart = null;
+            
+            // Load history from localStorage
+            let calculationHistory = JSON.parse(localStorage.getItem('emiCalculatorHistory')) || [];
+            updateHistoryDisplay();
+            
+            // Quick amount buttons
+            document.querySelectorAll('.quick-amount').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const amount = this.getAttribute('data-amount');
+                    loanAmountSlider.value = amount;
+                    loanAmountValue.textContent = formatCurrency(amount);
+                    calculateEMI();
+                    showToast(`Amount set to ${formatCurrency(amount)}`, 'success');
+                });
+            });
+            
+            // Common loan type buttons
+            document.querySelectorAll('.loan-type-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    loanAmountSlider.value = this.getAttribute('data-amount');
+                    interestRateSlider.value = this.getAttribute('data-rate');
+                    loanTenureSlider.value = this.getAttribute('data-tenure');
+                    
+                    loanAmountValue.textContent = formatCurrency(loanAmountSlider.value);
+                    interestRateValue.textContent = `${interestRateSlider.value}%`;
+                    loanTenureValue.textContent = `${loanTenureSlider.value} Years`;
+                    
+                    calculateEMI();
+                    showToast('Loan type loaded successfully!', 'success');
+                });
+            });
+            
+            // Event Listeners
+            calculateBtn.addEventListener('click', calculateEMI);
+            clearHistoryBtn.addEventListener('click', clearHistory);
+            printBtn.addEventListener('click', printResults);
+            downloadBtn.addEventListener('click', downloadAsPDF);
+            
+            // Update slider value displays
+            loanAmountSlider.addEventListener('input', function() {
+                loanAmountValue.textContent = formatCurrency(this.value);
+            });
+            
+            interestRateSlider.addEventListener('input', function() {
+                interestRateValue.textContent = `${this.value}%`;
+            });
+            
+            loanTenureSlider.addEventListener('input', function() {
+                loanTenureValue.textContent = `${this.value} Years`;
+            });
+            
+            // Keyboard support for sliders
+            [loanAmountSlider, interestRateSlider, loanTenureSlider].forEach(slider => {
+                slider.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') {
+                        calculateEMI();
+                    }
+                });
+            });
+            
+            // Format currency function
+            function formatCurrency(amount) {
+                return new Intl.NumberFormat('en-IN', {
+                    style: 'currency',
+                    currency: 'INR',
+                    maximumFractionDigits: 0
+                }).format(amount).replace('₹', '₹');
+            }
+            
+            // Calculate EMI function
+            function calculateEMI() {
+                try {
+                    const loanAmount = parseFloat(loanAmountSlider.value);
+                    const interestRate = parseFloat(interestRateSlider.value);
+                    const loanTenure = parseFloat(loanTenureSlider.value);
+                    
+                    // Validation
+                    if (loanAmount < 10000 || loanAmount > 50000000) {
+                        showToast('Please enter loan amount between ₹10,000 and ₹5 Crore', 'error');
+                        return;
+                    }
+                    
+                    if (interestRate < 1 || interestRate > 20) {
+                        showToast('Please enter interest rate between 1% and 20%', 'error');
+                        return;
+                    }
+                    
+                    if (loanTenure < 1 || loanTenure > 30) {
+                        showToast('Please enter loan tenure between 1 and 30 years', 'error');
+                        return;
+                    }
+                    
+                    // Calculate monthly interest rate
+                    const monthlyInterestRate = interestRate / 12 / 100;
+                    
+                    // Calculate number of monthly installments
+                    const numberOfMonths = loanTenure * 12;
+                    
+                    // Calculate EMI
+                    let emi;
+                    if (monthlyInterestRate === 0) {
+                        emi = loanAmount / numberOfMonths;
+                    } else {
+                        emi = loanAmount * monthlyInterestRate * 
+                               Math.pow(1 + monthlyInterestRate, numberOfMonths) / 
+                               (Math.pow(1 + monthlyInterestRate, numberOfMonths) - 1);
+                    }
+                    
+                    // Calculate total payment and interest
+                    const totalPayment = emi * numberOfMonths;
+                    const totalInterest = totalPayment - loanAmount;
+                    
+                    // Update UI
+                    monthlyEmiEl.textContent = formatCurrency(emi);
+                    totalInterestEl.textContent = formatCurrency(totalInterest);
+                    totalPaymentEl.textContent = formatCurrency(totalPayment);
+                    principalAmountEl.textContent = formatCurrency(loanAmount);
+                    totalMonthsEl.textContent = numberOfMonths;
+                    
+                    // Generate amortization schedule
+                    generateAmortizationSchedule(loanAmount, monthlyInterestRate, numberOfMonths, emi);
+                    
+                    // Show results
+                    resultsSection.classList.remove('hidden');
+                    
+                    // Add to history
+                    addToHistory({
+                        loanAmount,
+                        interestRate,
+                        loanTenure,
+                        emi,
+                        totalInterest,
+                        totalPayment,
+                        timestamp: new Date().toISOString()
+                    });
+                    
+                } catch (error) {
+                    showToast('Error calculating EMI', 'error');
+                    console.error(error);
+                }
+            }
+            
+            // Generate amortization schedule
+            function generateAmortizationSchedule(principal, monthlyRate, months, emi) {
+                let balance = principal;
+                let yearlyData = [];
+                let yearlyPrincipal = 0;
+                let yearlyInterest = 0;
+                
+                yearlyBreakdownEl.innerHTML = '';
+                
+                for (let month = 1; month <= months; month++) {
+                    const interestPayment = balance * monthlyRate;
+                    const principalPayment = emi - interestPayment;
+                    
+                    yearlyPrincipal += principalPayment;
+                    yearlyInterest += interestPayment;
+                    
+                    balance -= principalPayment;
+                    
+                    if (month % 12 === 0 || month === months) {
+                        const year = Math.ceil(month / 12);
+                        
+                        yearlyData.push({
+                            year,
+                            principalPaid: yearlyPrincipal,
+                            interestPaid: yearlyInterest,
+                            remainingBalance: balance > 0 ? balance : 0
+                        });
+                        
+                        // Add row to table
+                        const row = document.createElement('tr');
+                        row.className = 'border-b border-gray-200 hover:bg-gray-100 transition';
+                        row.innerHTML = `
+                            <td class="py-3 px-2 text-gray-700 font-medium">Year ${year}</td>
+                            <td class="py-3 px-2 text-right text-green-600 font-medium">${formatCurrency(yearlyPrincipal)}</td>
+                            <td class="py-3 px-2 text-right text-red-500 font-medium">${formatCurrency(yearlyInterest)}</td>
+                            <td class="py-3 px-2 text-right text-indigo-600 font-medium">${formatCurrency(Math.max(0, balance))}</td>
+                        `;
+                        yearlyBreakdownEl.appendChild(row);
+                        
+                        yearlyPrincipal = 0;
+                        yearlyInterest = 0;
+                    }
+                }
+                
+                updateChart(yearlyData);
+            }
+            
+            // Update chart
+            function updateChart(yearlyData) {
+                const ctx = document.getElementById('amortizationChart').getContext('2d');
+                
+                if (amortizationChart) {
+                    amortizationChart.destroy();
+                }
+                
+                const years = yearlyData.map(data => `Y-${data.year}`);
+                const principalData = yearlyData.map(data => data.principalPaid);
+                const interestData = yearlyData.map(data => data.interestPaid);
+                
+                amortizationChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: years,
+                        datasets: [
+                            {
+                                label: 'Principal Paid',
+                                data: principalData,
+                                backgroundColor: 'rgba(79, 70, 229, 0.7)',
+                                borderColor: 'rgba(79, 70, 229, 1)',
+                                borderWidth: 1
+                            },
+                            {
+                                label: 'Interest Paid',
+                                data: interestData,
+                                backgroundColor: 'rgba(244, 63, 94, 0.7)',
+                                borderColor: 'rgba(244, 63, 94, 1)',
+                                borderWidth: 1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: { stacked: true },
+                            y: { 
+                                stacked: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return '₹' + (value / 100000).toFixed(1) + 'L';
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: { position: 'bottom' },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.dataset.label + ': ' + formatCurrency(context.raw);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Add to history
+            function addToHistory(calculation) {
+                calculationHistory.unshift(calculation);
+                
+                if (calculationHistory.length > 10) {
+                    calculationHistory.pop();
+                }
+                
+                localStorage.setItem('emiCalculatorHistory', JSON.stringify(calculationHistory));
+                updateHistoryDisplay();
+                showToast('Calculation saved to history', 'success');
+            }
+            
+            // Update history display
+            function updateHistoryDisplay() {
+                if (calculationHistory.length === 0) {
+                    historyList.innerHTML = `
+                        <div class="text-center py-8 text-gray-500">
+                            <i class="fas fa-history text-4xl mb-3 opacity-50"></i>
+                            <p>No calculations yet</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                historyList.innerHTML = '';
+                
+                calculationHistory.forEach((calc, index) => {
+                    const date = new Date(calc.timestamp);
+                    const timeString = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    
+                    const item = document.createElement('div');
+                    item.className = 'history-item bg-gray-50 rounded-lg p-3 hover:shadow-md transition cursor-pointer';
+                    item.innerHTML = `
+                        <div class="flex justify-between items-start">
+                            <div onclick="loadHistoryItem(${index})" class="flex-1">
+                                <p class="font-medium text-indigo-600">${formatCurrency(calc.emi)}/month</p>
+                                <p class="text-sm text-gray-600">${formatCurrency(calc.loanAmount)} @ ${calc.interestRate}%</p>
+                                <p class="text-xs text-gray-500">${calc.loanTenure} years • ${timeString}</p>
+                            </div>
+                            <button onclick="removeHistoryItem(${index})" class="text-red-400 hover:text-red-600 p-1">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    `;
+                    historyList.appendChild(item);
+                });
+            }
+            
+            // Load history item (make global)
+            window.loadHistoryItem = function(index) {
+                const calc = calculationHistory[index];
+                if (calc) {
+                    loanAmountSlider.value = calc.loanAmount;
+                    interestRateSlider.value = calc.interestRate;
+                    loanTenureSlider.value = calc.loanTenure;
+                    
+                    loanAmountValue.textContent = formatCurrency(calc.loanAmount);
+                    interestRateValue.textContent = `${calc.interestRate}%`;
+                    loanTenureValue.textContent = `${calc.loanTenure} Years`;
+                    
+                    calculateEMI();
+                    showToast('Calculation loaded from history', 'success');
+                }
+            };
+            
+            // Remove history item
+            window.removeHistoryItem = function(index) {
+                calculationHistory.splice(index, 1);
+                localStorage.setItem('emiCalculatorHistory', JSON.stringify(calculationHistory));
+                updateHistoryDisplay();
+                showToast('Item removed from history', 'info');
+            };
+            
+            // Clear history
+            function clearHistory() {
+                if (calculationHistory.length > 0 && confirm('Are you sure you want to clear all history?')) {
+                    calculationHistory = [];
+                    localStorage.removeItem('emiCalculatorHistory');
+                    updateHistoryDisplay();
+                    showToast('History cleared', 'info');
+                }
+            }
+            
+            // Print results
+            function printResults() {
+                window.print();
+            }
+            
+            // Download as PDF
+            function downloadAsPDF() {
+                showToast('Preparing PDF...', 'info');
+                setTimeout(() => {
+                    window.print();
+                }, 500);
+            }
+            
+            // Show toast
+            function showToast(message, type = 'info') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                
+                const colors = {
+                    success: 'bg-green-500',
+                    error: 'bg-red-500',
+                    info: 'bg-blue-500',
+                    warning: 'bg-yellow-500'
+                };
+                
+                const icons = {
+                    success: 'fa-check-circle',
+                    error: 'fa-exclamation-circle',
+                    info: 'fa-info-circle',
+                    warning: 'fa-exclamation-triangle'
+                };
+                
+                toast.className = `toast-message ${colors[type]} text-white px-6 py-3 rounded-lg shadow-lg flex items-center`;
+                toast.innerHTML = `
+                    <i class="fas ${icons[type]} mr-3"></i>
+                    ${message}
+                `;
+                
+                container.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.remove();
+                }, 3000);
+            }
+            
+            // Share functions
+            window.shareOnWhatsApp = function() {
+                const text = 'Check out this free EMI Calculator - Calculate your loan EMI instantly!';
+                const url = window.location.href;
+                window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, '_blank');
+            };
+            
+            window.shareOnFacebook = function() {
+                const url = window.location.href;
+                window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
+            };
+            
+            window.shareOnTwitter = function() {
+                const text = 'Free Online EMI Calculator - Calculate Home Loan, Car Loan & Personal Loan EMI';
+                const url = window.location.href;
+                window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
+            };
+            
+            window.copyToClipboard = function() {
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    showToast('Link copied to clipboard!', 'success');
+                }).catch(() => {
+                    showToast('Failed to copy link', 'error');
+                });
+            };
+            
+            // Calculate on page load
+            calculateEMI();
+        });
+    </script>
+</body>
+
+<!-- Mirrored from https://smartcsctools.org/loan-emi-calculator.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 17:58:11 GMT -->
+</html>

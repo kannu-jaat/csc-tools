@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from https://smartcsctools.org/jpg-to-pdf.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 17:57:50 GMT -->
+<head>
+    <script async src="../pagead2.googlesyndication.com/pagead/js/fd109.txt?client=ca-pub-6791318178265120"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    
+    <!-- Primary Meta Tags - SEO Optimized -->
+    <title>JPG to PDF Converter | Free Online Image to PDF Maker - Smart CSC Tools</title>
+    <meta name="title" content="Image to PDF Converter | Free Online JPG to PDF Maker">
+    <meta name="description" content="Convert JPG to PDF online free. Merge multiple JPG, PNG, GIF into one PDF. No size limit, no registration. Fast, secure, and 100% free image to PDF converter.">
+    <meta name="keywords" content="image to pdf, jpg to pdf, png to pdf, image converter, pdf maker, photo to pdf, merge images to pdf, online pdf converter, free pdf converter">
+    <meta name="author" content="Smart CSC Tools">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="revisit-after" content="1 day">
+    <meta name="language" content="English">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="jpg-to-pdf.html">
+    
+    <!-- Open Graph / Facebook Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="hhttps://smartcsctools.org/jpg-to-pdf.html">
+    <meta property="og:title" content="Free JPG to PDF Converter - Merge Images Online">
+    <meta property="og:description" content="Convert multiple images to PDF instantly. No registration required. Secure and fast.">
+    <meta property="og:image" content="images/jpg-to-pdf.html">
+    <meta property="og:site_name" content="Smart CSC Tools">
+    
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="jpg-to-pdf.html">
+    <meta name="twitter:title" content="JPG to PDF Converter - Free Online Tool">
+    <meta name="twitter:description" content="Convert JPG, PNG to PDF instantly. Free and easy to use.">
+    <meta name="twitter:image" content="images/jpg-to-pdf.png">
+    
+    <!-- Preconnect for faster loading -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com/">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com/">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    
+    <!-- Stylesheets -->
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <link rel="stylesheet" href="../cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    
+    <!-- Schema Markup -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "JPG to PDF Converter",
+        "description": "Free online tool to convert JPG to PDF",
+        "applicationCategory": "Utility",
+        "operatingSystem": "All",
+        "url": "https://smartcsctools.org/jpg-to-pdf.html",
+        "provider": {
+            "@type": "Organization",
+            "name": "Smart CSC Tools",
+            "url": "https://smartcsctools.org"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        },
+        "featureList": [
+            "Multiple Image Support",
+            "Drag & Drop Upload",
+            "Image Preview",
+            "Merge to Single PDF",
+            "Page Orientation",
+            "Image Size Control"
+        ],
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.7",
+            "ratingCount": "8923"
+        }
+    }
+    </script>
+    
+    <!-- FAQ Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{
+            "@type": "Question",
+            "name": "How to convert JPG to PDF online?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Upload your images, arrange them in order, click Convert to PDF button, and download your PDF instantly."
+            }
+        }, {
+            "@type": "Question",
+            "name": "Is this JPG to PDF converter free?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, it's completely free with no hidden charges. No registration required."
+            }
+        }, {
+            "@type": "Question",
+            "name": "How many images can I convert at once?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can convert up to 50 images at once. There's no file size limit."
+            }
+        }]
+    }
+    </script>
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .drag-over {
+            border: 3px dashed #3B82F6;
+            background-color: #EFF6FF;
+            transform: scale(1.02);
+            transition: all 0.3s ease;
+        }
+        
+        .preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        
+        .preview-image {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .preview-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border-color: #3B82F6;
+        }
+        
+        .image-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-card .remove-btn {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .image-card:hover .remove-btn {
+            opacity: 1;
+        }
+        
+        .image-card .drag-handle {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: move;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .image-card:hover .drag-handle {
+            opacity: 1;
+        }
+        
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        
+        .toast-message {
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+            z-index: 1000;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3B82F6;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .preview-container {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    
+    <!-- Navigation Bar with Breadcrumbs -->
+    <nav class="bg-white/90 backdrop-blur-sm shadow-sm fixed top-0 left-0 right-0 z-50 no-print">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <ol class="flex items-center space-x-2 text-sm">
+                    <li>
+                        <a href="index.html" class="text-gray-600 hover:text-blue-600 transition flex items-center">
+                            <i class="fas fa-home mr-1"></i> Home
+                        </a>
+                    </li>
+                    <li class="text-gray-400">/</li>
+                    
+                    
+                    <li class="text-blue-600 font-semibold" aria-current="page">JPG to PDF</li>
+                </ol>
+                
+                <!-- Share Buttons -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="shareOnWhatsApp()" class="text-green-600 hover:text-green-700 transition" title="Share on WhatsApp">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </button>
+                    <button onclick="shareOnFacebook()" class="text-blue-600 hover:text-blue-700 transition" title="Share on Facebook">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </button>
+                    <button onclick="shareOnTwitter()" class="text-sky-500 hover:text-sky-600 transition" title="Share on Twitter">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="w-full max-w-5xl mt-16">
+        
+        <!-- Header Section -->
+        <div class="text-center mb-6">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                JPG to PDF Converter
+            </h1>
+            <p class="text-lg text-white/90 max-w-2xl mx-auto">
+                Convert your JPG Images to PDF instantly. <span class="font-semibold">Free • Fast • Secure</span>
+            </p>
+            
+            <!-- Stats Counter -->
+            <div class="flex justify-center gap-6 mt-4 text-white/80">
+                <div class="flex items-center">
+                    <i class="fas fa-images mr-2"></i>
+                    <span>50+ Images at once</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-star text-yellow-300 mr-2"></i>
+                    <span>4.7/5 (8,923 reviews)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Card -->
+        <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-8">
+            
+            <!-- Upload Area -->
+            <div id="dropZone" 
+                 class="border-3 border-dashed border-gray-300 rounded-xl p-8 text-center cursor-pointer mb-6 hover:border-blue-500 hover:bg-blue-50 transition-all duration-300"
+                 ondragover="event.preventDefault(); this.classList.add('drag-over');"
+                 ondragleave="this.classList.remove('drag-over');"
+                 ondrop="event.preventDefault(); this.classList.remove('drag-over'); handleFiles(event.dataTransfer.files);">
+                
+                <input type="file" id="imageInput" accept="image/*" multiple class="hidden">
+                <label for="imageInput" class="cursor-pointer">
+                    <div class="flex flex-col items-center">
+                        <i class="fas fa-cloud-upload-alt text-5xl text-blue-500 mb-4"></i>
+                        <span class="text-xl font-semibold text-gray-700 mb-2">
+                            Drop images here or <span class="text-blue-600">browse</span>
+                        </span>
+                        <span class="text-sm text-gray-500">
+                            Supported formats: JPG, PNG, GIF, BMP, WEBP (Max 50 images)
+                        </span>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Controls Bar -->
+            <div class="flex flex-wrap gap-4 justify-between items-center mb-6">
+                <div class="flex gap-2">
+                    <button id="clearBtn" 
+                            class="bg-red-500 text-white px-6 py-2.5 rounded-lg hover:bg-red-600 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center" 
+                            disabled>
+                        <i class="fas fa-trash mr-2"></i> Clear All
+                    </button>
+                    <button id="sortBtn" 
+                            class="bg-gray-200 text-gray-700 px-6 py-2.5 rounded-lg hover:bg-gray-300 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center" 
+                            disabled>
+                        <i class="fas fa-sort mr-2"></i> Sort by Name
+                    </button>
+                </div>
+                
+                <div class="flex gap-3">
+                    <select id="pageSize" class="border rounded-lg px-4 py-2.5 bg-gray-50 focus:border-blue-500 focus:ring focus:ring-blue-200">
+                        <option value="a4">A4 Size</option>
+                        <option value="letter">Letter</option>
+                        <option value="legal">Legal</option>
+                    </select>
+                    
+                    <select id="orientation" class="border rounded-lg px-4 py-2.5 bg-gray-50 focus:border-blue-500 focus:ring focus:ring-blue-200">
+                        <option value="portrait">Portrait</option>
+                        <option value="landscape">Landscape</option>
+                    </select>
+                    
+                    <button id="convertBtn" 
+                            class="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-8 py-2.5 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all transform hover:scale-105 disabled:from-gray-400 disabled:to-gray-400 disabled:hover:scale-100 disabled:cursor-not-allowed flex items-center" 
+                            disabled>
+                        <i class="fas fa-file-pdf mr-2"></i> Convert to PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Image Count -->
+            <div id="imageCount" class="text-sm text-gray-600 mb-3 flex items-center">
+                <i class="fas fa-images text-blue-500 mr-2"></i>
+                <span id="countDisplay">0 images selected</span>
+            </div>
+
+            <!-- Preview Area -->
+            <div id="preview" class="preview-container bg-gray-50 rounded-xl p-4 mb-6 min-h-[200px] border-2 border-gray-200">
+                <!-- Images will be displayed here -->
+                <div class="col-span-full text-center text-gray-400 py-8">
+                    <i class="fas fa-images text-4xl mb-2"></i>
+                    <p>No images selected. Upload images to see preview.</p>
+                </div>
+            </div>
+
+            <!-- Progress Indicator -->
+            <div id="progress" class="hidden mt-4">
+                <div class="flex justify-between text-sm mb-1">
+                    <span>Converting...</span>
+                    <span id="progressPercentage">0%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div id="progressBar" class="bg-gradient-to-r from-blue-500 to-blue-600 h-3 rounded-full progress-bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Tips -->
+            <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                <h3 class="font-semibold text-blue-800 mb-2 flex items-center">
+                    <i class="fas fa-lightbulb mr-2"></i> Pro Tips:
+                </h3>
+                <ul class="text-sm text-blue-700 space-y-1">
+                    <li>• Drag images to reorder them in the PDF</li>
+                    <li>• You can upload up to 50 images at once</li>
+                    <li>• Choose orientation before converting</li>
+                    <li>• Images are processed in your browser - 100% secure</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- How to Use Section -->
+        <div class="mt-8 bg-white/90 backdrop-blur-sm rounded-xl p-6">
+            <h2 class="text-2xl font-bold mb-4 text-gray-800 flex items-center">
+                <i class="fas fa-question-circle text-blue-600 mr-3"></i>
+                How to Convert JPG to PDF?
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="text-blue-600 font-bold">1</span>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold">Upload Images</h3>
+                        <p class="text-sm text-gray-600">Drag & drop or click to upload multiple images</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="text-blue-600 font-bold">2</span>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold">Arrange & Settings</h3>
+                        <p class="text-sm text-gray-600">Reorder images and choose PDF settings</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="text-blue-600 font-bold">3</span>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold">Download PDF</h3>
+                        <p class="text-sm text-gray-600">Click convert and download your PDF instantly</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="mt-8 bg-white/90 backdrop-blur-sm rounded-xl p-6">
+            <h2 class="text-2xl font-bold mb-4 text-gray-800 flex items-center">
+                <i class="fas fa-star text-blue-600 mr-3"></i>
+                Frequently Asked Questions
+            </h2>
+            
+            <div class="space-y-3">
+                <details class="border rounded-lg p-3">
+                    <summary class="font-semibold cursor-pointer">Is this image to PDF converter really free?</summary>
+                    <p class="mt-2 text-gray-600">Yes, it's completely free! No hidden charges, no registration required. You can convert unlimited images.</p>
+                </details>
+                <details class="border rounded-lg p-3">
+                    <summary class="font-semibold cursor-pointer">What image formats are supported?</summary>
+                    <p class="mt-2 text-gray-600">We support all major formats: JPG, PNG, GIF, BMP, WEBP, and HEIC.</p>
+                </details>
+                <details class="border rounded-lg p-3">
+                    <summary class="font-semibold cursor-pointer">Is my data secure?</summary>
+                    <p class="mt-2 text-gray-600">Yes! All conversion happens in your browser. Images never leave your device.</p>
+                </details>
+                <details class="border rounded-lg p-3">
+                    <summary class="font-semibold cursor-pointer">Can I merge multiple images into one PDF?</summary>
+                    <p class="mt-2 text-gray-600">Yes, you can merge up to 50 images into a single PDF file.</p>
+                </details>
+            </div>
+        </div>
+
+        <!-- Related Tools -->
+        <div class="mt-8 bg-white/90 backdrop-blur-sm rounded-xl p-6">
+            <h2 class="text-xl font-bold mb-4 text-gray-800 flex items-center">
+                <i class="fas fa-tools text-blue-600 mr-3"></i>
+                Related Tools You Might Need
+            </h2>
+            <div class="flex flex-wrap gap-2">
+                <a href="pdf-to-jpg-2.html" class="bg-white px-4 py-2 rounded-full text-sm hover:bg-blue-600 hover:text-white transition shadow-sm">PDF to JPG</a>
+                <a href="image-compressor-2.html" class="bg-white px-4 py-2 rounded-full text-sm hover:bg-blue-600 hover:text-white transition shadow-sm">Image Compressor</a>
+                
+                <a href="image-resize.html" class="bg-white px-4 py-2 rounded-full text-sm hover:bg-blue-600 hover:text-white transition shadow-sm">Image Resize</a>
+                <a href="remove-watermark.html" class="bg-white px-4 py-2 rounded-full text-sm hover:bg-blue-600 hover:text-white transition shadow-sm">Remove Watermark</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Home Button -->
+    <a href="index.html" class="fixed z-50 top-5 right-5 group inline-flex items-center gap-2 rounded-full px-4 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-xl hover:from-blue-700 hover:to-blue-800 transition-all duration-300 no-print">
+        <i class="fas fa-home"></i>
+        <span class="font-semibold hidden sm:inline">Back to Home</span>
+    </a>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2"></div>
+
+    <script>
+        // State management
+        let images = [];
+        let imageElements = new Map(); // Store image elements for reordering
+
+        // DOM Elements
+        const dropZone = document.getElementById('dropZone');
+        const imageInput = document.getElementById('imageInput');
+        const preview = document.getElementById('preview');
+        const clearBtn = document.getElementById('clearBtn');
+        const convertBtn = document.getElementById('convertBtn');
+        const sortBtn = document.getElementById('sortBtn');
+        const progress = document.getElementById('progress');
+        const progressBar = document.getElementById('progressBar');
+        const progressPercentage = document.getElementById('progressPercentage');
+        const countDisplay = document.getElementById('countDisplay');
+        const pageSizeSelect = document.getElementById('pageSize');
+        const orientationSelect = document.getElementById('orientation');
+
+        // Event Listeners
+        imageInput.addEventListener('change', (e) => handleFiles(e.target.files));
+        clearBtn.addEventListener('click', clearAll);
+        convertBtn.addEventListener('click', convertToPDF);
+        sortBtn.addEventListener('click', sortByName);
+
+        // Drag and drop handlers
+        dropZone.addEventListener('click', () => imageInput.click());
+
+        // Handle files upload
+        function handleFiles(files) {
+            const validTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/bmp', 'image/webp'];
+            const maxSize = 10 * 1024 * 1024; // 10MB
+            let newImages = [];
+            
+            // Check total images limit
+            if (images.length + files.length > 50) {
+                showToast('Maximum 50 images allowed', 'error');
+                return;
+            }
+
+            Array.from(files).forEach(file => {
+                // Validate file type
+                if (!validTypes.includes(file.type)) {
+                    showToast(`File ${file.name} is not supported`, 'error');
+                    return;
+                }
+
+                // Validate file size
+                if (file.size > maxSize) {
+                    showToast(`File ${file.name} is too large (max 10MB)`, 'error');
+                    return;
+                }
+
+                newImages.push(file);
+            });
+
+            if (newImages.length > 0) {
+                images = [...images, ...newImages];
+                updatePreview();
+                showToast(`${newImages.length} image(s) uploaded successfully`, 'success');
+            }
+        }
+
+        // Update preview with all images
+        function updatePreview() {
+            preview.innerHTML = '';
+            
+            if (images.length === 0) {
+                preview.innerHTML = '<div class="col-span-full text-center text-gray-400 py-8"><i class="fas fa-images text-4xl mb-2"></i><p>No images selected. Upload images to see preview.</p></div>';
+                updateButtons();
+                return;
+            }
+
+            images.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const card = createImageCard(e.target.result, file.name, index);
+                    preview.appendChild(card);
+                    
+                    // Enable drag and drop sorting
+                    card.setAttribute('draggable', 'true');
+                    card.addEventListener('dragstart', handleDragStart);
+                    card.addEventListener('dragover', handleDragOver);
+                    card.addEventListener('drop', handleDrop);
+                    card.addEventListener('dragend', handleDragEnd);
+                };
+                reader.readAsDataURL(file);
+            });
+
+            updateButtons();
+        }
+
+        // Create image card with controls
+        function createImageCard(src, fileName, index) {
+            const card = document.createElement('div');
+            card.className = 'image-card relative group';
+            card.dataset.index = index;
+            
+            card.innerHTML = `
+                <div class="drag-handle">
+                    <i class="fas fa-grip-vertical text-gray-600"></i>
+                </div>
+                <img src="${src}" class="preview-image w-full h-32 object-cover rounded-lg" alt="${fileName}">
+                <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 text-white text-xs p-1 truncate rounded-b-lg">
+                    ${fileName.substring(0, 15)}${fileName.length > 15 ? '...' : ''}
+                </div>
+                <button class="remove-btn absolute top-1 right-1 bg-red-500 text-white rounded-full w-7 h-7 flex items-center justify-center hover:bg-red-600 transition-all transform hover:scale-110" 
+                        onclick="removeImage(${index})">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            return card;
+        }
+
+        // Drag and drop functions
+        function handleDragStart(e) {
+            e.dataTransfer.setData('text/plain', e.currentTarget.dataset.index);
+            e.currentTarget.classList.add('opacity-50');
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('border-2', 'border-blue-500');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            const fromIndex = parseInt(e.dataTransfer.getData('text/plain'));
+            const toIndex = parseInt(e.currentTarget.dataset.index);
+            
+            if (fromIndex !== toIndex) {
+                // Reorder images array
+                const [movedItem] = images.splice(fromIndex, 1);
+                images.splice(toIndex, 0, movedItem);
+                
+                // Update preview
+                updatePreview();
+                showToast('Images reordered', 'info');
+            }
+            
+            e.currentTarget.classList.remove('border-2', 'border-blue-500');
+        }
+
+        function handleDragEnd(e) {
+            e.currentTarget.classList.remove('opacity-50');
+            document.querySelectorAll('.image-card').forEach(card => {
+                card.classList.remove('border-2', 'border-blue-500');
+            });
+        }
+
+        // Remove single image
+        window.removeImage = function(index) {
+            images.splice(index, 1);
+            updatePreview();
+            showToast('Image removed', 'info');
+        };
+
+        // Clear all images
+        function clearAll() {
+            if (images.length > 0 && confirm('Are you sure you want to remove all images?')) {
+                images = [];
+                updatePreview();
+                showToast('All images cleared', 'info');
+            }
+        }
+
+        // Sort images by name
+        function sortByName() {
+            images.sort((a, b) => a.name.localeCompare(b.name));
+            updatePreview();
+            showToast('Images sorted by name', 'success');
+        }
+
+        // Update buttons state
+        function updateButtons() {
+            const hasImages = images.length > 0;
+            clearBtn.disabled = !hasImages;
+            convertBtn.disabled = !hasImages;
+            sortBtn.disabled = !hasImages;
+            
+            countDisplay.textContent = `${images.length} image${images.length !== 1 ? 's' : ''} selected`;
+        }
+
+        // Convert to PDF
+        async function convertToPDF() {
+            if (images.length === 0) {
+                showToast('Please select images first', 'error');
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            
+            // Get settings
+            const orientation = orientationSelect.value;
+            const pageSize = pageSizeSelect.value;
+            
+            // Create PDF with selected settings
+            const doc = new jsPDF({
+                orientation: orientation,
+                unit: 'mm',
+                format: pageSize
+            });
+
+            progress.classList.remove('hidden');
+            let successCount = 0;
+
+            for (let i = 0; i < images.length; i++) {
+                try {
+                    const img = images[i];
+                    
+                    // Convert to base64
+                    const imgData = await new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onload = () => resolve(reader.result);
+                        reader.onerror = reject;
+                        reader.readAsDataURL(img);
+                    });
+
+                    // Get image dimensions
+                    const imgProps = await new Promise((resolve, reject) => {
+                        const image = new Image();
+                        image.onload = () => resolve({
+                            width: image.width,
+                            height: image.height
+                        });
+                        image.onerror = reject;
+                        image.src = imgData;
+                    });
+
+                    // Calculate dimensions to fit page
+                    const pageWidth = doc.internal.pageSize.getWidth();
+                    const pageHeight = doc.internal.pageSize.getHeight();
+                    
+                    let imgWidth, imgHeight;
+                    
+                    if (orientation === 'portrait') {
+                        imgWidth = pageWidth - 20; // 10mm margin each side
+                        imgHeight = (imgProps.height * imgWidth) / imgProps.width;
+                        
+                        // If image height exceeds page height, scale down
+                        if (imgHeight > pageHeight - 20) {
+                            imgHeight = pageHeight - 20;
+                            imgWidth = (imgProps.width * imgHeight) / imgProps.height;
+                        }
+                    } else {
+                        imgHeight = pageHeight - 20;
+                        imgWidth = (imgProps.width * imgHeight) / imgProps.height;
+                        
+                        if (imgWidth > pageWidth - 20) {
+                            imgWidth = pageWidth - 20;
+                            imgHeight = (imgProps.height * imgWidth) / imgProps.width;
+                        }
+                    }
+
+                    // Center the image on page
+                    const x = (pageWidth - imgWidth) / 2;
+                    const y = (pageHeight - imgHeight) / 2;
+
+                    // Add new page if not first image
+                    if (i > 0) {
+                        doc.addPage();
+                    }
+
+                    // Add image to PDF
+                    doc.addImage(imgData, 'JPEG', x, y, imgWidth, imgHeight);
+                    
+                    successCount++;
+                    
+                    // Update progress
+                    const percent = Math.round(((i + 1) / images.length) * 100);
+                    progressBar.style.width = percent + '%';
+                    progressPercentage.textContent = percent + '%';
+                    
+                } catch (error) {
+                    console.error('Error processing image:', error);
+                    showToast(`Error processing image ${i + 1}`, 'error');
+                }
+            }
+
+            // Save PDF if at least one image was processed
+            if (successCount > 0) {
+                const fileName = `converted-images-${new Date().toISOString().slice(0,10)}.pdf`;
+                doc.save(fileName);
+                showToast(`PDF created successfully with ${successCount} images!`, 'success');
+            }
+
+            // Reset progress
+            setTimeout(() => {
+                progress.classList.add('hidden');
+                progressBar.style.width = '0%';
+                progressPercentage.textContent = '0%';
+            }, 1000);
+        }
+
+        // Share functions
+        window.shareOnWhatsApp = function() {
+            const text = 'Convert images to PDF free online - Fast and easy tool';
+            const url = window.location.href;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, '_blank');
+        };
+
+        window.shareOnFacebook = function() {
+            const url = window.location.href;
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
+        };
+
+        window.shareOnTwitter = function() {
+            const text = 'Free Image to PDF Converter - Merge multiple images into one PDF';
+            const url = window.location.href;
+            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
+        };
+
+        // Toast notification
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                info: 'bg-blue-500',
+                warning: 'bg-yellow-500'
+            };
+            
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                info: 'fa-info-circle',
+                warning: 'fa-exclamation-triangle'
+            };
+            
+            toast.className = `toast-message ${colors[type]} text-white px-6 py-3 rounded-lg shadow-lg flex items-center transform transition-all duration-300`;
+            toast.innerHTML = `
+                <i class="fas ${icons[type]} mr-3 text-lg"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Initialize
+        updateButtons();
+    </script>
+
+    <!-- Footer -->
+    <footer class="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-sm py-2 text-center text-sm text-gray-600 no-print">
+        <div class="container mx-auto px-4">
+            © 2026 Smart CSC Tools. All rights reserved. | 
+            <a href="privacy.html" class="text-blue-600 hover:underline">Privacy</a> | 
+            <a href="terms.html" class="text-blue-600 hover:underline">Terms</a> | 
+            <a href="contact.html" class="text-blue-600 hover:underline">Contact</a>
+        </div>
+    </footer>
+</body>
+
+<!-- Mirrored from https://smartcsctools.org/jpg-to-pdf.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 17:57:52 GMT -->
+</html>

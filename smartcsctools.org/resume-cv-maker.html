@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from https://smartcsctools.org/resume-cv-maker.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 17:57:46 GMT -->
+<head>
+    <script async src="../pagead2.googlesyndication.com/pagead/js/fd109.txt?client=ca-pub-6791318178265120"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    
+    <!-- Complete SEO Optimization -->
+    <title>Professional Resume/CV Maker : Traditional Indian Format - Smart CSC Tools</title>
+    <meta name="description" content="Create professional Indian-style resume/CV online free. Trusted by 50,000+ users. Traditional format with customizable fonts, academic tables, passport photo, and A4 PDF download.">
+    <meta name="keywords" content="resume maker, CV builder, Indian resume format, traditional resume, professional resume, job resume, government job resume, free resume builder">
+    <meta name="author" content="Smart CSC Tools">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="resume-cv-maker.html">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Professional Resume/CV Maker - Trusted by 50,000+ Users">
+    <meta property="og:description" content="Free traditional Indian resume builder with customizable fonts and A4 PDF download. Join 50,000+ satisfied job seekers.">
+    <meta property="og:site_name" content="Smart CSC Tools">
+    
+    <!-- Libraries -->
+    <script src="../cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            font-family: 'Segoe UI', 'Times New Roman', Georgia, serif;
+            padding: 15px;
+        }
+
+        .app-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* Header with Stats */
+        .site-header {
+            background: linear-gradient(135deg, #ffffff 0%, #fef9e6 100%);
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #166534;
+            padding: 8px 18px;
+            border-radius: 40px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        
+        .back-home:hover {
+            background: #0f4a2a;
+            transform: translateX(-3px);
+        }
+        
+        .stats-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+        
+        .stat-number {
+            font-weight: bold;
+            color: #166534;
+            font-size: 1.1rem;
+        }
+        
+        .site-header h1 {
+            font-size: 1.8rem;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        
+        .site-header p {
+            color: #475569;
+            font-size: 0.9rem;
+        }
+        
+        /* Customer Reviews Section */
+        .reviews-section {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #bbf7d0;
+        }
+        
+        .reviews-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .reviews-header h3 {
+            color: #166534;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .rating-badge {
+            background: #fbbf24;
+            color: #78350f;
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .review-card {
+            background: white;
+            padding: 15px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .review-stars {
+            color: #fbbf24;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .review-text {
+            font-size: 0.85rem;
+            color: #334155;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .review-author {
+            font-size: 0.75rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+        
+        /* Two Column Layout */
+        .two-columns {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        @media (min-width: 1024px) {
+            .two-columns {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+        }
+
+        /* LEFT SIDE - FORM PANEL */
+        .form-panel {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        @media (min-width: 1024px) {
+            .form-panel {
+                flex: 1;
+                min-width: 400px;
+                max-height: 85vh;
+                overflow-y: auto;
+                position: sticky;
+                top: 20px;
+            }
+        }
+
+        .form-section {
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px;
+            background: #fefefe;
+            transition: all 0.2s;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #166534;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .section-header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+        
+        .drag-handle {
+            cursor: move;
+            color: #94a3b8;
+            font-size: 1.2rem;
+        }
+        
+        .section-name-input {
+            font-size: 1rem;
+            font-weight: bold;
+            border: 1px solid #cbd5e1;
+            background: white;
+            padding: 6px 10px;
+            border-radius: 6px;
+            width: 100%;
+            max-width: 200px;
+        }
+        
+        .section-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .move-up-btn, .move-down-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.7rem;
+        }
+        
+        .move-up-btn:disabled, .move-down-btn:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+        
+        .remove-section-btn, .add-field-btn-section {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.7rem;
+        }
+        
+        .add-field-btn-section {
+            background: #166534;
+        }
+
+        .field-row {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            background: #f9fafb;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .field-row .field-content {
+            flex: 1;
+        }
+        
+        .field-label-input {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            background: white;
+        }
+        
+        .field-value-input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.8rem;
+        }
+        
+        .remove-field-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            margin-top: 28px;
+        }
+
+        .btn-sm {
+            background: #166534;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            margin-top: 8px;
+        }
+
+        .btn-primary {
+            background: #166534;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary:hover {
+            background: #0f4a2a;
+            transform: translateY(-2px);
+        }
+
+        /* RIGHT SIDE - PREVIEW PANEL */
+        .preview-panel {
+            background: #f1f5f9;
+            border-radius: 24px;
+            padding: 20px;
+        }
+
+        @media (min-width: 1024px) {
+            .preview-panel {
+                flex: 1.2;
+                position: sticky;
+                top: 20px;
+                max-height: calc(100vh - 40px);
+                overflow-y: auto;
+            }
+        }
+        
+        /* Action Buttons */
+        .preview-actions {
+            background: white;
+            border-radius: 60px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        /* Style Controls */
+        .style-controls {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .style-controls h4 {
+            color: #166534;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+        
+        .style-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .style-row label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            min-width: 100px;
+        }
+        
+        .style-row select, .style-row input {
+            padding: 6px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.8rem;
+        }
+        
+        .color-picker-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        
+        #headerColorPicker {
+            width: 45px;
+            height: 40px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        /* A4 Resume Paper */
+        .resume-paper {
+            width: 100%;
+            max-width: 210mm;
+            min-height: 297mm;
+            background: white;
+            margin: 0 auto;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            padding: 12mm 10mm;
+            line-height: 1.4;
+            transition: all 0.3s ease;
+        }
+
+        /* Print Optimization */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .resume-paper, .resume-paper * {
+                visibility: visible;
+            }
+            .resume-paper {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                margin: 0;
+                padding: 12mm;
+                box-shadow: none;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .form-panel, .preview-actions, .site-header, .info-sections, .back-home, .style-controls, .reviews-section, footer {
+                display: none !important;
+            }
+        }
+        
+        /* Resume Internal Styles */
+        .resume-title {
+            text-align: center;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+        .resume-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            border-bottom: 2px solid #166534;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+        .header-left h1 {
+            margin-bottom: 8px;
+            color: #000;
+        }
+        .contact-details p {
+            margin: 3px 0;
+        }
+        .photo-container {
+            width: 90px;
+            height: 110px;
+            border: 1px solid #aaa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f9fafb;
+            overflow: hidden;
+        }
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .section-head {
+            padding: 6px 10px;
+            font-weight: bold;
+            margin: 15px 0 10px 0;
+            text-transform: uppercase;
+        }
+        .qualification-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0;
+        }
+        .qualification-table th, .qualification-table td {
+            border: 1px solid #000;
+            padding: 6px 5px;
+            text-align: left;
+        }
+        .qualification-table th {
+            background: #f0f0f0;
+        }
+        .bullet-list {
+            margin-left: 25px;
+            list-style-type: disc;
+        }
+        .two-column {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+        .col {
+            width: 48%;
+        }
+        .declaration-text {
+            margin-top: 10px;
+            text-align: justify;
+        }
+        .signature-line {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+        
+        /* Info Sections */
+        .info-sections {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        .howto-card, .faq-card {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .howto-card h3, .faq-card h3 {
+            color: #166534;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        .step-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+        }
+        .step-item {
+            text-align: center;
+        }
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: #166534;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+        }
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 12px 0;
+            cursor: pointer;
+        }
+        .faq-question {
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            font-size: 0.85rem;
+            color: #4b5563;
+        }
+        .faq-answer.show {
+            max-height: 150px;
+            padding-top: 10px;
+        }
+        
+        .photo-upload-area {
+            border: 2px dashed #166534;
+            padding: 15px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            background: #f9fafb;
+            transition: all 0.2s;
+        }
+        .photo-upload-area:hover {
+            background: #f0fdf4;
+        }
+        
+        /* Footer */
+        footer {
+            margin-top: 40px;
+            background: white;
+            border-radius: 20px;
+            padding: 25px 30px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #166534;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .copyright {
+            color: #64748b;
+            font-size: 0.75rem;
+        }
+        
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .resume-paper { transform: scale(0.95); transform-origin: top center; }
+            .preview-actions button { font-size: 0.7rem; padding: 6px 12px; }
+            .site-header h1 { font-size: 1.4rem; }
+            .stats-container { width: 100%; justify-content: center; }
+            .reviews-grid { grid-template-columns: 1fr; }
+        }
+        
+        /* Hide Personal Details heading in preview */
+        .personal-details-hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <!-- Header with Stats -->
+    <div class="site-header">
+        <div class="header-top">
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <span>👥</span>
+                    <span class="stat-number" id="userCount">52,847</span>
+                    <span>Users</span>
+                </div>
+                <div class="stat-card">
+                    <span>📄</span>
+                    <span class="stat-number" id="resumeCount">78,234</span>
+                    <span>Resumes Created</span>
+                </div>
+                <div class="stat-card">
+                    <span>⭐</span>
+                    <span class="stat-number">4.9</span>
+                    <span>/5 Rating</span>
+                </div>
+            </div>
+        </div>
+        <h1>📄 Professional Resume/CV Maker</h1>
+        <p>Traditional Indian Format • Customizable Fonts • A4 PDF Download • Trusted by 50,000+ Job Seekers</p>
+    </div>
+    
+    <div class="two-columns">
+        <!-- LEFT FORM PANEL -->
+        <div class="form-panel" id="formPanel">
+            <h2 style="color:#166534; margin-bottom: 15px;">✍️ Customize Your Resume</h2>
+            
+            <!-- Photo Upload Section -->
+            <div class="photo-upload-area" id="photoUploadArea">
+                <div style="font-size: 24px;">📷</div>
+                <p style="margin-top: 5px;">Click to Upload Passport Photo</p>
+                <input type="file" id="photoInput" accept="image/*" style="display: none;">
+            </div>
+            <button id="removePhotoBtn" class="btn-sm" style="background:#dc2626; margin-bottom: 15px; width: 100%;">Remove Photo</button>
+            
+            <div id="sectionsContainer"></div>
+            
+            <button class="btn-primary" id="addMainSectionBtn" style="width:100%; margin-top: 15px;">+ Add New Section</button>
+            
+            <!-- Font & Style Controls -->
+            <div class="style-controls">
+                <h4>🎨 Resume Style Settings</h4>
+                <div class="color-picker-row">
+                    <label>Section Header Color:</label>
+                    <input type="color" id="headerColorPicker" value="#166534">
+                </div>
+                <div class="style-row">
+                    <label>Heading Font Family:</label>
+                    <select id="headingFontSelect">
+                        <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                        <option value="'Georgia', serif">Georgia</option>
+                        <option value="'Arial', sans-serif">Arial</option>
+                        <option value="'Verdana', sans-serif">Verdana</option>
+                    </select>
+                </div>
+                <div class="style-row">
+                    <label>Heading Font Size:</label>
+                    <select id="headingSizeSelect">
+                        <option value="18px">Small (18px)</option>
+                        <option value="22px" selected>Medium (22px)</option>
+                        <option value="26px">Large (26px)</option>
+                        <option value="30px">Extra Large (30px)</option>
+                    </select>
+                </div>
+                <div class="style-row">
+                    <label>Body Font Family:</label>
+                    <select id="bodyFontSelect">
+                        <option value="'Times New Roman', Times, serif" selected>Times New Roman</option>
+                        <option value="'Georgia', serif">Georgia</option>
+                        <option value="'Arial', sans-serif">Arial</option>
+                        <option value="'Verdana', sans-serif">Verdana</option>
+                    </select>
+                </div>
+                <div class="style-row">
+                    <label>Body Font Size:</label>
+                    <select id="bodySizeSelect">
+                        <option value="10px">Small (10px)</option>
+                        <option value="11px" selected>Normal (11px)</option>
+                        <option value="12px">Medium (12px)</option>
+                        <option value="13px">Large (13px)</option>
+                    </select>
+                </div>
+                <button id="resetAllBtn" class="btn-sm" style="background:#dc2626; width:100%; margin-top: 10px;">Reset All Data</button>
+            </div>
+        </div>
+
+        <!-- RIGHT PREVIEW PANEL -->
+        <div class="preview-panel">
+            <div class="preview-actions">
+                <button class="btn-primary" id="refreshPreviewBtn">⟳ Refresh</button>
+                <button class="btn-primary" id="downloadPdfBtn">📄 PDF Resume</button>
+                <button class="btn-primary" id="printResumeBtn">🖨️ Print</button>
+            </div>
+            <div id="resumeContainer" class="resume-paper">
+                <!-- Dynamic resume injected -->
+            </div>
+        </div>
+    </div>
+
+    <!-- How to Use & FAQ Sections -->
+    <div class="info-sections">
+        <div class="howto-card">
+            <h3>📖 How to Use</h3>
+            <div class="step-list">
+                <div class="step-item"><div class="step-number">1</div><strong>Fill Details</strong><p style="font-size:12px">Enter personal, academic & work info</p></div>
+                <div class="step-item"><div class="step-number">2</div><strong>Add/Remove Sections</strong><p style="font-size:12px">Click "Add Section" or remove any section</p></div>
+                <div class="step-item"><div class="step-number">3</div><strong>Reorder Sections</strong><p style="font-size:12px">Use ↑ ↓ buttons to move sections up and down</p></div>
+                <div class="step-item"><div class="step-number">4</div><strong>Add Fields</strong><p style="font-size:12px">Each section can have multiple fields with custom labels</p></div>
+                <div class="step-item"><div class="step-number">5</div><strong>Download PDF</strong><p style="font-size:12px">Get print-ready A4 resume with perfect margins</p></div>
+            </div>
+        </div>
+        <div class="faq-card">
+            <h3>❓ FAQs</h3>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Is this resume maker free? <span>▼</span></div>
+                <div class="faq-answer">Yes! Completely free with unlimited downloads. No signup required. Trusted by over 50,000 users.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Can I reorder sections? <span>▼</span></div>
+                <div class="faq-answer">Yes! Use the ↑ (up) and ↓ (down) buttons on each section to change the order. The preview updates instantly.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">What happens when I add a new section? <span>▼</span></div>
+                <div class="faq-answer">New sections appear in both the form and preview immediately. You can then add fields and customize the content.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">How do I remove the photo? <span>▼</span></div>
+                <div class="faq-answer">Click the "Remove Photo" button - the photo section will completely disappear from the resume preview.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Can I change fonts? <span>▼</span></div>
+                <div class="faq-answer">Yes! Use the style controls below the form to change heading and body fonts independently.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Reviews Section -->
+    <div class="reviews-section">
+        <div class="reviews-header">
+            <h3>
+                <span>⭐</span> What Our Users Say
+            </h3>
+            <div class="rating-badge">
+                ★★★★★ 4.9 out of 5 (2,345+ reviews)
+            </div>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">"Best resume maker I've ever used! The traditional format is perfect for government job applications. PDF output is crystal clear."</div>
+                <div class="review-author">- Rajesh Kumar, Delhi</div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">"Got my dream job using this resume template. The academic table format is exactly what recruiters look for. Highly recommended!"</div>
+                <div class="review-author">- Priya Sharma, Mumbai</div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">"Easy to use, fully customizable, and free! The section reordering feature saved me so much time. Thank you Smart CSC Tools!"</div>
+                <div class="review-author">- Amit Patel, Bangalore</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer with Copyright -->
+    <footer>
+        <div class="footer-content">
+            <div class="copyright">
+                <p>© 2026 Smart CSC Tools. All rights reserved.</p>
+                <p style="margin-top: 8px;">Professional Resume/CV Maker • Traditional Indian Format • A4 PDF Download</p>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // Resume Data Management
+    let sections = [];
+    let headerColor = "#166534";
+    let headingFont = "'Times New Roman', Times, serif";
+    let headingSize = "22px";
+    let bodyFont = "'Times New Roman', Times, serif";
+    let bodySize = "11px";
+    let photoDataURL = "";
+    let sectionIdCounter = 100;
+    let fieldIdCounter = 1000;
+    let resumeCounter = 78234;
+    let userCounter = 52847;
+    
+    // Animate counters
+    function animateCounters() {
+        let resumeElement = document.getElementById('resumeCount');
+        let userElement = document.getElementById('userCount');
+        if(resumeElement) {
+            let currentResume = 0;
+            let targetResume = resumeCounter;
+            let interval = setInterval(() => {
+                if(currentResume < targetResume) {
+                    currentResume += Math.ceil(targetResume / 50);
+                    if(currentResume > targetResume) currentResume = targetResume;
+                    resumeElement.textContent = currentResume.toLocaleString();
+                } else {
+                    clearInterval(interval);
+                }
+            }, 30);
+        }
+        if(userElement) {
+            let currentUser = 0;
+            let targetUser = userCounter;
+            let interval = setInterval(() => {
+                if(currentUser < targetUser) {
+                    currentUser += Math.ceil(targetUser / 50);
+                    if(currentUser > targetUser) currentUser = targetUser;
+                    userElement.textContent = currentUser.toLocaleString();
+                } else {
+                    clearInterval(interval);
+                }
+            }, 30);
+        }
+    }
+    
+    // Default sections data
+    function initializeDefaultSections() {
+        return [
+            { id: "sec1", name: "Personal Details", fields: [
+                { id: "f1", label: "Full Name", value: "Ramesh Kumar Sharma", type: "text" },
+                { id: "f2", label: "Address", value: "H.No. 45, Sector 12, New Delhi - 110001", type: "text" },
+                { id: "f3", label: "Contact Number", value: "+91 9876543210", type: "text" },
+                { id: "f4", label: "Email ID", value: "ramesh.sharma@example.com", type: "email" }
+            ]},
+            { id: "sec2", name: "Career Objective", fields: [
+                { id: "f5", label: "Objective", value: "To secure a challenging position in a reputed organization where I can utilize my skills and contribute to organizational growth while enhancing my knowledge.", type: "textarea" }
+            ]},
+            { id: "sec3", name: "Academic Qualification", fields: [
+                { id: "f6", label: "10th", value: "CBSE | 2015 | 85% | First Division", type: "text" },
+                { id: "f7", label: "12th", value: "CBSE | 2017 | 78% | First Division", type: "text" },
+                { id: "f8", label: "B.Com", value: "Delhi University | 2020 | 72% | First Division", type: "text" }
+            ]},
+            { id: "sec4", name: "Professional Qualification", fields: [
+                { id: "f9", label: "Diploma in Computer Application", value: "NIELIT | 2018 | A Grade", type: "text" }
+            ]},
+            { id: "sec5", name: "Extra Qualification", fields: [
+                { id: "f10", label: "Skills", value: "Typing Speed 40 wpm, MS Office Specialist, Tally ERP", type: "text" }
+            ]},
+            { id: "sec6", name: "Work Experience", fields: [
+                { id: "f11", label: "Experience", value: "Junior Accountant at ABC Pvt Ltd (2021-2023): Handled GST & TDS returns, financial reporting\nInternship at XYZ Corp: Assisted in auditing", type: "textarea" }
+            ]},
+            { id: "sec7", name: "Personal Information", fields: [
+                { id: "f12", label: "Father's Name", value: "Shri Suresh Sharma", type: "text" },
+                { id: "f13", label: "Date of Birth", value: "15/08/1997", type: "text" },
+                { id: "f14", label: "Gender", value: "Male", type: "text" },
+                { id: "f15", label: "Marital Status", value: "Unmarried", type: "text" },
+                { id: "f16", label: "Nationality", value: "Indian", type: "text" },
+                { id: "f17", label: "Languages Known", value: "Hindi, English", type: "text" }
+            ]},
+            { id: "sec8", name: "Declaration", fields: [
+                { id: "f18", label: "Declaration", value: "I hereby declare that the above information is true and correct to the best of my knowledge.", type: "textarea" }
+            ]},
+            { id: "sec9", name: "Signature Details", fields: [
+                { id: "f19", label: "Place", value: "New Delhi", type: "text" },
+                { id: "f20", label: "Date", value: new Date().toLocaleDateString('en-IN'), type: "text" },
+                { id: "f21", label: "Signature", value: "Ramesh Kumar Sharma", type: "text" }
+            ]}
+        ];
+    }
+    
+    sections = initializeDefaultSections();
+    
+    // Reorder sections function
+    function moveSectionUp(index) {
+        if (index > 0) {
+            [sections[index], sections[index - 1]] = [sections[index - 1], sections[index]];
+            renderFormBuilder();
+            updatePreview();
+        }
+    }
+    
+    function moveSectionDown(index) {
+        if (index < sections.length - 1) {
+            [sections[index], sections[index + 1]] = [sections[index + 1], sections[index]];
+            renderFormBuilder();
+            updatePreview();
+        }
+    }
+    
+    function renderFormBuilder() {
+        let container = document.getElementById('sectionsContainer');
+        if(!container) return;
+        container.innerHTML = '';
+        
+        sections.forEach((sec, index) => {
+            let secDiv = document.createElement('div');
+            secDiv.className = 'form-section';
+            secDiv.setAttribute('data-section-id', sec.id);
+            
+            let fieldsHtml = '';
+            sec.fields.forEach((field) => {
+                fieldsHtml += `
+                    <div class="field-row" data-field-id="${field.id}">
+                        <div class="field-content">
+                            <input type="text" class="field-label-input" data-field-id="${field.id}" data-field-type="label" value="${escapeHtml(field.label)}" placeholder="Field Name">
+                            ${field.type === 'textarea' ? 
+                                `<textarea class="field-value-input" data-field-id="${field.id}" data-field-type="value" rows="2" placeholder="Field Value">${escapeHtml(field.value)}</textarea>` :
+                                `<input type="text" class="field-value-input" data-field-id="${field.id}" data-field-type="value" value="${escapeHtml(field.value)}" placeholder="Field Value">`
+                            }
+                        </div>
+                        <button class="remove-field-btn" data-section-id="${sec.id}" data-field-id="${field.id}">✖</button>
+                    </div>
+                `;
+            });
+            
+            secDiv.innerHTML = `
+                <div class="section-header">
+                    <div class="section-header-left">
+                        <span class="drag-handle">⋮⋮</span>
+                        <input type="text" class="section-name-input" data-section-id="${sec.id}" value="${escapeHtml(sec.name)}" placeholder="Section Name">
+                    </div>
+                    <div class="section-actions">
+                        <button class="move-up-btn" data-index="${index}" ${index === 0 ? 'disabled' : ''}>↑ Up</button>
+                        <button class="move-down-btn" data-index="${index}" ${index === sections.length - 1 ? 'disabled' : ''}>↓ Down</button>
+                        <button class="add-field-btn-section" data-section-id="${sec.id}">+ Add Field</button>
+                        <button class="remove-section-btn" data-section-id="${sec.id}">✖ Remove</button>
+                    </div>
+                </div>
+                <div class="fields-container">
+                    ${fieldsHtml}
+                </div>
+            `;
+            container.appendChild(secDiv);
+        });
+        
+        attachFormEvents();
+    }
+    
+    function attachFormEvents() {
+        document.querySelectorAll('.section-name-input').forEach(input => {
+            input.onchange = (e) => {
+                let sec = sections.find(s => s.id === e.target.dataset.sectionId);
+                if(sec) sec.name = e.target.value;
+                updatePreview();
+            };
+        });
+        
+        document.querySelectorAll('.move-up-btn').forEach(btn => {
+            btn.onclick = () => {
+                let index = parseInt(btn.dataset.index);
+                moveSectionUp(index);
+            };
+        });
+        
+        document.querySelectorAll('.move-down-btn').forEach(btn => {
+            btn.onclick = () => {
+                let index = parseInt(btn.dataset.index);
+                moveSectionDown(index);
+            };
+        });
+        
+        document.querySelectorAll('.remove-section-btn').forEach(btn => {
+            btn.onclick = () => {
+                sections = sections.filter(s => s.id !== btn.dataset.sectionId);
+                renderFormBuilder();
+                updatePreview();
+            };
+        });
+        
+        document.querySelectorAll('.add-field-btn-section').forEach(btn => {
+            btn.onclick = () => {
+                let sec = sections.find(s => s.id === btn.dataset.sectionId);
+                if(sec) {
+                    let newId = 'f' + (++fieldIdCounter);
+                    sec.fields.push({ id: newId, label: "New Field", value: "", type: "text" });
+                    renderFormBuilder();
+                    updatePreview();
+                }
+            };
+        });
+        
+        document.querySelectorAll('.remove-field-btn').forEach(btn => {
+            btn.onclick = () => {
+                let sec = sections.find(s => s.id === btn.dataset.sectionId);
+                if(sec) {
+                    sec.fields = sec.fields.filter(f => f.id !== btn.dataset.fieldId);
+                    renderFormBuilder();
+                    updatePreview();
+                }
+            };
+        });
+        
+        document.querySelectorAll('.field-label-input, .field-value-input').forEach(el => {
+            el.oninput = (e) => {
+                let fieldId = e.target.dataset.fieldId;
+                let fieldType = e.target.dataset.fieldType;
+                for(let sec of sections) {
+                    let field = sec.fields.find(f => f.id == fieldId);
+                    if(field) {
+                        if(fieldType === 'label') {
+                            field.label = e.target.value;
+                        } else {
+                            field.value = e.target.value;
+                        }
+                        updatePreview();
+                        break;
+                    }
+                }
+            };
+        });
+    }
+    
+    function updatePreview() {
+        let resumeHTML = `
+            <div class="resume-title" style="font-family: ${headingFont}; font-size: ${headingSize};">RESUME</div>
+            <div class="resume-header" style="border-bottom-color: ${headerColor};">
+                <div class="header-left">
+                    <h1 style="font-family: ${headingFont}; font-size: ${headingSize};"></h1>
+                    <div class="contact-details" style="font-family: ${bodyFont}; font-size: ${bodySize};">
+                        <p><strong>Address:</strong> </p>
+                        <p><strong>Contact:</strong> </p>
+                        <p><strong>Email:</strong> </p>
+                    </div>
+                </div>
+                ${photoDataURL ? `<div class="photo-container"><img src="${photoDataURL}" alt="Passport Photo"></div>` : ''}
+            </div>`;
+        
+        sections.forEach(sec => {
+            if(sec.fields.length === 0) return;
+            
+            // CRITICAL FIX: Skip adding section-head for "Personal Details"
+            // Personal Details ke liye heading nahi dikhegi - sirf data dikhega
+            if(sec.name !== "Personal Details") {
+                resumeHTML += `<div class="section-head" style="background:${headerColor}; font-family: ${headingFont}; font-size: ${bodySize};">${escapeHtml(sec.name).toUpperCase()}</div>`;
+            }
+            
+            if(sec.name === "Personal Details") {
+                let nameVal = "", addressVal = "", contactVal = "", emailVal = "";
+                sec.fields.forEach(f => {
+                    if(f.label === "Full Name") nameVal = f.value;
+                    if(f.label === "Address") addressVal = f.value;
+                    if(f.label === "Contact Number") contactVal = f.value;
+                    if(f.label === "Email ID") emailVal = f.value;
+                });
+                // Replace placeholders in the header section
+                resumeHTML = resumeHTML.replace("<h1", `<h1 style="font-family: ${headingFont}; font-size: ${headingSize};">${escapeHtml(nameVal) || 'Your Name'}</h1`);
+                resumeHTML = resumeHTML.replace("<p><strong>Address:</strong> </p>", `<p><strong>Address:</strong> ${escapeHtml(addressVal)}</p>`);
+                resumeHTML = resumeHTML.replace("<p><strong>Contact:</strong> </p>", `<p><strong>Contact:</strong> ${escapeHtml(contactVal)}</p>`);
+                resumeHTML = resumeHTML.replace("<p><strong>Email:</strong> </p>", `<p><strong>Email:</strong> ${escapeHtml(emailVal)}</p>`);
+            } 
+            else if(sec.name === "Academic Qualification") {
+                resumeHTML += `<table class="qualification-table" style="font-family: ${bodyFont}; font-size: ${bodySize};">
+                    <thead><tr><th>Qualification</th><th>Details</th></tr></thead>
+                    <tbody>${sec.fields.map(f => `<tr><td>${escapeHtml(f.label)}</td><td>${escapeHtml(f.value)}</td></tr>`).join('')}</tbody>
+                </table>`;
+            }
+            else if(sec.name === "Professional Qualification") {
+                resumeHTML += `<table class="qualification-table" style="font-family: ${bodyFont}; font-size: ${bodySize};">
+                    <thead><tr><th>Course/Certificate</th><th>Details</th></tr></thead>
+                    <tbody>${sec.fields.map(f => `<tr><td>${escapeHtml(f.label)}</td><td>${escapeHtml(f.value)}</td></tr>`).join('')}</tbody>
+                </table>`;
+            }
+            else if(sec.name === "Extra Qualification") {
+                let skills = sec.fields[0]?.value || "";
+                let skillsList = skills.split(',').map(s => `<li>${escapeHtml(s.trim())}</li>`).join('');
+                resumeHTML += `<ul class="bullet-list" style="font-family: ${bodyFont}; font-size: ${bodySize};">${skillsList || '<li>Not specified</li>'}</ul>`;
+            }
+            else if(sec.name === "Work Experience") {
+                resumeHTML += `<div style="font-family: ${bodyFont}; font-size: ${bodySize}; white-space:pre-line;">${escapeHtml(sec.fields[0]?.value || 'Fresher / No Experience').replace(/\n/g, '<br>')}</div>`;
+            }
+            else if(sec.name === "Personal Information") {
+                let father = "", dob = "", gender = "", marital = "", nationality = "", languages = "";
+                sec.fields.forEach(f => {
+                    if(f.label === "Father's Name") father = f.value;
+                    if(f.label === "Date of Birth") dob = f.value;
+                    if(f.label === "Gender") gender = f.value;
+                    if(f.label === "Marital Status") marital = f.value;
+                    if(f.label === "Nationality") nationality = f.value;
+                    if(f.label === "Languages Known") languages = f.value;
+                });
+                resumeHTML += `<div class="two-column" style="font-family: ${bodyFont}; font-size: ${bodySize};">
+                    <div class="col"><strong>Father's Name:</strong> ${escapeHtml(father)}<br><strong>Gender:</strong> ${escapeHtml(gender)}<br><strong>Nationality:</strong> ${escapeHtml(nationality)}</div>
+                    <div class="col"><strong>Date of Birth:</strong> ${escapeHtml(dob)}<br><strong>Marital Status:</strong> ${escapeHtml(marital)}<br><strong>Languages Known:</strong> ${escapeHtml(languages)}</div>
+                </div>`;
+            }
+            else if(sec.name === "Declaration") {
+                resumeHTML += `<div class="declaration-text" style="font-family: ${bodyFont}; font-size: ${bodySize};">${escapeHtml(sec.fields[0]?.value || '')}</div>`;
+            }
+            else if(sec.name === "Signature Details") {
+                let place = "", date = "", signature = "";
+                sec.fields.forEach(f => {
+                    if(f.label === "Place") place = f.value;
+                    if(f.label === "Date") date = f.value;
+                    if(f.label === "Signature") signature = f.value;
+                });
+                resumeHTML += `<div class="signature-line" style="font-family: ${bodyFont}; font-size: ${bodySize};">
+                    <div><strong>Place:</strong> ${escapeHtml(place)}</div>
+                    <div><strong>Date:</strong> ${escapeHtml(date)}</div>
+                    <div><strong>Signature:</strong> (${escapeHtml(signature)})</div>
+                </div>`;
+            }
+            else {
+                sec.fields.forEach(f => {
+                    resumeHTML += `<div style="font-family: ${bodyFont}; font-size: ${bodySize}; margin-bottom: 8px;">
+                        <strong>${escapeHtml(f.label)}:</strong> ${escapeHtml(f.value)}
+                    </div>`;
+                });
+            }
+        });
+        
+        resumeHTML += `<hr><div style="font-size:8px; text-align:center; margin-top:10px;">Generated by Smart CSC Tools • Traditional Resume Format</div>`;
+        document.getElementById('resumeContainer').innerHTML = resumeHTML;
+    }
+    
+    function escapeHtml(str) {
+        if(!str) return '';
+        return String(str).replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    // Photo handling
+    const photoUploadArea = document.getElementById('photoUploadArea');
+    const photoInput = document.getElementById('photoInput');
+    const removePhotoBtn = document.getElementById('removePhotoBtn');
+    
+    photoUploadArea.onclick = () => photoInput.click();
+    
+    photoInput.onchange = (e) => {
+        if(e.target.files && e.target.files[0]) {
+            const file = e.target.files[0];
+            if(file.size > 2 * 1024 * 1024) {
+                alert('Photo size should be less than 2MB');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                photoDataURL = ev.target.result;
+                updatePreview();
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+    
+    removePhotoBtn.onclick = () => {
+        photoDataURL = "";
+        photoInput.value = "";
+        updatePreview();
+    };
+    
+    document.getElementById('addMainSectionBtn').onclick = () => {
+        let newId = 'sec' + (++sectionIdCounter);
+        sections.push({
+            id: newId,
+            name: "New Section",
+            fields: [{ id: 'f' + (++fieldIdCounter), label: "New Field", value: "", type: "text" }]
+        });
+        renderFormBuilder();
+        updatePreview();
+    };
+    
+    document.getElementById('resetAllBtn').onclick = () => {
+        sections = initializeDefaultSections();
+        photoDataURL = "";
+        headerColor = "#166534";
+        headingFont = "'Times New Roman', Times, serif";
+        headingSize = "22px";
+        bodyFont = "'Times New Roman', Times, serif";
+        bodySize = "11px";
+        document.getElementById('headerColorPicker').value = "#166534";
+        document.getElementById('headingFontSelect').value = "'Times New Roman', Times, serif";
+        document.getElementById('headingSizeSelect').value = "22px";
+        document.getElementById('bodyFontSelect').value = "'Times New Roman', Times, serif";
+        document.getElementById('bodySizeSelect').value = "11px";
+        photoInput.value = "";
+        renderFormBuilder();
+        updatePreview();
+    };
+    
+    document.getElementById('refreshPreviewBtn').onclick = () => updatePreview();
+    document.getElementById('headerColorPicker').onchange = (e) => { headerColor = e.target.value; updatePreview(); };
+    document.getElementById('headingFontSelect').onchange = (e) => { headingFont = e.target.value; updatePreview(); };
+    document.getElementById('headingSizeSelect').onchange = (e) => { headingSize = e.target.value; updatePreview(); };
+    document.getElementById('bodyFontSelect').onchange = (e) => { bodyFont = e.target.value; updatePreview(); };
+    document.getElementById('bodySizeSelect').onchange = (e) => { bodySize = e.target.value; updatePreview(); };
+    
+    async function downloadPDF() {
+        const element = document.getElementById('resumeContainer');
+        const opt = {
+            margin: [0.4, 0.4, 0.4, 0.4],
+            filename: 'Professional_Resume.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, letterRendering: true, useCORS: true },
+            jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+        };
+        try {
+            await html2pdf().set(opt).from(element).save();
+        } catch(error) {
+            alert('Error generating PDF. Please try again.');
+        }
+    }
+    
+    document.getElementById('downloadPdfBtn').onclick = downloadPDF;
+    document.getElementById('printResumeBtn').onclick = () => window.print();
+    
+    window.toggleFaq = function(element) {
+        const answer = element.querySelector('.faq-answer');
+        answer.classList.toggle('show');
+        const icon = element.querySelector('.faq-question span');
+        if(icon) icon.innerHTML = answer.classList.contains('show') ? '▲' : '▼';
+    };
+    
+    // Initialize
+    renderFormBuilder();
+    updatePreview();
+    animateCounters();
+</script>
+</body>
+
+<!-- Mirrored from https://smartcsctools.org/resume-cv-maker.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 17:57:47 GMT -->
+</html>

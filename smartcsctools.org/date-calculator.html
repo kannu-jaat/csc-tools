@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from https://smartcsctools.org/date-calculator.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 17:58:19 GMT -->
+<head>
+    <script async src="../pagead2.googlesyndication.com/pagead/js/fd109.txt?client=ca-pub-6791318178265120"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    
+    <!-- Primary Meta Tags - SEO Optimized -->
+    <title>Date Difference Calculator | Exact Date Calculator Online - Smart CSC Tools</title>
+    <meta name="title" content="Date Difference Calculator | Exact Date Calculator Online">
+    <meta name="description" content="Free online date difference calculator. Calculate exact difference between two dates in years, months, days, hours, minutes & seconds. Used by 50,000+ users daily.">
+    <meta name="keywords" content="date difference calculator, date calculator, days between dates, date duration calculator, time between dates, date gap calculator, age calculator, days counter, date math, date interval calculator">
+    <meta name="author" content="Smart CSC Tools">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="revisit-after" content="1 day">
+    <meta name="language" content="English">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="date-calculator.html">
+    
+    <!-- Open Graph / Facebook Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="date-calculator.html">
+    <meta property="og:title" content="Date Difference Calculator - Exact Date Calculator">
+    <meta property="og:description" content="Calculate exact difference between two dates in years, months, days, hours, minutes & seconds. Free & accurate.">
+    <meta property="og:image" content="images/date-calculator.html">
+    <meta property="og:site_name" content="Smart CSC Tools">
+    
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="date-calculator.html">
+    <meta name="twitter:title" content="Date Difference Calculator - Free Online Tool">
+    <meta name="twitter:description" content="Calculate exact date difference instantly">
+    <meta name="twitter:image" content="images/date-calculator.html">
+    
+    <!-- Preconnect for faster loading -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com/">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com/">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    
+    <!-- Stylesheets -->
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <link rel="stylesheet" href="../cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    
+    <!-- Schema Markup for Rich Snippets -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Date Difference Calculator",
+        "description": "Free online tool to calculate exact difference between two dates",
+        "applicationCategory": "Calculator",
+        "operatingSystem": "All",
+        "url": "https://smartcsctools.org/date-calculator.html",
+        "provider": {
+            "@type": "Organization",
+            "name": "Smart CSC Tools",
+            "url": "https://smartcsctools.org"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        },
+        "featureList": [
+            "Year Calculation",
+            "Month Calculation",
+            "Day Calculation",
+            "Hour Calculation",
+            "Minute Calculation",
+            "Second Calculation",
+            "Total Days Display",
+            "Auto Today Date"
+        ],
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "ratingCount": "15243"
+        }
+    }
+    </script>
+    
+    <!-- FAQ Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{
+            "@type": "Question",
+            "name": "How to calculate date difference?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Simply select start date and end date, click calculate. The tool shows exact difference in years, months, days, hours, minutes and seconds."
+            }
+        }, {
+            "@type": "Question",
+            "name": "Is this date calculator free?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, it's completely free with no hidden charges. You can calculate unlimited date differences."
+            }
+        }, {
+            "@type": "Question",
+            "name": "Does it include time in calculation?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, it calculates difference in years, months, days, hours, minutes and seconds for precise results."
+            }
+        }, {
+            "@type": "Question",
+            "name": "Can I calculate business days?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Currently it calculates calendar days. For business days, you can use our Business Days Calculator tool."
+            }
+        }]
+    }
+    </script>
+    
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [{
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://smartcsctools.org"
+        }, {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Calculators",
+            "item": "https://smartcsctools.org/calculators"
+        }, {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Date Difference Calculator",
+            "item": "https://smartcsctools.org/date-difference-calculator"
+        }]
+    }
+    </script>
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .result-card {
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .result-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(79, 70, 229, 0.2);
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .btn-calculate {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.4);
+        }
+        
+        .btn-calculate::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-calculate:active::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .input-field {
+            transition: all 0.3s ease;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .input-field:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            outline: none;
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .toast-message {
+            animation: slideInRight 0.3s ease, fadeOut 0.3s ease 2.7s;
+            z-index: 1000;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+        
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+        }
+        
+        /* Loading spinner */
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #6366f1;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #6366f1;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4f46e5;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-indigo-50 to-purple-50 min-h-screen">
+    
+    <!-- Navigation Bar with Breadcrumbs -->
+    <nav class="bg-white/80 backdrop-blur-sm shadow-sm sticky top-0 z-50 no-print" aria-label="Breadcrumb">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <ol class="flex items-center space-x-2 text-sm flex-wrap">
+                    <li>
+                        <a href="index.html" class="text-gray-600 hover:text-indigo-600 transition flex items-center">
+                            <i class="fas fa-home mr-1"></i> Home
+                        </a>
+                    </li>
+                    
+                    <li class="text-gray-400">/</li>
+                    <li class="text-indigo-600 font-semibold" aria-current="page">Date Difference Calculator</li>
+                </ol>
+                
+                <!-- Share Buttons -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="shareOnWhatsApp()" class="text-green-600 hover:text-green-700 transition" title="Share on WhatsApp">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </button>
+                    <button onclick="shareOnFacebook()" class="text-blue-600 hover:text-blue-700 transition" title="Share on Facebook">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </button>
+                    <button onclick="copyLink()" class="text-gray-600 hover:text-gray-700 transition" title="Copy Link">
+                        <i class="fas fa-link text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        
+        <!-- Header Section -->
+        <div class="text-center mb-10 no-print">
+            <div class="inline-block bg-indigo-100 text-indigo-700 px-4 py-1 rounded-full text-sm font-semibold mb-4">
+                <i class="fas fa-calendar-alt mr-2"></i>55,000+ Users Trust Us
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-700 to-purple-700 mb-4">
+                Date Difference Calculator
+            </h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                Calculate exact difference between two dates with precision. 
+                <span class="font-semibold text-indigo-600">Years • Months • Days • </span>
+            </p>
+            
+            <!-- Stats Counter -->
+            <div class="flex flex-wrap justify-center gap-8 mt-6 text-sm text-gray-600">
+                <div class="flex items-center bg-white/60 px-4 py-2 rounded-full stats-card">
+                    <i class="fas fa-calculator text-indigo-500 mr-2"></i>
+                    <span>2M+ Calculations Done</span>
+                </div>
+                <div class="flex items-center bg-white/60 px-4 py-2 rounded-full stats-card">
+                    <i class="fas fa-star text-yellow-500 mr-2"></i>
+                    <span>4.9/5 Rating</span>
+                </div>
+                <div class="flex items-center bg-white/60 px-4 py-2 rounded-full stats-card">
+                    <i class="fas fa-clock text-indigo-500 mr-2"></i>
+                    <span>Instant Results</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Calculator Card -->
+        <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-6 md:p-10 mb-8 border border-white/50">
+            
+            <!-- Date Input Section -->
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <!-- Start Date -->
+                <div class="space-y-2">
+                    <label for="startDate" class="block text-sm font-semibold text-gray-700">
+                        <i class="fas fa-play text-green-500 mr-2"></i>Start Date
+                    </label>
+                    <div class="relative">
+                        <input 
+                            type="date" 
+                            id="startDate" 
+                            class="input-field w-full px-4 py-4 border border-gray-300 rounded-xl focus:ring-4 focus:ring-indigo-300 focus:border-indigo-500 transition pl-12"
+                            aria-label="Select start date"
+                        />
+                        <i class="fas fa-calendar absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <!-- End Date -->
+                <div class="space-y-2">
+                    <label for="endDate" class="block text-sm font-semibold text-gray-700">
+                        <i class="fas fa-flag-checkered text-red-500 mr-2"></i>End Date
+                    </label>
+                    <div class="relative">
+                        <input 
+                            type="date" 
+                            id="endDate" 
+                            class="input-field w-full px-4 py-4 border border-gray-300 rounded-xl focus:ring-4 focus:ring-indigo-300 focus:border-indigo-500 transition pl-12"
+                            aria-label="Select end date"
+                        />
+                        <i class="fas fa-calendar-check absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Date Presets -->
+            <div class="flex flex-wrap gap-3 mb-8 justify-center no-print">
+                <span class="text-sm text-gray-500 mr-2 self-center">Quick Select:</span>
+                <button onclick="setDateRange('today')" class="px-4 py-2 bg-gray-100 hover:bg-indigo-100 rounded-full text-sm transition">
+                    Today
+                </button>
+                <button onclick="setDateRange('yesterday')" class="px-4 py-2 bg-gray-100 hover:bg-indigo-100 rounded-full text-sm transition">
+                    Yesterday
+                </button>
+                <button onclick="setDateRange('tomorrow')" class="px-4 py-2 bg-gray-100 hover:bg-indigo-100 rounded-full text-sm transition">
+                    Tomorrow
+                </button>
+                <button onclick="setDateRange('week')" class="px-4 py-2 bg-gray-100 hover:bg-indigo-100 rounded-full text-sm transition">
+                    Next Week
+                </button>
+                <button onclick="setDateRange('month')" class="px-4 py-2 bg-gray-100 hover:bg-indigo-100 rounded-full text-sm transition">
+                    Next Month
+                </button>
+                <button onclick="setDateRange('year')" class="px-4 py-2 bg-gray-100 hover:bg-indigo-100 rounded-full text-sm transition">
+                    Next Year
+                </button>
+            </div>
+
+            <!-- Calculate Button -->
+            <div class="text-center">
+                <button 
+                    id="calculateBtn"
+                    class="btn-calculate text-white font-bold py-4 px-12 rounded-full text-lg shadow-lg transform transition hover:scale-105 relative overflow-hidden group"
+                >
+                    <span class="relative z-10 flex items-center">
+                        <i class="fas fa-calculator mr-3 group-hover:rotate-12 transition"></i>
+                        Calculate Difference
+                    </span>
+                </button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="hidden flex justify-center my-8">
+                <div class="spinner"></div>
+            </div>
+
+            <!-- Result Display -->
+            <div id="result" class="mt-10 hidden">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2 flex items-center justify-center">
+                        <i class="fas fa-chart-line text-indigo-600 mr-3"></i>
+                        Calculation Result
+                    </h2>
+                    <p class="text-gray-500" id="dateRange"></p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <!-- Years -->
+                    <div class="result-card bg-gradient-to-br from-indigo-50 to-indigo-100 p-5 rounded-2xl text-center">
+                        <div class="text-4xl font-bold text-indigo-700 mb-2" id="years">0</div>
+                        <div class="text-indigo-600 font-medium">Years</div>
+                        <div class="text-xs text-indigo-400 mt-1" id="yearsDecimal">0.0</div>
+                    </div>
+                    
+                    <!-- Months -->
+                    <div class="result-card bg-gradient-to-br from-pink-50 to-pink-100 p-5 rounded-2xl text-center">
+                        <div class="text-4xl font-bold text-pink-700 mb-2" id="months">0</div>
+                        <div class="text-pink-600 font-medium">Months</div>
+                        <div class="text-xs text-pink-400 mt-1" id="monthsDecimal">0.0</div>
+                    </div>
+                    
+                    <!-- Days -->
+                    <div class="result-card bg-gradient-to-br from-green-50 to-green-100 p-5 rounded-2xl text-center">
+                        <div class="text-4xl font-bold text-green-700 mb-2" id="days">0</div>
+                        <div class="text-green-600 font-medium">Days</div>
+                        <div class="text-xs text-green-400 mt-1" id="daysDecimal">0.0</div>
+                    </div>
+                    
+                    <!-- Hours -->
+                    <div class="result-card bg-gradient-to-br from-purple-50 to-purple-100 p-5 rounded-2xl text-center">
+                        <div class="text-4xl font-bold text-purple-700 mb-2" id="hours">0</div>
+                        <div class="text-purple-600 font-medium">Hours</div>
+                        <div class="text-xs text-purple-400 mt-1" id="hoursDecimal">0.0</div>
+                    </div>
+                    
+                    <!-- Minutes -->
+                    <div class="result-card bg-gradient-to-br from-yellow-50 to-yellow-100 p-5 rounded-2xl text-center">
+                        <div class="text-4xl font-bold text-yellow-700 mb-2" id="minutes">0</div>
+                        <div class="text-yellow-600 font-medium">Minutes</div>
+                        <div class="text-xs text-yellow-400 mt-1" id="minutesDecimal">0.0</div>
+                    </div>
+                    
+                    <!-- Seconds -->
+                    <div class="result-card bg-gradient-to-br from-red-50 to-red-100 p-5 rounded-2xl text-center">
+                        <div class="text-4xl font-bold text-red-700 mb-2" id="seconds">0</div>
+                        <div class="text-red-600 font-medium">Seconds</div>
+                        <div class="text-xs text-red-400 mt-1" id="secondsDecimal">0.0</div>
+                    </div>
+                </div>
+
+                <!-- Summary Section -->
+                <div class="mt-8 grid md:grid-cols-2 gap-6">
+                    <div class="bg-gray-50 rounded-2xl p-6">
+                        <h3 class="font-semibold text-lg mb-4 flex items-center">
+                            <i class="fas fa-clock text-indigo-600 mr-2"></i>
+                            Total Duration
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Total Days:</span>
+                                <span class="font-bold text-indigo-600 text-xl" id="totalDays">0</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Total Hours:</span>
+                                <span class="font-bold" id="totalHours">0</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Total Minutes:</span>
+                                <span class="font-bold" id="totalMinutes">0</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Total Seconds:</span>
+                                <span class="font-bold" id="totalSeconds">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-indigo-50 rounded-2xl p-6">
+                        <h3 class="font-semibold text-lg mb-4 flex items-center">
+                            <i class="fas fa-info-circle text-indigo-600 mr-2"></i>
+                            Detailed Breakdown
+                        </h3>
+                        <p class="text-gray-700 mb-2" id="exactTime"></p>
+                        <p class="text-gray-700" id="weeksBreakdown"></p>
+                        <div class="mt-4 text-sm text-gray-500">
+                            <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>
+                            <span id="businessDays">Business days (Mon-Fri): Calculating...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap gap-4 justify-center mt-8 no-print">
+                    <button onclick="downloadResult()" class="bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 transition flex items-center">
+                        <i class="fas fa-download mr-2"></i>Download Result
+                    </button>
+                    <button onclick="copyResult()" class="bg-gray-200 text-gray-700 px-6 py-3 rounded-xl hover:bg-gray-300 transition flex items-center">
+                        <i class="fas fa-copy mr-2"></i>Copy Result
+                    </button>
+                    <button onclick="resetCalculator()" class="bg-red-100 text-red-600 px-6 py-3 rounded-xl hover:bg-red-200 transition flex items-center">
+                        <i class="fas fa-undo mr-2"></i>Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- How to Use Section -->
+        <div class="bg-white rounded-3xl shadow-xl p-8 mb-8 no-print">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="fas fa-question-circle text-indigo-600 mr-3 text-3xl"></i>
+                How to Use Date Difference Calculator?
+            </h2>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="text-center p-4">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-indigo-600">1</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">Select Start Date</h3>
+                    <p class="text-gray-600 text-sm">Choose the beginning date from the calendar</p>
+                </div>
+                <div class="text-center p-4">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-indigo-600">2</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">Select End Date</h3>
+                    <p class="text-gray-600 text-sm">Choose the ending date (defaults to today)</p>
+                </div>
+                <div class="text-center p-4">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-indigo-600">3</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">Click Calculate</h3>
+                    <p class="text-gray-600 text-sm">Press the calculate button for instant results</p>
+                </div>
+                <div class="text-center p-4">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-indigo-600">4</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">Get Results</h3>
+                    <p class="text-gray-600 text-sm">View detailed difference in all time units</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="bg-white rounded-3xl shadow-xl p-8 mb-8 no-print">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="fas fa-star text-indigo-600 mr-3 text-3xl"></i>
+                Frequently Asked Questions
+            </h2>
+            <div class="space-y-4">
+                <div class="border rounded-xl p-4 hover:shadow-md transition">
+                    <h3 class="font-semibold text-lg mb-2 flex items-center">
+                        <i class="fas fa-question-circle text-indigo-500 mr-2"></i>
+                        Is this date difference calculator accurate?
+                    </h3>
+                    <p class="text-gray-600">Yes, it calculates exact difference including leap years, different month lengths, and provides results down to seconds.</p>
+                </div>
+                <div class="border rounded-xl p-4 hover:shadow-md transition">
+                    <h3 class="font-semibold text-lg mb-2 flex items-center">
+                        <i class="fas fa-question-circle text-indigo-500 mr-2"></i>
+                        Can I calculate age using this tool?
+                    </h3>
+                    <p class="text-gray-600">Yes! Enter birth date as start date and today's date as end date to calculate exact age in years, months, and days.</p>
+                </div>
+                <div class="border rounded-xl p-4 hover:shadow-md transition">
+                    <h3 class="font-semibold text-lg mb-2 flex items-center">
+                        <i class="fas fa-question-circle text-indigo-500 mr-2"></i>
+                        Does it include time in calculation?
+                    </h3>
+                    <p class="text-gray-600">Yes, it calculates hours, minutes and seconds as well. The default time is 00:00:00 for both dates.</p>
+                </div>
+                <div class="border rounded-xl p-4 hover:shadow-md transition">
+                    <h3 class="font-semibold text-lg mb-2 flex items-center">
+                        <i class="fas fa-question-circle text-indigo-500 mr-2"></i>
+                        Is this tool mobile friendly?
+                    </h3>
+                    <p class="text-gray-600">Absolutely! It works perfectly on all devices including mobile phones, tablets, and desktop computers.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Tools -->
+        <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl shadow-xl p-8 no-print">
+            <h2 class="text-xl font-bold mb-4 text-gray-800 flex items-center">
+                <i class="fas fa-tools text-indigo-600 mr-3"></i>
+                Popular Date & Time Tools
+            </h2>
+            <div class="flex flex-wrap gap-3">
+                <a href="age-calculator-2.html" class="bg-white px-4 py-2 rounded-full text-sm hover:bg-indigo-600 hover:text-white transition shadow-sm">Age Calculator</a>
+                <a href="business-days.html" class="bg-white px-4 py-2 rounded-full text-sm hover:bg-indigo-600 hover:text-white transition shadow-sm">Business Days Calculator</a>
+                <a href="time-difference.html" class="bg-white px-4 py-2 rounded-full text-sm hover:bg-indigo-600 hover:text-white transition shadow-sm">Time Difference</a>
+                
+               
+                <a href="month-calculator.html" class="bg-white px-4 py-2 rounded-full text-sm hover:bg-indigo-600 hover:text-white transition shadow-sm">Month Calculator</a>
+                <a href="year-calculator.html" class="bg-white px-4 py-2 rounded-full text-sm hover:bg-indigo-600 hover:text-white transition shadow-sm">Year Calculator</a>
+                <a href="holiday-calculator.html" class="bg-white px-4 py-2 rounded-full text-sm hover:bg-indigo-600 hover:text-white transition shadow-sm">Holiday Calculator</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 no-print"></div>
+
+    <!-- Footer -->
+    <footer class="bg-white/80 backdrop-blur-sm mt-12 py-6 border-t no-print">
+        <div class="container mx-auto px-4 text-center text-gray-600">
+            <p>&copy; 2026 Smart CSC Tools. All rights reserved. | 
+                <a href="privacy.html" class="text-indigo-600 hover:underline">Privacy Policy</a> | 
+                <a href="terms.html" class="text-indigo-600 hover:underline">Terms of Use</a> | 
+                <a href="contact.html" class="text-indigo-600 hover:underline">Contact Us</a> | 
+               
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize with today's date
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('startDate').value = today;
+        document.getElementById('endDate').value = today;
+
+        // DOM Elements
+        const calculateBtn = document.getElementById('calculateBtn');
+        const resultDiv = document.getElementById('result');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+
+        // Set date range presets
+        window.setDateRange = function(range) {
+            const startDate = document.getElementById('startDate');
+            const endDate = document.getElementById('endDate');
+            const today = new Date();
+            
+            switch(range) {
+                case 'today':
+                    startDate.value = today.toISOString().split('T')[0];
+                    endDate.value = today.toISOString().split('T')[0];
+                    break;
+                case 'yesterday':
+                    const yesterday = new Date(today);
+                    yesterday.setDate(yesterday.getDate() - 1);
+                    startDate.value = yesterday.toISOString().split('T')[0];
+                    endDate.value = today.toISOString().split('T')[0];
+                    break;
+                case 'tomorrow':
+                    const tomorrow = new Date(today);
+                    tomorrow.setDate(tomorrow.getDate() + 1);
+                    startDate.value = today.toISOString().split('T')[0];
+                    endDate.value = tomorrow.toISOString().split('T')[0];
+                    break;
+                case 'week':
+                    const nextWeek = new Date(today);
+                    nextWeek.setDate(nextWeek.getDate() + 7);
+                    startDate.value = today.toISOString().split('T')[0];
+                    endDate.value = nextWeek.toISOString().split('T')[0];
+                    break;
+                case 'month':
+                    const nextMonth = new Date(today);
+                    nextMonth.setMonth(nextMonth.getMonth() + 1);
+                    startDate.value = today.toISOString().split('T')[0];
+                    endDate.value = nextMonth.toISOString().split('T')[0];
+                    break;
+                case 'year':
+                    const nextYear = new Date(today);
+                    nextYear.setFullYear(nextYear.getFullYear() + 1);
+                    startDate.value = today.toISOString().split('T')[0];
+                    endDate.value = nextYear.toISOString().split('T')[0];
+                    break;
+            }
+            
+            calculateBtn.click();
+        };
+
+        // Calculate difference
+        calculateBtn.addEventListener('click', function() {
+            const start = document.getElementById('startDate').value;
+            const end = document.getElementById('endDate').value;
+
+            if (!start) {
+                showToast('Please select start date', 'error');
+                return;
+            }
+
+            // Show loading spinner
+            loadingSpinner.classList.remove('hidden');
+            resultDiv.classList.add('hidden');
+
+            setTimeout(() => {
+                const date1 = new Date(start);
+                const date2 = new Date(end);
+
+                if (date2 < date1) {
+                    loadingSpinner.classList.add('hidden');
+                    showToast('End date must be after start date', 'error');
+                    return;
+                }
+
+                // Calculate difference
+                let diffInMs = date2 - date1;
+                
+                // Basic calculations
+                const seconds = Math.floor(diffInMs / 1000);
+                const minutes = Math.floor(seconds / 60);
+                const hours = Math.floor(minutes / 60);
+                const days = Math.floor(hours / 24);
+
+                // Detailed year/month calculation
+                let years = date2.getFullYear() - date1.getFullYear();
+                let months = date2.getMonth() - date1.getMonth();
+                let dayDiff = date2.getDate() - date1.getDate();
+
+                if (dayDiff < 0) {
+                    months--;
+                    const daysInPrevMonth = new Date(date2.getFullYear(), date2.getMonth(), 0).getDate();
+                    dayDiff += daysInPrevMonth;
+                }
+                if (months < 0) {
+                    years--;
+                    months += 12;
+                }
+
+                // Remaining time
+                const remainingHours = hours % 24;
+                const remainingMinutes = minutes % 60;
+                const remainingSeconds = seconds % 60;
+
+                // Decimal values
+                const totalDaysDecimal = diffInMs / (1000 * 60 * 60 * 24);
+                
+                // Update display
+                document.getElementById('years').textContent = years;
+                document.getElementById('months').textContent = months;
+                document.getElementById('days').textContent = days;
+                document.getElementById('hours').textContent = remainingHours;
+                document.getElementById('minutes').textContent = remainingMinutes;
+                document.getElementById('seconds').textContent = remainingSeconds;
+                
+                document.getElementById('yearsDecimal').textContent = (totalDaysDecimal / 365).toFixed(2);
+                document.getElementById('monthsDecimal').textContent = (totalDaysDecimal / 30.44).toFixed(2);
+                document.getElementById('daysDecimal').textContent = totalDaysDecimal.toFixed(2);
+                document.getElementById('hoursDecimal').textContent = (totalDaysDecimal * 24).toFixed(2);
+                document.getElementById('minutesDecimal').textContent = (totalDaysDecimal * 24 * 60).toFixed(2);
+                document.getElementById('secondsDecimal').textContent = (totalDaysDecimal * 24 * 60 * 60).toFixed(2);
+
+                document.getElementById('totalDays').textContent = days.toLocaleString();
+                document.getElementById('totalHours').textContent = hours.toLocaleString();
+                document.getElementById('totalMinutes').textContent = minutes.toLocaleString();
+                document.getElementById('totalSeconds').textContent = seconds.toLocaleString();
+
+                document.getElementById('dateRange').textContent = 
+                    `From ${formatDate(date1)} to ${formatDate(date2)}`;
+
+                document.getElementById('exactTime').innerHTML = 
+                    `<i class="fas fa-hourglass-half mr-2"></i> Exact: ${years} years, ${months} months, ${dayDiff} days, ${remainingHours} hours, ${remainingMinutes} minutes, ${remainingSeconds} seconds`;
+
+                const weeks = Math.floor(days / 7);
+                const remainingDays = days % 7;
+                document.getElementById('weeksBreakdown').innerHTML = 
+                    `<i class="fas fa-calendar-week mr-2"></i> ${weeks} weeks, ${remainingDays} days`;
+
+                // Calculate business days (Mon-Fri)
+                let businessDays = 0;
+                let currentDate = new Date(date1);
+                while (currentDate <= date2) {
+                    const dayOfWeek = currentDate.getDay();
+                    if (dayOfWeek !== 0 && dayOfWeek !== 6) businessDays++;
+                    currentDate.setDate(currentDate.getDate() + 1);
+                }
+                document.getElementById('businessDays').textContent = 
+                    `Business days (Mon-Fri): ${businessDays} days`;
+
+                // Hide loading, show result
+                loadingSpinner.classList.add('hidden');
+                resultDiv.classList.remove('hidden');
+                
+                // Save to localStorage
+                saveCalculation(start, end, years, months, days);
+                
+                showToast('Calculation completed!', 'success');
+            }, 500); // Simulate loading for better UX
+        });
+
+        // Format date helper
+        function formatDate(date) {
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+        }
+
+        // Save calculation to history
+        function saveCalculation(start, end, years, months, days) {
+            let history = JSON.parse(localStorage.getItem('dateCalcHistory') || '[]');
+            history.unshift({
+                start,
+                end,
+                years,
+                months,
+                days,
+                timestamp: new Date().toISOString()
+            });
+            if (history.length > 10) history.pop(); // Keep last 10
+            localStorage.setItem('dateCalcHistory', JSON.stringify(history));
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                info: 'bg-blue-500',
+                warning: 'bg-yellow-500'
+            };
+            
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                info: 'fa-info-circle',
+                warning: 'fa-exclamation-triangle'
+            };
+            
+            toast.className = `toast-message ${colors[type]} text-white px-6 py-4 rounded-xl shadow-lg flex items-center transform transition-all`;
+            toast.innerHTML = `
+                <i class="fas ${icons[type]} mr-3 text-xl"></i>
+                <span class="flex-1">${message}</span>
+                <button onclick="this.parentElement.remove()" class="ml-4 hover:opacity-75">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 3000);
+        }
+
+        // Download result as text
+        window.downloadResult = function() {
+            const years = document.getElementById('years').textContent;
+            const months = document.getElementById('months').textContent;
+            const days = document.getElementById('totalDays').textContent;
+            const start = document.getElementById('startDate').value;
+            const end = document.getElementById('endDate').value;
+            
+            const content = `Date Difference Calculation
+===========================
+Start Date: ${start}
+End Date: ${end}
+===========================
+Years: ${years}
+Months: ${months}
+Total Days: ${days}
+Hours: ${document.getElementById('hours').textContent}
+Minutes: ${document.getElementById('minutes').textContent}
+Seconds: ${document.getElementById('seconds').textContent}
+===========================
+Generated by Smart CSC Tools Date Calculator
+${new Date().toLocaleString()}`;
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `date-difference-${start}-to-${end}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            showToast('Result downloaded!', 'success');
+        };
+
+        // Copy result to clipboard
+        window.copyResult = function() {
+            const result = document.getElementById('exactTime').innerText;
+            navigator.clipboard.writeText(result).then(() => {
+                showToast('Copied to clipboard!', 'success');
+            }).catch(() => {
+                showToast('Failed to copy', 'error');
+            });
+        };
+
+        // Reset calculator
+        window.resetCalculator = function() {
+            document.getElementById('startDate').value = today;
+            document.getElementById('endDate').value = today;
+            resultDiv.classList.add('hidden');
+            showToast('Calculator reset', 'info');
+        };
+
+        // Share functions
+        window.shareOnWhatsApp = function() {
+            const text = 'Check out this Date Difference Calculator - Calculate exact difference between two dates';
+            const url = window.location.href;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, '_blank');
+        };
+
+        window.shareOnFacebook = function() {
+            const url = window.location.href;
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
+        };
+
+        window.copyLink = function() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showToast('Link copied!', 'success');
+            });
+        };
+
+        // Auto-calculate on date change
+        document.getElementById('startDate').addEventListener('change', function() {
+            if (this.value && document.getElementById('endDate').value) {
+                calculateBtn.click();
+            }
+        });
+        
+        document.getElementById('endDate').addEventListener('change', function() {
+            if (this.value && document.getElementById('startDate').value) {
+                calculateBtn.click();
+            }
+        });
+
+        // Load last calculation from history
+        window.addEventListener('load', function() {
+            const history = JSON.parse(localStorage.getItem('dateCalcHistory') || '[]');
+            if (history.length > 0) {
+                // Optional: Show recent calculations
+            }
+        });
+    </script>
+</body>
+
+<!-- Mirrored from https://smartcsctools.org/date-calculator.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 17:58:20 GMT -->
+</html>

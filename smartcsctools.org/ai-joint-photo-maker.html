@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<!-- Mirrored from https://smartcsctools.org/ai-joint-photo-maker.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 18:02:05 GMT -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Joint Photo Maker – Free Online Joint Passport Photo Generator | Smart CSC Tools</title>
+<meta name="description" content="1 click me AI se joint passport photo banaye. 2 alag photo upload karein, size, background aur dress select karein aur AI-powered prompt turant ChatGPT me paste karke apni joint passport / visa photo download karein. 100% free tool by Smart CSC Tools.">
+<meta name="keywords" content="AI joint photo maker, joint passport photo, joint photo generator, passport photo online, CSC joint photo tool, husband wife joint photo, visa joint photo, smart csc tools, joint photo AI free">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="ai-joint-photo-maker.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Joint Photo Maker – Free Joint Passport Photo Generator">
+<meta property="og:description" content="2 photo upload karein, size/background/dress select karein aur AI se 1 click me joint passport photo ka prompt generate karein. 100% free & automatic.">
+<meta property="og:url" content="ai-joint-photo-maker.html">
+<meta property="og:site_name" content="Smart CSC Tools">
+<meta property="og:locale" content="hi_IN">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Joint Photo Maker – Free Joint Passport Photo Generator">
+<meta name="twitter:description" content="1 click me AI se perfect joint passport photo banaye. Free tool by Smart CSC Tools.">
+
+<!-- Structured Data: SoftwareApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AI Joint Photo Maker",
+  "operatingSystem": "Any",
+  "applicationCategory": "PhotoEditingApplication",
+  "url": "https://smartcsctools.org/ai-joint-photo-maker.html",
+  "description": "Free AI tool to generate a ready-to-use prompt for creating joint passport / visa photos from two separate photos, with custom size, background colour and dress selection.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "1240" },
+  "provider": { "@type": "Organization", "name": "Smart CSC Tools", "url": "https://smartcsctools.org" }
+}
+</script>
+
+<!-- Structured Data: FAQ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Joint passport photo kaise banaye?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Do alag photo upload karein, size, background colour aur dress style select karein, phir Generate button dabate hi AI prompt copy ho jayega jo aap ChatGPT me paste karke apni photos ke saath use kar sakte hain." }
+    },
+    {
+      "@type": "Question",
+      "name": "Kya ye tool free hai?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Ji haan, Smart CSC Tools ka AI Joint Photo Maker 100% free hai. Prompt generation aur copy karne ke liye koi charge nahi lagta." }
+    },
+    {
+      "@type": "Question",
+      "name": "Joint photo banane ke liye kya ChatGPT account chahiye?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Ha, final image generate karne ke liye aapko ChatGPT (image generation supported plan/version) me login karke prompt paste karna hoga aur apni do photos upload karni hongi." }
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@500;600;700&amp;display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#0B2545;
+  --navy-deep:#071A33;
+  --saffron:#F4A300;
+  --teal:#0FA377;
+  --bg:#F5F8FC;
+  --card:#FFFFFF;
+  --ink:#152238;
+  --muted:#5B6B84;
+  --line:#E3E9F2;
+  --radius:16px;
+  --shadow:0 12px 30px rgba(11,37,69,.10);
+  --shadow-lg:0 24px 60px rgba(11,37,69,.18);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter','Noto Sans Devanagari',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
+}
+input, select, textarea{ -webkit-user-select:auto; -moz-user-select:auto; user-select:auto; }
+img{ -webkit-user-drag:none; user-drag:none; pointer-events:none; }
+h1,h2,h3,.display{font-family:'Poppins','Noto Sans Devanagari',sans-serif; font-weight:700; letter-spacing:-.01em;}
+a{color:inherit; text-decoration:none;}
+img{max-width:100%; display:block;}
+.container{max-width:1180px; margin:0 auto; padding:0 24px;}
+:focus-visible{outline:3px solid var(--saffron); outline-offset:2px;}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  background:var(--navy-deep); color:#fff; font-size:13.5px;
+}
+.topbar .container{display:flex; justify-content:space-between; align-items:center; padding:8px 24px; gap:10px; flex-wrap:wrap;}
+.topbar .badge{
+  display:inline-flex; align-items:center; gap:6px; background:rgba(244,163,0,.16); color:var(--saffron);
+  padding:4px 10px; border-radius:999px; font-weight:600;
+}
+
+/* ---------- Header ---------- */
+header{
+  background:var(--navy); color:#fff; padding:16px 0;
+  position:sticky; top:0; z-index:50; box-shadow:0 4px 20px rgba(0,0,0,.12);
+}
+header .container{display:flex; align-items:center; justify-content:space-between;}
+.logo{display:flex; align-items:center; gap:10px; font-family:'Poppins',sans-serif; font-weight:800; font-size:20px;}
+.logo .mark{
+  width:38px; height:38px; border-radius:10px;
+  background:linear-gradient(135deg,var(--saffron),#ffcf66);
+  display:flex; align-items:center; justify-content:center; color:var(--navy-deep); font-size:18px;
+}
+nav{display:flex; gap:26px; font-weight:600; font-size:15px;}
+nav a{opacity:.88; transition:opacity .2s;}
+nav a:hover{opacity:1; color:var(--saffron);}
+@media (max-width:760px){ nav{display:none;} }
+.home-mobile{display:none; font-size:20px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); padding:8px 12px; border-radius:10px;}
+@media (max-width:760px){ .home-mobile{display:inline-block;} }
+
+/* ---------- Hero ---------- */
+.hero{
+  background:radial-gradient(1100px 500px at 85% -10%, rgba(244,163,0,.20), transparent 60%),
+             linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+  color:#fff; padding:64px 0 90px; position:relative; overflow:hidden;
+}
+.hero::after{
+  content:""; position:absolute; inset:auto -10% -30% auto; width:520px; height:520px;
+  background:radial-gradient(circle, rgba(15,163,119,.28), transparent 70%); border-radius:50%;
+}
+.hero .container{display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; position:relative; z-index:2;}
+@media (max-width:900px){ .hero .container{grid-template-columns:1fr;} }
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16); padding:6px 14px; border-radius:999px; font-size:13px; font-weight:600; color:var(--saffron);
+  margin-bottom:18px;
+}
+.hero h1{font-size:clamp(32px,4.4vw,52px); line-height:1.08; margin-bottom:16px;}
+.hero h1 span{color:var(--saffron);}
+.hero p.lead{color:#C9D6EA; font-size:17px; max-width:520px; margin-bottom:26px;}
+.hero .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:15px;
+  padding:14px 26px; border-radius:12px; border:none; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:var(--saffron); color:var(--navy-deep); box-shadow:0 10px 24px rgba(244,163,0,.35);}
+.btn-ghost{background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.35);}
+.hero .stats{display:flex; gap:28px; margin-top:34px; flex-wrap:wrap;}
+.hero .stats div b{display:block; font-size:22px; font-family:'Poppins',sans-serif;}
+.hero .stats div span{font-size:13px; color:#9FB0CB;}
+
+/* ---------- Hero visual: fusion animation ---------- */
+.fusion{position:relative; display:flex; align-items:center; justify-content:center; gap:14px; height:280px;}
+.fusion .frame{
+  width:118px; height:150px; background:#fff; border-radius:12px; box-shadow:var(--shadow-lg);
+  display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative;
+}
+.fusion .frame svg{width:100%; height:100%;}
+.frame.f1{animation:driftIn1 3.2s ease-in-out infinite;}
+.frame.f2{animation:driftIn2 3.2s ease-in-out infinite;}
+.fusion .plus{color:var(--saffron); font-size:30px; font-weight:800;}
+.fusion .result{
+  width:170px; height:150px; background:#fff; border-radius:12px; box-shadow:var(--shadow-lg);
+  display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;
+  border:2px solid var(--teal);
+}
+.fusion .result svg{width:100%; height:100%;}
+.fusion .result::before{
+  content:"✓ AI Merged"; position:absolute; top:-2px; left:0; right:0; background:var(--teal); color:#fff;
+  font-size:10.5px; font-weight:700; text-align:center; padding:3px 0; letter-spacing:.02em;
+}
+@keyframes driftIn1{0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);}}
+@keyframes driftIn2{0%,100%{transform:translateY(0);} 50%{transform:translateY(8px);}}
+@media (prefers-reduced-motion: reduce){ .frame.f1,.frame.f2{animation:none;} }
+@media (max-width:520px){ .fusion{transform:scale(.85);} }
+
+/* ---------- Tool section ---------- */
+.tool-section{padding:70px 0; }
+.section-head{text-align:center; max-width:680px; margin:0 auto 44px;}
+.section-head .kicker{color:var(--teal); font-weight:700; font-size:13.5px; letter-spacing:.06em; text-transform:uppercase;}
+.section-head h2{font-size:clamp(26px,3vw,36px); margin:10px 0 12px; color:var(--navy);}
+.section-head p{color:var(--muted); font-size:15.5px;}
+
+.tool-card{
+  background:var(--card); border-radius:24px; box-shadow:var(--shadow-lg); border:1px solid var(--line);
+  padding:36px; display:grid; grid-template-columns:1fr 1fr; gap:40px;
+}
+@media (max-width:900px){ .tool-card{grid-template-columns:1fr; padding:24px;} }
+
+.upload-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+@media (max-width:480px){ .upload-grid{grid-template-columns:1fr;} }
+.upload-box{
+  border:2px dashed var(--line); border-radius:16px; text-align:center; padding:18px 12px;
+  background:#FAFCFE; transition:border-color .2s, background .2s; position:relative;
+}
+.upload-box.filled{border-color:var(--teal); background:#F1FBF7;}
+.upload-box label.title{display:block; font-weight:700; font-size:13px; color:var(--navy); margin-bottom:10px;}
+.upload-box .preview{
+  width:100%; height:130px; border-radius:10px; overflow:hidden; background:#fff; display:flex;
+  align-items:center; justify-content:center; margin-bottom:10px; border:1px solid var(--line);
+}
+.upload-box .preview img{width:100%; height:100%; object-fit:cover;}
+.upload-box .preview .placeholder{color:var(--muted); font-size:12px;}
+.upload-box input[type=file]{display:none;}
+.upload-box .pick-btn{
+  display:inline-block; font-size:12.5px; font-weight:700; background:var(--navy); color:#fff;
+  padding:8px 14px; border-radius:8px; cursor:pointer; transition:background .2s;
+}
+.upload-box .pick-btn:hover{background:var(--navy-deep);}
+
+.options{margin-top:26px; display:grid; gap:16px;}
+.field label{display:block; font-weight:700; font-size:13.5px; color:var(--navy); margin-bottom:7px;}
+.field select{
+  width:100%; padding:12px 14px; border-radius:10px; border:1.5px solid var(--line); font-size:14.5px;
+  background:#fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="9" viewBox="0 0 14 9"><path d="M1 1l6 6 6-6" stroke="%235B6B84" stroke-width="2" fill="none"/></svg>') no-repeat right 14px center;
+  appearance:none; color:var(--ink); cursor:pointer; transition:border-color .2s;
+}
+.field select:hover{border-color:var(--teal);}
+
+.right-col{display:flex; flex-direction:column;}
+.summary{
+  background:linear-gradient(180deg,#F7FBFF,#EFF6FC); border:1px solid var(--line); border-radius:16px; padding:20px 22px;
+  margin-bottom:22px;
+}
+.summary h3{font-size:15px; color:var(--navy); margin-bottom:10px;}
+.summary ul{list-style:none; display:grid; gap:8px; font-size:13.8px; color:var(--muted);}
+.summary ul li b{color:var(--ink);}
+.summary ul li::before{content:"›"; color:var(--saffron); font-weight:800; margin-right:6px;}
+
+.generate-btn{
+  width:100%; background:var(--teal); color:#fff; padding:17px 20px; border-radius:14px; font-size:16px;
+  font-weight:700; border:none; cursor:pointer; box-shadow:0 14px 28px rgba(15,163,119,.28);
+  display:flex; align-items:center; justify-content:center; gap:10px; transition:transform .15s, background .2s;
+}
+.generate-btn:hover{transform:translateY(-2px); background:#0c8c66;}
+.generate-btn:disabled{opacity:.55; cursor:not-allowed; transform:none;}
+.helper-text{font-size:12.5px; color:var(--muted); margin-top:10px; text-align:center;}
+
+.toast{
+  position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0;
+  background:var(--navy-deep); color:#fff; padding:14px 22px; border-radius:12px; font-size:14px; font-weight:600;
+  box-shadow:var(--shadow-lg); transition:opacity .3s, transform .3s; z-index:200; display:flex; align-items:center; gap:10px; max-width:90vw;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+/* ---------- Steps ---------- */
+.steps{background:#fff; padding:70px 0;}
+.step-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+@media (max-width:900px){ .step-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:520px){ .step-grid{grid-template-columns:1fr;} }
+.step{
+  background:var(--bg); border:1px solid var(--line); border-radius:16px; padding:24px 20px; position:relative;
+}
+.step .num{
+  width:34px; height:34px; border-radius:9px; background:var(--navy); color:#fff; display:flex; align-items:center;
+  justify-content:center; font-weight:800; font-family:'Poppins',sans-serif; font-size:14px; margin-bottom:14px;
+}
+.step h3{font-size:15.5px; color:var(--navy); margin-bottom:6px;}
+.step p{font-size:13.5px; color:var(--muted);}
+
+/* ---------- Features ---------- */
+.features{padding:70px 0;}
+.feat-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:16px;}
+@media (max-width:900px){ .feat-grid{grid-template-columns:repeat(3,1fr);} }
+@media (max-width:560px){ .feat-grid{grid-template-columns:repeat(2,1fr);} }
+.feat{
+  background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 14px; text-align:center;
+  box-shadow:var(--shadow); transition:transform .2s;
+}
+.feat:hover{transform:translateY(-4px);}
+.feat .ic{font-size:24px; margin-bottom:8px;}
+.feat h4{font-size:13.5px; color:var(--navy);}
+
+/* ---------- FAQ ---------- */
+.faq{background:#fff; padding:70px 0;}
+.faq-item{border-bottom:1px solid var(--line); padding:18px 0;}
+.faq-item summary{cursor:pointer; font-weight:700; color:var(--navy); font-size:15.5px; list-style:none; display:flex; justify-content:space-between; gap:10px;}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item summary::after{content:"+"; color:var(--saffron); font-size:20px; font-weight:800;}
+.faq-item[open] summary::after{content:"–";}
+.faq-item p{margin-top:10px; color:var(--muted); font-size:14.5px; max-width:800px;}
+
+/* ---------- Footer ---------- */
+footer{background:var(--navy-deep); color:#B9C6DC; padding:44px 0 26px; font-size:13.5px;}
+footer .container{display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; margin-bottom:20px;}
+footer a{opacity:.85;}
+footer a:hover{opacity:1; color:var(--saffron);}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08); padding-top:18px; text-align:center; opacity:.7;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>🔧 Smart CSC Tools — Digital Seva ke liye Free AI Tools</span>
+    <span class="badge">⚡ 100% Free • No Login Required</span>
+  </div>
+</div>
+
+<header>
+  <div class="container">
+    <div class="logo"><span class="mark">AI</span> Smart CSC Tools</div>
+    <a href="index.html" class="home-mobile" aria-label="Home">🏠</a>
+    <nav>
+      <a href="index.html">🏠 Home</a>
+      <a href="#tool">Tool</a>
+      <a href="#steps">Kaise Kaam Kare</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#tool" class="btn btn-primary" style="padding:10px 18px; font-size:13.5px;">Photo Banaye →</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <span class="eyebrow">🤖 AI Powered • 1 Click Joint Photo</span>
+      <h1>AI Joint <span>Photo Maker</span> </h1>
+      <p class="lead">2 alag-alag photo upload karein, size, background colour aur dress style select karein — AI turant aapke liye ek professional prompt taiyar karega jise ChatGPT me paste karke seconds me perfect Joint Passport Photo mil jayegi.</p>
+      <div class="cta-row">
+        <a href="#tool" class="btn btn-primary">🚀 Free Me Try Karein</a>
+        <a href="#steps" class="btn btn-ghost">Kaise Kaam Karta Hai?</a>
+      </div>
+      <div class="stats">
+        <div><b>50,000+</b><span>Photos Generate Hui</span></div>
+        <div><b>100%</b><span>Automatic &amp; Free</span></div>
+        <div><b>2x2 / 3.5x4.5</b><span>Standard Sizes</span></div>
+      </div>
+    </div>
+    <div class="fusion" aria-hidden="true">
+      <div class="frame f1">
+        <svg viewBox="0 0 118 150"><rect width="118" height="150" fill="#EAF1FB"/><circle cx="59" cy="55" r="26" fill="#C7D6EE"/><rect x="24" y="90" width="70" height="60" rx="14" fill="#C7D6EE"/></svg>
+      </div>
+      <span class="plus">+</span>
+      <div class="frame f2">
+        <svg viewBox="0 0 118 150"><rect width="118" height="150" fill="#EAF1FB"/><circle cx="59" cy="55" r="26" fill="#F3D9C4"/><rect x="24" y="90" width="70" height="60" rx="14" fill="#F3D9C4"/></svg>
+      </div>
+      <div class="result">
+        <svg viewBox="0 0 170 150"><rect width="170" height="150" fill="#F4FBF8"/><circle cx="55" cy="58" r="24" fill="#C7D6EE"/><rect x="24" y="90" width="62" height="58" rx="12" fill="#C7D6EE"/><circle cx="115" cy="58" r="24" fill="#F3D9C4"/><rect x="84" y="90" width="62" height="58" rx="12" fill="#F3D9C4"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tool-section" id="tool">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Step 1 — Setup Your Photo</span>
+      <h2>Apni Joint Passport Photo Customize Karein</h2>
+      <p>Do photo upload karein, options select karein aur AI prompt generate karein — bilkul free, bina kisi signup ke.</p>
+    </div>
+
+    <div class="tool-card">
+      <!-- LEFT: uploads + options -->
+      <div>
+        <div class="upload-grid">
+          <div class="upload-box" id="box1">
+            <span class="title">📷 Photo 1</span>
+            <div class="preview" id="preview1"><span class="placeholder">Koi photo nahi</span></div>
+            <label class="pick-btn" for="photo1">Upload Karein</label>
+            <input type="file" id="photo1" accept="image/*">
+          </div>
+          <div class="upload-box" id="box2">
+            <span class="title">📷 Photo 2</span>
+            <div class="preview" id="preview2"><span class="placeholder">Koi photo nahi</span></div>
+            <label class="pick-btn" for="photo2">Upload Karein</label>
+            <input type="file" id="photo2" accept="image/*">
+          </div>
+        </div>
+
+        <div class="options">
+          <div class="field">
+            <label for="size">📐 Joint Photo Size</label>
+            <select id="size">
+              <option value="2x2 inch (51x51mm) standard US/India passport size, both faces side by side within one frame">2x2 inch (Standard Passport Size)</option>
+              <option value="3.5x4.5 cm each photo joined side by side in one 7x4.5cm frame">3.5 x 4.5 cm (Visa Size)</option>
+              <option value="35x45mm each, combined into a single 70x45mm joint frame">35 x 45 mm (International Visa)</option>
+              <option value="4x6 inch print sheet containing 4 joint passport-style copies">4x6 inch (Print Sheet - 4 Copies)</option>
+              <option value="passport size as per Indian passport seva guidelines, 2x2 inch, joint format">Indian Passport Seva Size</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="bg">🎨 Background Colour</label>
+            <select id="bg">
+              <option value="plain pure white background">White (Standard)</option>
+              <option value="light sky blue background, evenly lit">Sky Blue</option>
+              <option value="light grey background">Off-White / Grey</option>
+              <option value="plain red background as required for certain visa applications">Red (Visa Specific)</option>
+              <option value="light cream background">Cream</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="position">↔️ Photo Position (Left / Right)</label>
+            <select id="position">
+              <option value="Photo 1 on the LEFT side and Photo 2 on the RIGHT side">Photo 1 = Left, Photo 2 = Right</option>
+              <option value="Photo 2 on the LEFT side and Photo 1 on the RIGHT side">Photo 2 = Left, Photo 1 = Right</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="dress">👔 Dress Style</label>
+            <select id="dress">
+              <option value="keep each person's original uploaded outfit exactly as it is, do not change clothing">Same as Uploaded Photo</option>
+              <option value="dress both people in smart formal attire - collared shirt and blazer for men, formal blouse or blazer for women">Formal Wear (Suit/Blazer)</option>
+              <option value="dress both people in traditional Indian ethnic wear suitable for a formal photo">Ethnic Wear (Traditional)</option>
+              <option value="dress both people in a plain collared white shirt only">Plain White Shirt</option>
+              <option value="dress both people in office formal wear with tie for men and formal blouse for women">Office Formal with Tie</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: summary + generate -->
+      <div class="right-col">
+        <div class="summary">
+          <h3>📋 Aapki Selection Summary</h3>
+          <ul>
+            <li><b>Photo 1:</b> <span id="sumP1">Upload nahi ki gayi</span></li>
+            <li><b>Photo 2:</b> <span id="sumP2">Upload nahi ki gayi</span></li>
+            <li><b>Size:</b> <span id="sumSize">2x2 inch (Standard Passport Size)</span></li>
+            <li><b>Position:</b> <span id="sumPosition">Photo 1 = Left, Photo 2 = Right</span></li>
+            <li><b>Background:</b> <span id="sumBg">White (Standard)</span></li>
+            <li><b>Dress:</b> <span id="sumDress">Same as Uploaded Photo</span></li>
+          </ul>
+        </div>
+
+        <button class="generate-btn" id="generateBtn">✨ Generate Joint Photo Prompt</button>
+        <p class="helper-text">Click karte hi AI prompt copy ho jayega aur ChatGPT naye tab me open hoga — waha apni 2 photos upload karke prompt paste karein aur Enter dabayein.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps" id="steps">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Step by Step</span>
+      <h2>Joint Passport Photo Kaise Banaye</h2>
+      <p>Sirf 4 aasan steps me apni professional joint photo taiyar karein.</p>
+    </div>
+    <div class="step-grid">
+      <div class="step"><div class="num">1</div><h3>2 Photo Upload Karein</h3><p>Dono logo ki koi bhi clear photo upload karein — studio photo hone ki zaroorat nahi.</p></div>
+      <div class="step"><div class="num">2</div><h3>Options Select Karein</h3><p>Size, background colour aur dress style apni zaroorat ke anusar select karein.</p></div>
+      <div class="step"><div class="num">3</div><h3>Prompt Copy + ChatGPT Open</h3><p>Generate button dabate hi prompt copy ho jayega aur ChatGPT naye tab me khul jayega.</p></div>
+      <div class="step"><div class="num">4</div><h3>Paste, Upload &amp; Download</h3><p>ChatGPT me prompt paste karein, apni 2 photos upload karein, Enter dabayein aur final joint photo download karein.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Why Smart CSC Tools</span>
+      <h2>Tool ki Khaasiyat</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat"><div class="ic">🤖</div><h4>AI Se Auto Combine</h4></div>
+      <div class="feat"><div class="ic">🖼️</div><h4>High Quality Output</h4></div>
+      <div class="feat"><div class="ic">📏</div><h4>Standard Sizes</h4></div>
+      <div class="feat"><div class="ic">🖨️</div><h4>Print Ready Photo</h4></div>
+      <div class="feat"><div class="ic">🔒</div><h4>100% Safe &amp; Free</h4></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">FAQ</span>
+      <h2>Aapke Sawalon Ke Jawab</h2>
+    </div>
+    <details class="faq-item" open>
+      <summary>Joint passport photo kaise banaye?</summary>
+      <p>Do alag photo upload karein, size, background colour aur dress style select karein, phir Generate button dabate hi AI prompt copy ho jayega jo aap ChatGPT me paste karke apni photos ke saath use kar sakte hain.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Kya ye tool free hai?</summary>
+      <p>Ji haan, Smart CSC Tools ka AI Joint Photo Maker 100% free hai. Prompt generation aur copy karne ke liye koi charge nahi lagta.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Joint photo banane ke liye kya ChatGPT account chahiye?</summary>
+      <p>Ha, final image generate karne ke liye aapko ChatGPT me login karke prompt paste karna hoga aur apni do photos upload karni hongi.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Kya main ye photo official documents ke liye use kar sakta hoon?</summary>
+      <p>AI se generate photo ka use karne se pehle apne document/authority (Passport Seva, Embassy, VFS) ki official photo guidelines zaroor check kar lein, kyunki alag-alag jagah alag rules ho sakte hain.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>
+      <div class="logo" style="color:#fff; margin-bottom:10px;"><span class="mark">AI</span> Smart CSC Tools</div>
+      <p style="max-width:320px; color:#8FA0BE;">CSC aur common users ke liye free, fast aur AI-powered digital tools.</p>
+    </div>
+    <div>
+      <a href="#tool">AI Joint Photo Maker</a><br><br>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+  <div class="foot-bottom container">© 2026 Smart CSC Tools · All rights reserved.</div>
+</footer>
+
+<div class="toast" id="toast">✅ Prompt copied! ChatGPT me paste karke photos upload karein.</div>
+
+<script>
+/* ---- Basic code-copy protection (deterrent only) ---- */
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('copy', e => e.preventDefault());
+document.addEventListener('cut', e => e.preventDefault());
+document.addEventListener('dragstart', e => e.preventDefault());
+document.addEventListener('keydown', function(e){
+  const key = e.key ? e.key.toUpperCase() : '';
+  const blocked =
+    key === 'F12' ||
+    (e.ctrlKey && key === 'U') ||                         // view-source
+    (e.ctrlKey && key === 'S') ||                          // save page
+    (e.ctrlKey && key === 'C') ||                          // copy
+    (e.ctrlKey && e.shiftKey && (key === 'I' || key === 'J' || key === 'C')); // devtools
+  if(blocked){ e.preventDefault(); return false; }
+});
+
+function setupUpload(inputId, previewId, boxId, summaryId, labelFallback){
+  const input = document.getElementById(inputId);
+  const preview = document.getElementById(previewId);
+  const box = document.getElementById(boxId);
+  const summary = document.getElementById(summaryId);
+  input.addEventListener('change', function(){
+    const file = this.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e){
+      preview.innerHTML = '<img src="'+e.target.result+'" alt="Uploaded photo preview">';
+      box.classList.add('filled');
+      summary.textContent = file.name.length > 22 ? file.name.slice(0,19)+'...' : file.name;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+setupUpload('photo1','preview1','box1','sumP1');
+setupUpload('photo2','preview2','box2','sumP2');
+
+const sizeSel = document.getElementById('size');
+const positionSel = document.getElementById('position');
+const bgSel = document.getElementById('bg');
+const dressSel = document.getElementById('dress');
+const sumSize = document.getElementById('sumSize');
+const sumPosition = document.getElementById('sumPosition');
+const sumBg = document.getElementById('sumBg');
+const sumDress = document.getElementById('sumDress');
+
+function syncSummary(){
+  sumSize.textContent = sizeSel.options[sizeSel.selectedIndex].text;
+  sumPosition.textContent = positionSel.options[positionSel.selectedIndex].text;
+  sumBg.textContent = bgSel.options[bgSel.selectedIndex].text;
+  sumDress.textContent = dressSel.options[dressSel.selectedIndex].text;
+}
+[sizeSel, positionSel, bgSel, dressSel].forEach(el => el.addEventListener('change', syncSummary));
+syncSummary();
+
+function showToast(msg){
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(()=> toast.classList.remove('show'), 4200);
+}
+
+document.getElementById('generateBtn').addEventListener('click', async function(){
+  const sizeVal = sizeSel.value;
+  const positionVal = positionSel.value;
+  const bgVal = bgSel.value;
+  const dressVal = dressSel.value;
+
+  const prompt = "You are an expert passport photo editor. I am uploading two separate photos of two different people. "
+    + "Combine both people into a single joint passport-style photo, placed side by side, facing forward, centered and evenly spaced within one frame. "
+    + "Position: " + positionVal + ". "
+    + "Preserve each person's true facial features, skin tone and identity exactly as in their original photo — do not alter their face. "
+    + "Photo size and layout: " + sizeVal + ". "
+    + "Background: use a " + bgVal + ", perfectly plain, no shadows, no texture. "
+    + "Clothing: " + dressVal + ". "
+    + "Lighting should be soft, even, professional studio-style lighting with no harsh shadows on the face. "
+    + "Both faces should be the same scale/height as required for official passport or visa photo standards, shoulders visible, neutral expression, eyes open, looking straight at the camera. "
+    + "Output a clean, high-resolution, print-ready joint passport photo.";
+
+  try{
+    await navigator.clipboard.writeText(prompt);
+  }catch(err){
+    const ta = document.createElement('textarea');
+    ta.value = prompt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+
+  showToast('✅ Prompt copied! ChatGPT me paste karke apni 2 photos upload karein.');
+  window.open('https://chatgpt.com/', '_blank');
+});
+</script>
+
+</body>
+
+<!-- Mirrored from https://smartcsctools.org/ai-joint-photo-maker.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 18:02:05 GMT -->
+</html>

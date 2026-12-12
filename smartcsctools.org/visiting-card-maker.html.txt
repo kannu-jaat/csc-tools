@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="hi-IN">
+
+<!-- Mirrored from https://smartcsctools.org/visiting-card-maker.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 18:01:59 GMT -->
+<head>
+    <script async src="../pagead2.googlesyndication.com/pagead/js/fd109.txt?client=ca-pub-6791318178265120"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Visiting Card Generator – Free Business Card Design Prompt | Smart CSC Tools</title>
+<meta name="description" content="Create ready-to-copy AI visiting card prompts for ChatGPT and Gemini. Generate simple, professional Indian business card design prompts for CSC, mobile shop, cyber cafe, medical store and more.">
+<meta name="keywords" content="AI Visiting Card Prompt Generator, visiting card prompt generator, business card prompt generator, AI visiting card generator prompt, visiting card design prompt, business card design prompt, free visiting card prompt, Indian visiting card design, CSC visiting card design, Jan Seva Kendra visiting card, mobile shop visiting card, cyber cafe visiting card, business card prompt">
+<link rel="canonical" href="visiting-card-maker.html/index.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Visiting Card Prompt Generator – Free Business Card Design Prompt">
+<meta property="og:description" content="Apni shop ki details bhariye aur ChatGPT ya Gemini ke liye ready-to-copy visiting card design prompt banaiye — bilkul free.">
+<meta property="og:url" content="visiting-card-maker.html/index.html">
+<meta property="og:site_name" content="Smart CSC Tools">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Visiting Card Prompt Generator – Free Business Card Design Prompt">
+<meta name="twitter:description" content="Ready-to-copy AI visiting card prompts for ChatGPT & Gemini. Free, no API key needed.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI Visiting Card Prompt Generator",
+  "url": "https://smartcsctools.org/visiting-card-maker.html/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "description": "Free tool to generate ready-to-copy AI prompts for creating Indian visiting/business card designs using ChatGPT or Gemini. No API key or sign-up required.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Smart CSC Tools",
+    "url": "https://smartcsctools.org/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Is this AI visiting card generator free?","acceptedAnswer":{"@type":"Answer","text":"Haan, yeh tool poori tarah free hai. Aapko koi sign-up, payment ya API key ki zaroorat nahi hai."}},
+    {"@type":"Question","name":"Can I create a visiting card for any type of business?","acceptedAnswer":{"@type":"Answer","text":"Haan. CSC, Jan Seva Kendra, mobile shop, medical store se lekar kisi bhi other business tak — aap 'Other Business' select karke apni category likh sakte hain."}},
+    {"@type":"Question","name":"Can I generate both front and back designs?","acceptedAnswer":{"@type":"Answer","text":"Haan, aap Front aur Back dono ke liye alag-alag prompt generate kar sakte hain. Ek baar mein ek side select karein aur do baar generate karein."}},
+    {"@type":"Question","name":"Can I use the prompt in ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"Haan, generated prompt ko copy karke ChatGPT me paste karein aur apni reference image bhi upload karein for best result."}},
+    {"@type":"Question","name":"Can I use the prompt in Gemini?","acceptedAnswer":{"@type":"Answer","text":"Haan, yeh prompt Gemini ke saath bhi kaam karta hai. Open Gemini button se seedha Gemini khol sakte hain."}},
+    {"@type":"Question","name":"Do I need an API key?","acceptedAnswer":{"@type":"Answer","text":"Nahi. Yeh tool sirf ek text prompt generate karta hai — koi API key ya server connection ki zaroorat nahi hai."}},
+    {"@type":"Question","name":"Can I upload my own reference visiting card?","acceptedAnswer":{"@type":"Answer","text":"Haan, aap apni reference visiting card image ChatGPT ya Gemini me directly upload kar sakte hain, generated prompt ke saath."}},
+    {"@type":"Question","name":"Is the generated design suitable for printing?","acceptedAnswer":{"@type":"Answer","text":"Prompt me print-ready instructions (safe margins, horizontal layout, clean text) shamil hain, lekin printing se pehle हमेशा final design ko dhyan se check karein."}},
+    {"@type":"Question","name":"Can I create a CSC or Jan Seva Kendra visiting card?","acceptedAnswer":{"@type":"Answer","text":"Bilkul, CSC / Jan Seva Kendra category is tool me pehle se available hai, digital-services theme ke saath."}},
+    {"@type":"Question","name":"Does this tool directly generate the image?","acceptedAnswer":{"@type":"Answer","text":"Nahi. Yeh tool sirf ek AI prompt generate karta hai. Actual image ChatGPT ya Gemini me generate hoti hai."}}
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   CSS — scoped with .scctool- prefix to stay safe inside
+   the existing smartcsctools.org site
+   ============================================================ */
+:root{
+  --scctool-ink:#20293A;
+  --scctool-ink-soft:#4C566E;
+  --scctool-paper:#FFF8EC;
+  --scctool-paper-alt:#FFF1D9;
+  --scctool-white:#FFFFFF;
+  --scctool-saffron:#E38B29;
+  --scctool-saffron-dark:#C46F16;
+  --scctool-teal:#0F6E5D;
+  --scctool-teal-dark:#0B5346;
+  --scctool-maroon:#8C2F39;
+  --scctool-line:#E7D9BE;
+  --scctool-line-soft:#F1E6D0;
+  --scctool-error:#B3261E;
+  --scctool-radius:14px;
+  --scctool-radius-sm:8px;
+  --scctool-shadow:0 6px 20px rgba(32,41,58,0.08);
+  --scctool-font-display:'Poppins', 'Noto Sans Devanagari', sans-serif;
+  --scctool-font-body:'Inter', 'Noto Sans Devanagari', sans-serif;
+  --scctool-font-hi:'Noto Sans Devanagari', 'Inter', sans-serif;
+}
+
+.scctool-root, .scctool-root *{ box-sizing:border-box; }
+.scctool-root{
+  font-family:var(--scctool-font-body);
+  color:var(--scctool-ink);
+  background:var(--scctool-paper);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.scctool-root h1,.scctool-root h2,.scctool-root h3{
+  font-family:var(--scctool-font-display);
+  color:var(--scctool-ink);
+  line-height:1.2;
+  margin:0 0 0.5em;
+}
+.scctool-root p{ margin:0 0 1em; }
+.scctool-root a{ color:var(--scctool-teal-dark); }
+.scctool-root img{ max-width:100%; display:block; }
+.scctool-hi{ font-family:var(--scctool-font-hi); }
+
+.scctool-root :focus-visible{
+  outline:3px solid var(--scctool-teal);
+  outline-offset:2px;
+}
+
+.scctool-wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* ---------- Header ---------- */
+.scctool-header{
+  background:var(--scctool-white);
+  border-bottom:1px solid var(--scctool-line);
+  position:sticky; top:0; z-index:50;
+}
+.scctool-header-inner{
+  max-width:1180px; margin:0 auto; padding:14px 20px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.scctool-logo{
+  font-family:var(--scctool-font-display);
+  font-weight:700; font-size:1.15rem;
+  text-decoration:none; color:var(--scctool-ink);
+  white-space:nowrap;
+}
+.scctool-logo span{ color:var(--scctool-saffron-dark); }
+.scctool-nav{ display:flex; gap:24px; }
+.scctool-nav a{
+  text-decoration:none; color:var(--scctool-ink-soft); font-weight:600; font-size:0.95rem;
+}
+.scctool-nav a:hover{ color:var(--scctool-teal-dark); }
+.scctool-nav-toggle{
+  display:none; background:none; border:1px solid var(--scctool-line);
+  border-radius:var(--scctool-radius-sm); font-size:1.3rem; padding:6px 12px; cursor:pointer;
+}
+.scctool-nav-mobile{ display:none; }
+.scctool-nav-mobile.scctool-open{
+  display:flex; flex-direction:column; gap:2px; padding:8px 20px 16px;
+  border-top:1px solid var(--scctool-line);
+}
+.scctool-nav-mobile a{
+  text-decoration:none; color:var(--scctool-ink); font-weight:600; padding:10px 0;
+  border-bottom:1px solid var(--scctool-line-soft);
+}
+
+@media (max-width:760px){
+  .scctool-nav{ display:none; }
+  .scctool-nav-toggle{ display:inline-block; }
+}
+
+/* ---------- Hero ---------- */
+.scctool-hero{ padding:56px 0 40px; background:var(--scctool-paper); }
+.scctool-hero-inner{
+  max-width:1180px; margin:0 auto; padding:0 20px;
+  display:grid; grid-template-columns:1.15fr 0.85fr; gap:48px; align-items:center;
+}
+.scctool-hero h1{ font-size:2.4rem; max-width:14ch; }
+.scctool-hero-sub{ font-size:1.15rem; color:var(--scctool-ink); font-weight:500; }
+.scctool-hero-text p{ color:var(--scctool-ink-soft); }
+.scctool-btn{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--scctool-font-body); font-weight:700; font-size:1rem;
+  padding:14px 26px; border-radius:999px; text-decoration:none; cursor:pointer;
+  border:2px solid transparent; transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+.scctool-btn:active{ transform:translateY(1px); }
+.scctool-btn-primary{
+  background:var(--scctool-saffron); color:var(--scctool-white);
+  box-shadow:0 8px 18px rgba(227,139,41,0.32);
+}
+.scctool-btn-primary:hover{ background:var(--scctool-saffron-dark); }
+.scctool-btn-secondary{
+  background:var(--scctool-white); color:var(--scctool-teal-dark);
+  border-color:var(--scctool-teal);
+}
+.scctool-btn-secondary:hover{ background:var(--scctool-paper-alt); }
+.scctool-btn-ghost{
+  background:transparent; color:var(--scctool-ink-soft); border-color:var(--scctool-line);
+}
+.scctool-btn-ghost:hover{ background:var(--scctool-paper-alt); }
+.scctool-btn:disabled{ opacity:.5; cursor:not-allowed; }
+
+/* Hero fanned-card illustration, built purely in CSS */
+.scctool-hero-art{ position:relative; height:280px; }
+.scctool-fan-card{
+  position:absolute; width:220px; height:126px; border-radius:12px;
+  box-shadow:0 14px 30px rgba(32,41,58,0.18);
+  padding:16px 18px; color:var(--scctool-white);
+  font-family:var(--scctool-font-display);
+  top:50%; left:50%;
+}
+.scctool-fan-card .scctool-fan-name{ font-weight:700; font-size:1rem; }
+.scctool-fan-card .scctool-fan-tag{ font-family:var(--scctool-font-body); font-size:0.72rem; opacity:.9; margin-top:4px; }
+.scctool-fan-card .scctool-fan-dot{
+  width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,0.25);
+  margin-bottom:10px;
+}
+.scctool-fan-1{ transform:translate(-72%,-70%) rotate(-9deg); background:linear-gradient(135deg,var(--scctool-teal),var(--scctool-teal-dark)); z-index:1; }
+.scctool-fan-2{ transform:translate(-50%,-50%) rotate(3deg); background:linear-gradient(135deg,var(--scctool-saffron),var(--scctool-saffron-dark)); z-index:2; }
+.scctool-fan-3{ transform:translate(-28%,-32%) rotate(13deg); background:linear-gradient(135deg,var(--scctool-maroon),#5f1f27); z-index:3; }
+
+@media (max-width:900px){
+  .scctool-hero-inner{ grid-template-columns:1fr; gap:32px; }
+  .scctool-hero h1{ font-size:1.9rem; max-width:none; }
+  .scctool-hero-art{ height:220px; order:-1; }
+  .scctool-fan-card{ width:180px; height:104px; padding:12px 14px; }
+}
+
+/* ---------- Ad slots ---------- */
+.scctool-ad-slot{
+  max-width:1180px; margin:32px auto; padding:18px 20px;
+  border:1px dashed var(--scctool-line); border-radius:var(--scctool-radius-sm);
+  text-align:center; color:var(--scctool-ink-soft); font-size:0.85rem;
+  background:var(--scctool-paper-alt);
+}
+
+/* ---------- Tool section ---------- */
+.scctool-tool-section{ padding:8px 0 48px; }
+.scctool-tool-card{
+  max-width:1180px; margin:0 auto; padding:0 20px;
+}
+.scctool-tool-panel{
+  background:var(--scctool-white); border:1px solid var(--scctool-line);
+  border-radius:var(--scctool-radius); box-shadow:var(--scctool-shadow);
+  padding:32px;
+}
+.scctool-tool-panel h2{ font-size:1.6rem; }
+.scctool-tool-intro{ color:var(--scctool-ink-soft); max-width:60ch; }
+
+.scctool-privacy-note{
+  display:flex; gap:10px; align-items:flex-start;
+  background:var(--scctool-paper-alt); border:1px solid var(--scctool-line);
+  border-radius:var(--scctool-radius-sm); padding:12px 14px; margin:20px 0 28px;
+  font-size:0.88rem; color:var(--scctool-ink-soft);
+}
+
+/* Steps */
+.scctool-steps{
+  display:grid; grid-template-columns:repeat(7,1fr); gap:10px; margin:0 0 32px;
+}
+.scctool-step{
+  text-align:center; font-size:0.78rem; color:var(--scctool-ink-soft);
+}
+.scctool-step-num{
+  width:30px; height:30px; border-radius:50%; background:var(--scctool-teal);
+  color:var(--scctool-white); font-family:var(--scctool-font-display); font-weight:700;
+  display:flex; align-items:center; justify-content:center; margin:0 auto 6px; font-size:0.85rem;
+}
+@media (max-width:900px){
+  .scctool-steps{ grid-template-columns:repeat(4,1fr); }
+}
+@media (max-width:520px){
+  .scctool-steps{ grid-template-columns:repeat(2,1fr); gap:14px; }
+}
+
+/* Form layout */
+.scctool-form-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:20px 24px;
+}
+.scctool-field{ display:flex; flex-direction:column; gap:6px; }
+.scctool-field-full{ grid-column:1 / -1; }
+.scctool-field label{ font-weight:600; font-size:0.92rem; }
+.scctool-required{ color:var(--scctool-maroon); }
+.scctool-hint{ font-size:0.8rem; color:var(--scctool-ink-soft); }
+.scctool-field input[type="text"],
+.scctool-field input[type="tel"],
+.scctool-field input[type="email"],
+.scctool-field input[type="url"],
+.scctool-field select,
+.scctool-field textarea{
+  font:inherit; font-size:0.98rem; padding:12px 14px;
+  border:1.5px solid var(--scctool-line); border-radius:var(--scctool-radius-sm);
+  background:var(--scctool-white); color:var(--scctool-ink); width:100%;
+}
+.scctool-field textarea{ min-height:88px; resize:vertical; }
+.scctool-field input:focus, .scctool-field select:focus, .scctool-field textarea:focus{
+  border-color:var(--scctool-teal);
+}
+.scctool-field.scctool-invalid input, .scctool-field.scctool-invalid select{
+  border-color:var(--scctool-error);
+}
+.scctool-error-msg{
+  color:var(--scctool-error); font-size:0.82rem; display:none; font-weight:600;
+}
+.scctool-field.scctool-invalid .scctool-error-msg{ display:block; }
+
+.scctool-checkbox-row{
+  display:flex; align-items:center; gap:8px; font-size:0.88rem; color:var(--scctool-ink-soft);
+}
+.scctool-checkbox-row input{ width:18px; height:18px; }
+
+.scctool-tagline-row{ display:flex; gap:8px; }
+.scctool-tagline-row input{ flex:1; }
+.scctool-suggest-btn{
+  white-space:nowrap; background:var(--scctool-paper-alt); border:1.5px solid var(--scctool-line);
+  border-radius:var(--scctool-radius-sm); padding:0 14px; font-weight:600; cursor:pointer; font-size:0.88rem;
+  color:var(--scctool-teal-dark);
+}
+.scctool-suggest-btn:hover{ background:#F5E4C4; }
+.scctool-suggest-list{
+  display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;
+}
+.scctool-suggest-list button{
+  border:1px solid var(--scctool-line); background:var(--scctool-white);
+  border-radius:999px; padding:6px 14px; font-size:0.82rem; cursor:pointer; color:var(--scctool-ink);
+}
+.scctool-suggest-list button:hover{ background:var(--scctool-paper-alt); border-color:var(--scctool-teal); }
+
+/* Card side selector */
+.scctool-side-toggle{
+  display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:6px;
+}
+.scctool-side-option{
+  border:2px solid var(--scctool-line); border-radius:var(--scctool-radius); padding:16px;
+  cursor:pointer; background:var(--scctool-white);
+}
+.scctool-side-option input{ position:absolute; opacity:0; pointer-events:none; }
+.scctool-side-option .scctool-side-label{
+  font-family:var(--scctool-font-display); font-weight:700; font-size:1.02rem; display:block; margin-bottom:4px;
+}
+.scctool-side-option .scctool-side-desc{ font-size:0.85rem; color:var(--scctool-ink-soft); margin:0; }
+.scctool-side-option:has(input:checked){
+  border-color:var(--scctool-teal); background:#EAF6F2;
+}
+.scctool-side-option:has(input:checked) .scctool-side-label{ color:var(--scctool-teal-dark); }
+
+@media (max-width:640px){
+  .scctool-form-grid{ grid-template-columns:1fr; }
+  .scctool-side-toggle{ grid-template-columns:1fr; }
+}
+
+.scctool-actions{
+  display:flex; flex-wrap:wrap; gap:14px; margin-top:28px;
+}
+
+/* Output */
+.scctool-output{
+  margin-top:36px; padding-top:32px; border-top:2px dashed var(--scctool-line);
+}
+.scctool-output h3{ font-size:1.3rem; }
+.scctool-output-box{
+  width:100%; min-height:340px; font-family:'Inter', monospace; font-size:0.92rem;
+  padding:16px; border:1.5px solid var(--scctool-line); border-radius:var(--scctool-radius-sm);
+  background:#FCFAF4; color:var(--scctool-ink); line-height:1.6; white-space:pre-wrap;
+}
+.scctool-output-meta{
+  display:flex; justify-content:space-between; align-items:center; margin:10px 0 18px;
+  font-size:0.82rem; color:var(--scctool-ink-soft); flex-wrap:wrap; gap:8px;
+}
+.scctool-toast{
+  display:inline-flex; align-items:center; gap:6px; background:#E4F5EC; color:var(--scctool-teal-dark);
+  border:1px solid #BFE6D3; border-radius:999px; padding:6px 14px; font-size:0.85rem; font-weight:600;
+}
+.scctool-note-box{
+  background:var(--scctool-paper-alt); border:1px solid var(--scctool-line); border-radius:var(--scctool-radius-sm);
+  padding:12px 14px; font-size:0.88rem; color:var(--scctool-ink-soft); margin-top:16px;
+}
+[hidden]{ display:none !important; }
+
+/* ---------- SEO content ---------- */
+.scctool-content{ padding:16px 0 8px; }
+.scctool-content-inner{
+  max-width:1180px; margin:0 auto; padding:0 20px;
+  display:grid; grid-template-columns:1fr; gap:40px;
+}
+.scctool-content h2{ font-size:1.5rem; margin-top:0; }
+.scctool-content section{
+  padding:28px 0; border-top:1px solid var(--scctool-line-soft);
+}
+.scctool-content section:first-child{ border-top:none; }
+.scctool-content p{ max-width:72ch; color:var(--scctool-ink-soft); }
+.scctool-steps-list{ counter-reset:scctool-count; list-style:none; padding:0; max-width:60ch; }
+.scctool-steps-list li{
+  counter-increment:scctool-count; position:relative; padding-left:38px; margin-bottom:12px; color:var(--scctool-ink-soft);
+}
+.scctool-steps-list li::before{
+  content:counter(scctool-count); position:absolute; left:0; top:0;
+  width:26px; height:26px; border-radius:50%; background:var(--scctool-teal); color:#fff;
+  font-family:var(--scctool-font-display); font-weight:700; font-size:0.78rem;
+  display:flex; align-items:center; justify-content:center;
+}
+.scctool-tag-grid{
+  display:flex; flex-wrap:wrap; gap:10px; max-width:80ch; padding:0; list-style:none;
+}
+.scctool-tag-grid li{
+  background:var(--scctool-paper-alt); border:1px solid var(--scctool-line); border-radius:999px;
+  padding:6px 14px; font-size:0.85rem; color:var(--scctool-ink);
+}
+.scctool-compare-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:80ch; }
+.scctool-compare-card{ background:var(--scctool-white); border:1px solid var(--scctool-line); border-radius:var(--scctool-radius-sm); padding:18px; }
+.scctool-compare-card h3{ font-size:1.05rem; margin-bottom:8px; }
+@media (max-width:640px){ .scctool-compare-grid{ grid-template-columns:1fr; } }
+.scctool-tips-list{ max-width:64ch; color:var(--scctool-ink-soft); padding-left:20px; }
+.scctool-tips-list li{ margin-bottom:8px; }
+
+/* FAQ */
+.scctool-faq-item{
+  border-bottom:1px solid var(--scctool-line-soft); padding:14px 0;
+}
+.scctool-faq-item summary{
+  font-family:var(--scctool-font-display); font-weight:600; font-size:1rem; cursor:pointer;
+  list-style:none; display:flex; justify-content:space-between; gap:12px; align-items:center;
+}
+.scctool-faq-item summary::-webkit-details-marker{ display:none; }
+.scctool-faq-item summary::after{ content:'+'; font-size:1.3rem; color:var(--scctool-teal-dark); }
+.scctool-faq-item[open] summary::after{ content:'–'; }
+.scctool-faq-item p{ margin-top:10px; color:var(--scctool-ink-soft); }
+
+/* Footer */
+.scctool-footer{
+  background:var(--scctool-ink); color:#D8DCE6; padding:36px 0; margin-top:24px;
+}
+.scctool-footer-inner{
+  max-width:1180px; margin:0 auto; padding:0 20px;
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; font-size:0.85rem;
+}
+.scctool-footer a{ color:#D8DCE6; }
+
+@media (max-width:900px){
+  .scctool-tool-panel{ padding:22px; }
+}
+</style>
+</head>
+<body class="scctool-root">
+
+<header class="scctool-header">
+  <div class="scctool-header-inner">
+    <a href="index.html" class="scctool-logo">Smart<span>CSC</span>Tools</a>
+    <nav class="scctool-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="#scctool-tool">Prompt Generator</a>
+      <a href="#scctool-how">Kaise Kaam Karta Hai</a>
+      <a href="#scctool-faq">FAQ</a>
+    </nav>
+    <button class="scctool-nav-toggle" id="scctoolNavToggle" aria-expanded="false" aria-controls="scctoolNavMobile" aria-label="Menu kholein">☰</button>
+  </div>
+  <nav id="scctoolNavMobile" class="scctool-nav-mobile" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="#scctool-tool">Prompt Generator</a>
+    <a href="#scctool-how">Kaise Kaam Karta Hai</a>
+    <a href="#scctool-faq">FAQ</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="scctool-hero">
+    <div class="scctool-hero-inner">
+      <div class="scctool-hero-text">
+        <h1>Free AI Visiting Card Generator</h1>
+        <p class="scctool-hero-sub scctool-hi">Apni shop ki details bhariye aur ChatGPT ya Gemini ke liye ready-to-copy visiting card prompt banaiye.</p>
+        <p>CSC, Cyber Cafe, Mobile Shop, Medical Store, Stationery, Photo Studio aur kisi bhi business ke liye simple, professional visiting/business card design prompt generate karein.</p>
+        <a href="#scctool-tool" class="scctool-btn scctool-btn-primary">Free Prompt Generator Open</a>
+      </div>
+      <div class="scctool-hero-art" aria-hidden="true">
+        <div class="scctool-fan-card scctool-fan-1">
+          <div class="scctool-fan-dot"></div>
+          <div class="scctool-fan-name">Shree Mobile Point</div>
+          <div class="scctool-fan-tag">Sales · Repair · Accessories</div>
+        </div>
+        <div class="scctool-fan-card scctool-fan-2">
+          <div class="scctool-fan-dot"></div>
+          <div class="scctool-fan-name">Jan Seva Kendra</div>
+          <div class="scctool-fan-tag">Aapki Digital Sewa Kendra</div>
+        </div>
+        <div class="scctool-fan-card scctool-fan-3">
+          <div class="scctool-fan-dot"></div>
+          <div class="scctool-fan-name">Ganga Medical Store</div>
+          <div class="scctool-fan-tag">Care You Can Trust</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ================= TOOL ================= -->
+  <section id="scctool-tool" class="scctool-tool-section">
+    <div class="scctool-tool-card">
+      <div class="scctool-tool-panel">
+        <h2>Create Your Visiting Card</h2>
+        
+
+        <div class="scctool-privacy-note">
+          🔒
+          <span>Your business details are used only in your browser to generate the prompt.</span>
+        </div>
+
+        <div id="scctool-how" class="scctool-steps">
+          <div class="scctool-step"><div class="scctool-step-num">1</div>Business details bharein</div>
+          <div class="scctool-step"><div class="scctool-step-num">2</div>Front/Back chunein</div>
+          <div class="scctool-step"><div class="scctool-step-num">3</div>Prompt generate karein</div>
+          <div class="scctool-step"><div class="scctool-step-num">4</div>Prompt copy karein</div>
+          <div class="scctool-step"><div class="scctool-step-num">5</div>ChatGPT/Gemini kholein</div>
+          <div class="scctool-step"><div class="scctool-step-num">6</div>Paste + reference image upload karein</div>
+          <div class="scctool-step"><div class="scctool-step-num">7</div>Card design generate karein</div>
+        </div>
+
+        <form id="scctoolForm" novalidate>
+          <div class="scctool-form-grid">
+
+            <div class="scctool-field" id="scctoolField_shopName">
+              <label for="scctoolShopName">Shop / Business Name <span class="scctool-required">*</span></label>
+              <input type="text" id="scctoolShopName" name="shopName" placeholder="e.g. Smart Mobile Shop" required aria-describedby="scctoolErr_shopName">
+              <span class="scctool-error-msg" id="scctoolErr_shopName">Please enter your shop/business name.</span>
+            </div>
+
+            <div class="scctool-field" id="scctoolField_ownerName">
+              <label for="scctoolOwnerName">Owner / Proprietor Name</label>
+              <input type="text" id="scctoolOwnerName" name="ownerName" placeholder="e.g. Aditya Kumar">
+            </div>
+
+            <div class="scctool-field" id="scctoolField_category">
+              <label for="scctoolCategory">Business Category <span class="scctool-required">*</span></label>
+              <select id="scctoolCategory" name="category" required aria-describedby="scctoolErr_category">
+                <option value="" disabled selected>-- Category chunein --</option>
+                <option value="csc">CSC / Jan Seva Kendra</option>
+                <option value="cyber-cafe">Cyber Cafe</option>
+                <option value="mobile-shop">Mobile Shop</option>
+                <option value="medical">Medical Store / Pharmacy</option>
+                <option value="stationery">Stationery Shop</option>
+                <option value="photo-studio">Photo Studio</option>
+                <option value="electronics">Electronics Shop</option>
+                <option value="electrical">Electrical Shop</option>
+                <option value="jewellery">Jewellery Shop</option>
+                <option value="clothing">Clothing / Garment Shop</option>
+                <option value="restaurant">Restaurant / Food Shop</option>
+                <option value="sweet-shop">Sweet Shop / Bakery</option>
+                <option value="garage">Garage / Automobile</option>
+                <option value="coaching">Coaching / Education</option>
+                <option value="printing">Printing Press / DTP</option>
+                <option value="wedding">Wedding / Event Decoration</option>
+                <option value="general-store">General Store</option>
+                <option value="online-service">Online Service Centre</option>
+                <option value="other">Other Business</option>
+              </select>
+              <span class="scctool-error-msg" id="scctoolErr_category">Please select your business category.</span>
+            </div>
+
+            <div class="scctool-field scctool-field-full" id="scctoolField_otherCategory" hidden>
+              <label for="scctoolOtherCategory">Enter Your Business Category <span class="scctool-required">*</span></label>
+              <input type="text" id="scctoolOtherCategory" name="otherCategory" placeholder="e.g. Tailoring Shop" aria-describedby="scctoolErr_otherCategory">
+              <span class="scctool-error-msg" id="scctoolErr_otherCategory">Please enter your business category.</span>
+            </div>
+
+            <div class="scctool-field scctool-field-full" id="scctoolField_tagline">
+              <label for="scctoolTagline">Tagline</label>
+              <div class="scctool-tagline-row">
+                <input type="text" id="scctoolTagline" name="tagline" placeholder="e.g. Your Trusted Mobile Solution">
+                <button type="button" class="scctool-suggest-btn" id="scctoolSuggestBtn">✨ Create Suitable Tagline</button>
+              </div>
+              <div class="scctool-suggest-list" id="scctoolSuggestList" hidden></div>
+            </div>
+
+            <div class="scctool-field scctool-field-full" id="scctoolField_services">
+              <label for="scctoolServices">Services / Products</label>
+              <textarea id="scctoolServices" name="services" placeholder="e.g. Mobile Repairing, Screen Replacement, Battery, Charger, Earphones, Mobile Accessories"></textarea>
+              <span class="scctool-hint">Services ko comma se separate karke likhein.</span>
+            </div>
+
+            <div class="scctool-field" id="scctoolField_mobile">
+              <label for="scctoolMobile">Mobile Number</label>
+              <input type="tel" id="scctoolMobile" name="mobile" placeholder="e.g. 9876543210">
+            </div>
+
+            <div class="scctool-field" id="scctoolField_whatsapp">
+              <label for="scctoolWhatsapp">WhatsApp Number</label>
+              <input type="tel" id="scctoolWhatsapp" name="whatsapp" placeholder="e.g. 9876543210">
+              <label class="scctool-checkbox-row">
+                <input type="checkbox" id="scctoolSameAsMobile"> WhatsApp number same as Mobile Number
+              </label>
+            </div>
+
+            <div class="scctool-field" id="scctoolField_email">
+              <label for="scctoolEmail">Email</label>
+              <input type="email" id="scctoolEmail" name="email" placeholder="e.g. shop@email.com">
+            </div>
+
+            <div class="scctool-field" id="scctoolField_website">
+              <label for="scctoolWebsite">Website</label>
+              <input type="url" id="scctoolWebsite" name="website" placeholder="e.g. www.myshop.com">
+            </div>
+
+            <div class="scctool-field scctool-field-full" id="scctoolField_address">
+              <label for="scctoolAddress">Address</label>
+              <textarea id="scctoolAddress" name="address" placeholder="e.g. Patna Chauk, Civil Line, Patna, Bihar"></textarea>
+            </div>
+
+            <div class="scctool-field scctool-field-full" id="scctoolField_otherDetails">
+              <label for="scctoolOtherDetails">Other Important Details</label>
+              <textarea id="scctoolOtherDetails" name="otherDetails" placeholder="Any other information you want to show on the card..."></textarea>
+            </div>
+
+            <div class="scctool-field scctool-field-full" id="scctoolField_side">
+              <label id="scctoolSideLabel">Card Side <span class="scctool-required">*</span></label>
+              <div class="scctool-side-toggle" role="radiogroup" aria-labelledby="scctoolSideLabel">
+                <label class="scctool-side-option">
+                  <input type="radio" name="cardSide" value="front" checked>
+                  <span class="scctool-side-label">FRONT</span>
+                  <p class="scctool-side-desc">Business identity, shop name, owner, logo, tagline and contact-focused design.</p>
+                </label>
+                <label class="scctool-side-option">
+                  <input type="radio" name="cardSide" value="back">
+                  <span class="scctool-side-label">BACK</span>
+                  <p class="scctool-side-desc">Services, products, address, contact and additional information-focused design.</p>
+                </label>
+              </div>
+            </div>
+
+            <div class="scctool-field scctool-field-full" id="scctoolField_style">
+              <label for="scctoolStyle">Design Style</label>
+              <select id="scctoolStyle" name="designStyle">
+                <option value="simple-local" selected>Simple Indian Local Business Card</option>
+                <option value="colourful">Simple &amp; Colourful</option>
+                <option value="professional">Clean &amp; Professional</option>
+                <option value="traditional">Traditional Indian Business</option>
+                <option value="modern">Modern Local Business</option>
+              </select>
+              <span class="scctool-hint">Style chahe koi bhi ho, design hamesha simple, attractive, clean, professional aur print-ready rahega.</span>
+            </div>
+
+          </div>
+
+          <div class="scctool-actions">
+            <button type="submit" class="scctool-btn scctool-btn-primary" id="scctoolGenerateBtn">🎨 Generate AI Prompt</button>
+            <button type="button" class="scctool-btn scctool-btn-ghost" id="scctoolResetBtn">Reset Form</button>
+          </div>
+        </form>
+
+        <div class="scctool-output" id="scctoolOutput" hidden>
+          <h3>Your AI Visiting Card Prompt is Ready! ✅</h3>
+          <div class="scctool-output-meta">
+            <span id="scctoolCharCount">0 characters</span>
+            <span class="scctool-toast" id="scctoolSuccessToast" hidden>✓ AI prompt generate ho gaya!</span>
+          </div>
+          <textarea class="scctool-output-box" id="scctoolOutputBox" readonly aria-label="Generated AI visiting card prompt"></textarea>
+
+          <div class="scctool-actions">
+            <button type="button" class="scctool-btn scctool-btn-primary" id="scctoolCopyBtn">📋 Copy Prompt</button>
+            <button type="button" class="scctool-btn scctool-btn-secondary" id="scctoolChatgptBtn">↗ Open ChatGPT</button>
+            <button type="button" class="scctool-btn scctool-btn-secondary" id="scctoolGeminiBtn">✨ Open Gemini</button>
+            <button type="button" class="scctool-btn scctool-btn-ghost" id="scctoolClearBtn">Clear</button>
+          </div>
+
+          <div class="scctool-note-box">
+            💡 Better Result: Prompt ko ChatGPT/Gemini me paste karte waqt apni reference visiting card image bhi upload karein.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <!-- ================= SEO CONTENT ================= -->
+  <div class="scctool-content">
+    <div class="scctool-content-inner">
+
+      <section>
+        <h2>What is an AI Visiting Card Prompt Generator?</h2>
+        <p class="scctool-hi">AI Visiting Card Prompt Generator ek free online tool hai jo aapki shop ya business ki details ke basis par ek ready-to-use AI prompt banata hai. Yeh prompt ChatGPT ya Gemini jaisi AI image generation tools me paste karne par ek simple, attractive aur professional visiting card design generate karne me madad karta hai. Yeh tool khud card ki image nahi banata — yeh sirf ek well-structured text prompt banata hai, jise aap directly AI tool me use kar sakte hain.</p>
+      </section>
+
+      <section>
+        <h2>How to Create a Visiting Card with ChatGPT or Gemini?</h2>
+        <ol class="scctool-steps-list">
+          <li>Apne business ki details enter karein — shop name, category, services, contact number.</li>
+          <li>Front ya Back side select karein.</li>
+          <li>"Generate AI Prompt" button par click karein.</li>
+          <li>"Copy Prompt" button se prompt copy karein.</li>
+          <li>ChatGPT ya Gemini ko naye tab me open karein.</li>
+          <li>Chahe to apni purani visiting card ki reference image upload karein.</li>
+          <li>Copy kiya hua prompt paste karein.</li>
+          <li>AI se apna visiting card design generate karayein.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Which Businesses Can Use This Tool?</h2>
+        <p>Yeh tool har tarah ke Indian local business ke liye banaya gaya hai, jaise:</p>
+        <ul class="scctool-tag-grid">
+          <li>CSC</li><li>Jan Seva Kendra</li><li>Cyber Cafe</li><li>Mobile Shop</li>
+          <li>Medical Store</li><li>Stationery Shop</li><li>Photo Studio</li><li>Electronics Shop</li>
+          <li>Electrical Shop</li><li>Jewellery Shop</li><li>Restaurant</li><li>Sweet Shop</li>
+          <li>Garage</li><li>Coaching Centre</li><li>Printing Shop</li><li>General Store</li>
+          <li>Online Service Centre</li>
+        </ul>
+      </section>
+
+     
+
+      <section>
+        <h2>Tips for Getting Better AI Visiting Card Designs</h2>
+        <ul class="scctool-tips-list">
+          <li>Business details accurate aur complete bharein.</li>
+          <li>Achhi quality ki reference image upload karein.</li>
+          <li>Services ki list chhoti aur clear rakhein.</li>
+          <li>Sahi mobile number use karein — number galat na ho.</li>
+          <li>Front aur Back design alag-alag generate karein.</li>
+          <li>AI se text ko readable rakhne ke liye kahen.</li>
+          <li>Printing se pehle sabhi details ek baar zaroor verify kar lein.</li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+ 
+
+  <!-- ================= FAQ ================= -->
+  <section id="scctool-faq" class="scctool-content">
+    <div class="scctool-content-inner">
+      <section>
+        <h2>Frequently Asked Questions</h2>
+
+        <details class="scctool-faq-item">
+          <summary>Is this AI visiting card generator free?</summary>
+          <p>Haan, yeh tool poori tarah free hai. Aapko koi sign-up, payment ya API key ki zaroorat nahi hai.</p>
+        </details>
+        <details class="scctool-faq-item">
+          <summary>Can I create a visiting card for any type of business?</summary>
+          <p>Haan. CSC, Jan Seva Kendra, mobile shop, medical store se lekar kisi bhi other business tak — "Other Business" option select karke apni category likh sakte hain.</p>
+        </details>
+        <details class="scctool-faq-item">
+          <summary>Can I generate both front and back designs?</summary>
+          <p>Haan, aap Front aur Back dono ke liye alag-alag prompt generate kar sakte hain. Ek baar mein ek side select karein aur do baar "Generate" karein.</p>
+        </details>
+        <details class="scctool-faq-item">
+          <summary>Can I use the prompt in ChatGPT?</summary>
+          <p>Haan, generated prompt ko copy karke ChatGPT me paste karein aur behtar result ke liye apni reference image bhi upload karein.</p>
+        </details>
+        <details class="scctool-faq-item">
+          <summary>Can I use the prompt in Gemini?</summary>
+          <p>Haan, yeh prompt Gemini ke saath bhi kaam karta hai. "Open Gemini" button se seedha Gemini khol sakte hain.</p>
+        </details>
+        <details class="scctool-faq-item">
+          <summary>Do I need an API key?</summary>
+          <p>Nahi. Yeh tool sirf ek text prompt generate karta hai — koi API key ya server connection ki zaroorat nahi hai.</p>
+        </details>
+        <details class="scctool-faq-item">
+          <summary>Can I upload my own reference visiting card?</summary>
+          <p>Haan, aap apni reference visiting card image ChatGPT ya Gemini me directly upload kar sakte hain, generated prompt ke saath.</p>
+        </details>
+        <details class="scctool-faq-item">
+          <summary>Is the generated design suitable for printing?</summary>
+          <p>Prompt me print-ready instructions (safe margins, horizontal layout, clean text) shamil hain, lekin printing se pehle hamesha final design ko dhyan se check karein.</p>
+        </details>
+        <details class="scctool-faq-item">
+          <summary>Can I create a CSC or Jan Seva Kendra visiting card?</summary>
+          <p>Bilkul, CSC / Jan Seva Kendra category is tool me pehle se available hai, digital-services theme ke saath.</p>
+        </details>
+        <details class="scctool-faq-item">
+          <summary>Does this tool directly generate the image?</summary>
+          <p>Nahi. Yeh tool sirf ek AI prompt generate karta hai. Actual image ChatGPT ya Gemini me generate hoti hai.</p>
+        </details>
+      </section>
+    </div>
+  </section>
+
+  
+</main>
+
+<footer class="scctool-footer">
+  <div class="scctool-footer-inner">
+    <span>© <span id="scctoolYear"></span> Smart CSC Tools. Sabhi tools free hain.</span>
+    <a href="index.html">smartcsctools.org par wapas jayein</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     Mobile nav toggle
+     ============================================================ */
+  var navToggle = document.getElementById('scctoolNavToggle');
+  var navMobile = document.getElementById('scctoolNavMobile');
+  navToggle.addEventListener('click', function(){
+    var isOpen = navMobile.classList.toggle('scctool-open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  navMobile.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navMobile.classList.remove('scctool-open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+  document.getElementById('scctoolYear').textContent = new Date().getFullYear();
+
+  /* ============================================================
+     Category -> visual theme mapping
+     ============================================================ */
+  var CATEGORY_LABELS = {
+    'csc':'CSC / Jan Seva Kendra','cyber-cafe':'Cyber Cafe','mobile-shop':'Mobile Shop',
+    'medical':'Medical Store / Pharmacy','stationery':'Stationery Shop','photo-studio':'Photo Studio',
+    'electronics':'Electronics Shop','electrical':'Electrical Shop','jewellery':'Jewellery Shop',
+    'clothing':'Clothing / Garment Shop','restaurant':'Restaurant / Food Shop','sweet-shop':'Sweet Shop / Bakery',
+    'garage':'Garage / Automobile','coaching':'Coaching / Education','printing':'Printing Press / DTP',
+    'wedding':'Wedding / Event Decoration','general-store':'General Store','online-service':'Online Service Centre',
+    'other':'Other Business'
+  };
+
+  var CATEGORY_THEMES = {
+    'csc':'computer, digital services, online government services and technology',
+    'cyber-cafe':'computer, internet, printing, scanning and online services',
+    'mobile-shop':'smartphone, mobile accessories, repair tools, chargers and modern technology',
+    'medical':'clean healthcare, pharmacy and trustworthy medical-service appearance',
+    'stationery':'books, pen, notebook, printing and education',
+    'photo-studio':'camera, photography, portrait and creative studio elements',
+    'electronics':'TV, refrigerator, washing machine and electronic products',
+    'electrical':'bulbs, switches, wiring and electrical tools',
+    'jewellery':'subtle premium jewellery elements',
+    'clothing':'fabric, garments, fashion accessories and boutique display elements',
+    'restaurant':'food, dining, warm hospitality and restaurant-style visual elements',
+    'sweet-shop':'sweets, bakery items and festive Indian mithai-shop visual elements',
+    'garage':'car/bike, automobile tools and repair elements',
+    'coaching':'books, graduation cap, education and learning-focused elements',
+    'printing':'printing press, DTP, paper and design-studio elements',
+    'wedding':'wedding decoration, event and festive celebration elements',
+    'general-store':'daily grocery items, general store shelf and retail elements',
+    'online-service':'digital services, online forms and government/utility service elements',
+    'other':'business-category-appropriate visual theme'
+  };
+
+  /* ============================================================
+     Tagline suggestions
+     ============================================================ */
+  var TAGLINE_SUGGESTIONS = {
+    'mobile-shop':['Smart Choice for Your Mobile Needs','Your Trusted Mobile Solution','Complete Mobile Solution','Mobile & Accessories Under One Roof'],
+    'csc':['आपकी डिजिटल सेवाओं का भरोसेमंद केंद्र','आपकी सेवा, हमारा प्रयास','सभी ऑनलाइन सेवाएं एक ही स्थान पर','Your Trusted Digital Service Point'],
+    'cyber-cafe':['Your Digital Work Partner','Fast & Reliable Online Services','हर सेवा, एक ही जगह','Quick. Reliable. Digital.'],
+    'medical':['Care You Can Trust','आपकी सेहत, हमारी प्राथमिकता','Health First, Always','Trusted Medicines, Trusted Care'],
+    'stationery':['Everything You Need for Study & Office','आपकी पढ़ाई का साथी','Books, Pens & More','Quality Stationery, Every Time'],
+    'photo-studio':['Capturing Your Beautiful Moments','हर पल को यादगार बनाएं','Frame Your Memories','Photography with Passion'],
+    'electronics':['Home Appliances You Can Trust','Best Deals on Every Appliance','घर की हर जरूरत, एक ही दुकान','Quality Electronics, Fair Price'],
+    'electrical':['Powering Your Home & Business','Trusted Electrical Solutions','हर बिजली जरूरत का समाधान','Safe. Reliable. Electrical.'],
+    'jewellery':['Timeless Elegance, Trusted Quality','आपके हर खास पल के लिए गहने','Where Trust Meets Tradition','Pure Gold, Pure Trust'],
+    'clothing':['Style That Fits You','हर मौसम, हर मौके का फैशन','Fashion for Every Occasion','Quality Fabric, Great Style'],
+    'restaurant':['Taste That Feels Like Home','स्वाद जो दिल जीत ले','Good Food, Great Moments','Fresh Taste, Every Time'],
+    'sweet-shop':['Sweetness in Every Bite','हर खुशी में मिठास','Freshly Made, Every Day','Traditional Taste, Modern Care'],
+    'garage':['Your Vehicle, Our Care','हर गाड़ी का भरोसेमंद ठिकाना','Reliable Repair, Every Time','Keeping You on the Road'],
+    'coaching':['Building Bright Futures','आपकी सफलता, हमारा लक्ष्य','Learn Today, Lead Tomorrow','Quality Education, Trusted Results'],
+    'printing':['Printing with Precision','हर प्रिंट, बेहतरीन क्वालिटी','Your Design, Perfectly Printed','Fast, Clean, Reliable Printing'],
+    'wedding':['Making Your Special Day Memorable','आपके खास पल को बनाएं खूबसूरत','Celebrations Crafted with Care','Turning Events into Memories'],
+    'general-store':['Your Daily Needs, One Store','रोज़ की जरूरत, हमारी दुकान','Everything You Need, Nearby','Trusted Store, Trusted Prices'],
+    'online-service':['All Online Services, One Place','सभी ऑनलाइन सेवाएं एक ही जगह','Digital Help, Made Simple','Your Online Service Partner']
+  };
+  var TAGLINE_FALLBACK = ['Quality You Can Trust','आपकी जरूरत, हमारी जिम्मेदारी','Your Local Trusted Shop','Service With a Smile'];
+
+  /* ============================================================
+     Category select -> Other Business toggle
+     ============================================================ */
+  var categorySelect = document.getElementById('scctoolCategory');
+  var otherField = document.getElementById('scctoolField_otherCategory');
+  var otherInput = document.getElementById('scctoolOtherCategory');
+
+  categorySelect.addEventListener('change', function(){
+    if(categorySelect.value === 'other'){
+      otherField.hidden = false;
+      otherInput.setAttribute('required','required');
+    } else {
+      otherField.hidden = true;
+      otherInput.removeAttribute('required');
+      clearFieldError('otherCategory');
+    }
+    clearFieldError('category');
+    hideSuggestions();
+  });
+
+  /* ============================================================
+     Tagline suggestions UI
+     ============================================================ */
+  var suggestBtn = document.getElementById('scctoolSuggestBtn');
+  var suggestList = document.getElementById('scctoolSuggestList');
+  var taglineInput = document.getElementById('scctoolTagline');
+
+  function hideSuggestions(){
+    suggestList.hidden = true;
+    suggestList.innerHTML = '';
+  }
+
+  suggestBtn.addEventListener('click', function(){
+    var cat = categorySelect.value;
+    var list = TAGLINE_SUGGESTIONS[cat] || TAGLINE_FALLBACK;
+    suggestList.innerHTML = '';
+    list.forEach(function(sugg){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = sugg;
+      b.className = 'scctool-hi';
+      b.addEventListener('click', function(){
+        taglineInput.value = sugg;
+        hideSuggestions();
+        taglineInput.focus();
+      });
+      suggestList.appendChild(b);
+    });
+    suggestList.hidden = false;
+  });
+
+  /* ============================================================
+     WhatsApp same-as-mobile
+     ============================================================ */
+  var mobileInput = document.getElementById('scctoolMobile');
+  var whatsappInput = document.getElementById('scctoolWhatsapp');
+  var sameAsMobile = document.getElementById('scctoolSameAsMobile');
+
+  function syncWhatsapp(){
+    if(sameAsMobile.checked){
+      whatsappInput.value = mobileInput.value;
+      whatsappInput.readOnly = true;
+    } else {
+      whatsappInput.readOnly = false;
+    }
+  }
+  sameAsMobile.addEventListener('change', syncWhatsapp);
+  mobileInput.addEventListener('input', function(){ if(sameAsMobile.checked) syncWhatsapp(); });
+
+  /* ============================================================
+     Validation helpers
+     ============================================================ */
+  function showFieldError(name){
+    var f = document.getElementById('scctoolField_' + name);
+    if(f) f.classList.add('scctool-invalid');
+  }
+  function clearFieldError(name){
+    var f = document.getElementById('scctoolField_' + name);
+    if(f) f.classList.remove('scctool-invalid');
+  }
+
+  function validateForm(data){
+    var valid = true;
+    clearFieldError('shopName');
+    clearFieldError('category');
+    clearFieldError('otherCategory');
+
+    if(!data.shopName){
+      showFieldError('shopName');
+      valid = false;
+    }
+    if(!data.category){
+      showFieldError('category');
+      valid = false;
+    }
+    if(data.category === 'other' && !data.otherCategory){
+      showFieldError('otherCategory');
+      valid = false;
+    }
+    return valid;
+  }
+
+  /* ============================================================
+     Master prompt generator
+     ============================================================ */
+  function val(v, fallback){
+    v = (v || '').trim();
+    return v ? v : (fallback || 'Not provided — do not invent.');
+  }
+
+  var STYLE_NOTES = {
+    'simple-local':'',
+    'colourful':' Use slightly more vibrant and colourful accents while keeping the overall design clean, uncluttered and easy to read.',
+    'professional':' Lean slightly more minimal and corporate-clean, while still feeling warm and approachable for a local Indian business — not a large corporate brand.',
+    'traditional':' Include subtle traditional Indian motifs or border patterns, used tastefully so they support the design rather than overwhelm it.',
+    'modern':' Use slightly more modern geometric layout elements, while still clearly looking like a real local business visiting card, not a tech startup poster.'
+  };
+  var STYLE_LABELS = {
+    'simple-local':'Simple Indian Local Business Card',
+    'colourful':'Simple & Colourful',
+    'professional':'Clean & Professional',
+    'traditional':'Traditional Indian Business',
+    'modern':'Modern Local Business'
+  };
+
+  function buildPrompt(data){
+    var side = data.cardSide === 'back' ? 'BACK' : 'FRONT';
+    var categoryLabel = data.category === 'other'
+      ? val(data.otherCategory)
+      : (CATEGORY_LABELS[data.category] || val(data.category));
+    var theme = data.category === 'other'
+      ? 'business-category-appropriate visual theme suited to "' + categoryLabel + '"'
+      : (CATEGORY_THEMES[data.category] || 'business-category-appropriate visual theme');
+
+    var sideBlock = side === 'FRONT'
+      ? '- Business identity: shop/business name shown as the boldest, most prominent element.\n' +
+        '- A simple logo mark or icon representing the business category (do not invent a real registered brand logo).\n' +
+        '- Owner/proprietor name (only if provided).\n' +
+        '- Business category identity shown visually through the theme, not written as a literal label.\n' +
+        '- Tagline placed clearly, secondary in size to the business name.\n' +
+        '- Primary contact number(s), kept clean and easy to read.\n' +
+        '- Do NOT include the full services list, address, or "other details" on this side — this is the FRONT identity side only.'
+      : '- Services / products list, presented as a short, clean, scannable list (not paragraphs).\n' +
+        '- Full address.\n' +
+        '- Mobile number and WhatsApp number.\n' +
+        '- Email and website, only if provided.\n' +
+        '- Other important details, only if provided.\n' +
+        '- A small repeat of the business name/logo mark for brand consistency, kept secondary to the information above.\n' +
+        '- Do NOT redesign this as a front-identity design — this is the BACK information side only.';
+
+    var whatsappLine = data.whatsapp && data.whatsapp === data.mobile
+      ? val(data.whatsapp) + ' (same as mobile number)'
+      : val(data.whatsapp);
+
+    var styleLabel = STYLE_LABELS[data.designStyle] || STYLE_LABELS['simple-local'];
+    var styleNote = STYLE_NOTES[data.designStyle] || '';
+
+    var prompt = '';
+    prompt += 'ROLE\n';
+    prompt += 'You are an expert professional Indian visiting card / business card graphic designer. You specialise in simple, attractive, clean and print-ready visiting card designs for Indian local businesses.\n\n';
+
+    prompt += 'TASK\n';
+    prompt += 'Design the ' + side + ' side ONLY of a horizontal (landscape) Indian visiting/business card for the business described below. Do not design or imply the other side in this image.\n\n';
+
+    prompt += 'CARD SPECIFICATIONS\n';
+    prompt += '- Orientation: Horizontal / landscape visiting card only (never vertical, never poster or banner format).\n';
+    prompt += '- Standard Indian visiting card proportions, approximately 3.5 x 2 inches (89mm x 51mm), with a small safe margin so no text or important element touches the edge.\n';
+    prompt += '- The design must look like a REAL, physical, printable visiting card — not a social media banner, not a poster, not a website mockup.\n\n';
+
+    prompt += 'BUSINESS INFORMATION (use exactly as given — do not translate, correct, reformat or invent any of this information)\n';
+    prompt += '- Shop / Business Name: ' + val(data.shopName) + '\n';
+    prompt += '- Owner / Proprietor Name: ' + val(data.ownerName) + '\n';
+    prompt += '- Business Category: ' + categoryLabel + '\n';
+    prompt += '- Tagline: ' + val(data.tagline) + '\n';
+    prompt += '- Services / Products: ' + val(data.services) + '\n';
+    prompt += '- Mobile Number: ' + val(data.mobile) + '\n';
+    prompt += '- WhatsApp Number: ' + whatsappLine + '\n';
+    prompt += '- Email: ' + val(data.email) + '\n';
+    prompt += '- Address: ' + val(data.address) + '\n';
+    prompt += '- Website: ' + val(data.website) + '\n';
+    prompt += '- Other Important Details: ' + val(data.otherDetails) + '\n\n';
+
+    prompt += 'CATEGORY-SPECIFIC VISUAL THEME\n';
+    prompt += 'This business belongs to the "' + categoryLabel + '" category. Reflect this visually using elements related to: ' + theme + '. Keep these elements simple, relevant and supportive of the design — never cluttered or overpowering.\n\n';
+
+    prompt += 'SIDE-SPECIFIC CONTENT — ' + side + ' SIDE ONLY\n';
+    prompt += sideBlock + '\n\n';
+
+    prompt += 'REFERENCE IMAGE (if the user uploads one)\n';
+    prompt += 'Use the user\'s uploaded reference visiting/business card images ONLY as visual style inspiration for layout mood, color balance and general local-business feel. Do not copy the reference design exactly — create an original design tailored specifically to the business information given above.\n\n';
+
+    prompt += 'DESIGN STYLE — ' + styleLabel + '\n';
+    prompt += 'The design must always be: simple, attractive, clean, professional and print-ready.' + styleNote + '\n';
+    prompt += 'Use a practical local-business layout: clean boxes or panels, a simple curved or diagonal section for visual interest, a bold and clearly readable business name, small relevant icons for the category and services, and a compact, well-organised arrangement of information. The card should look like a genuine visiting card used by a real Indian local business, not a luxury corporate brand, not a futuristic tech interface, and not a decorative art piece.\n\n';
+
+    prompt += 'TYPOGRAPHY\n';
+    prompt += 'Use a clean, highly readable typography system suitable for both Hindi (Devanagari) and English text, matching whatever language each field above is written in. Keep font sizes practical for a small printed card — the business name should be the most prominent text, followed by tagline, then contact details. Do not add any text that has not been provided above.\n\n';
+
+    prompt += 'COLOUR SYSTEM\n';
+    prompt += 'Use a controlled palette of 2-3 dominant colours plus one accent colour, chosen to suit the business category above. Keep the palette harmonious and printable — avoid using more than 4 colours total, and avoid neon, glow or gradient-heavy colour combinations.\n\n';
+
+    prompt += 'STRICTLY AVOID\n';
+    prompt += '- Inventing any business information not provided above (no fake phone numbers, no fake address, no fake taglines).\n';
+    prompt += '- Changing or reformatting the phone number(s) given above in any way.\n';
+    prompt += '- Vertical/portrait orientation, poster layouts, or social-media banner layouts.\n';
+    prompt += '- Excessive 3D effects, neon colours, glowing elements, or futuristic sci-fi styling.\n';
+    prompt += '- Overly luxurious corporate branding style that would not suit a small local Indian business.\n';
+    prompt += '- Cluttered, overcrowded layouts with too many competing elements.\n';
+    prompt += '- Watermarks, mockup frames, or placing the card inside a hand/table/scene — generate the flat card design only.\n\n';
+
+    prompt += 'FINAL OUTPUT REQUIREMENT\n';
+    prompt += 'Generate ONE single, print-ready, horizontal ' + side + '-side visiting card design for "' + val(data.shopName) + '" using only the information provided above, following every instruction in this prompt.\n';
+
+    return prompt;
+  }
+
+  /* ============================================================
+     Form submit -> generate prompt
+     ============================================================ */
+  var form = document.getElementById('scctoolForm');
+  var outputSection = document.getElementById('scctoolOutput');
+  var outputBox = document.getElementById('scctoolOutputBox');
+  var charCount = document.getElementById('scctoolCharCount');
+  var successToast = document.getElementById('scctoolSuccessToast');
+
+  function collectData(){
+    var fd = new FormData(form);
+    return {
+      shopName: fd.get('shopName') || '',
+      ownerName: fd.get('ownerName') || '',
+      category: fd.get('category') || '',
+      otherCategory: fd.get('otherCategory') || '',
+      tagline: fd.get('tagline') || '',
+      services: fd.get('services') || '',
+      mobile: fd.get('mobile') || '',
+      whatsapp: fd.get('whatsapp') || '',
+      email: fd.get('email') || '',
+      website: fd.get('website') || '',
+      address: fd.get('address') || '',
+      otherDetails: fd.get('otherDetails') || '',
+      cardSide: fd.get('cardSide') || 'front',
+      designStyle: fd.get('designStyle') || 'simple-local'
+    };
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var data = collectData();
+
+    if(!validateForm(data)){
+      var firstInvalid = form.querySelector('.scctool-invalid input, .scctool-invalid select');
+      if(firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    var prompt = buildPrompt(data);
+    outputBox.value = prompt;
+    charCount.textContent = prompt.length + ' characters';
+    outputSection.hidden = false;
+    successToast.hidden = false;
+    outputSection.scrollIntoView({behavior:'smooth', block:'start'});
+
+    setTimeout(function(){ successToast.hidden = true; }, 3500);
+  });
+
+  /* ============================================================
+     Copy / ChatGPT / Gemini / Clear / Reset
+     ============================================================ */
+  var copyBtn = document.getElementById('scctoolCopyBtn');
+  copyBtn.addEventListener('click', function(){
+    var text = outputBox.value;
+    var restore = copyBtn.textContent;
+
+    function done(){
+      copyBtn.textContent = '✓ Prompt Copied!';
+      setTimeout(function(){ copyBtn.textContent = restore; }, 2200);
+    }
+
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  });
+
+  function fallbackCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try{ document.execCommand('copy'); }catch(err){ /* silent */ }
+    document.body.removeChild(ta);
+    cb();
+  }
+
+  document.getElementById('scctoolChatgptBtn').addEventListener('click', function(){
+    window.open('https://chatgpt.com/', '_blank', 'noopener');
+  });
+  document.getElementById('scctoolGeminiBtn').addEventListener('click', function(){
+    window.open('https://gemini.google.com/', '_blank', 'noopener');
+  });
+
+  document.getElementById('scctoolClearBtn').addEventListener('click', function(){
+    outputBox.value = '';
+    charCount.textContent = '0 characters';
+    outputSection.hidden = true;
+  });
+
+  /* ============================================================
+     Reset form
+     ============================================================ */
+  var resetBtn = document.getElementById('scctoolResetBtn');
+  function formHasData(){
+    var data = collectData();
+    return Object.keys(data).some(function(k){
+      if(k === 'cardSide' || k === 'designStyle') return false;
+      return (data[k] || '').trim().length > 0;
+    });
+  }
+
+  resetBtn.addEventListener('click', function(){
+    if(formHasData()){
+      var ok = confirm('Kya aap form clear karna chahte hain? Sabhi entered details reset ho jayengi.');
+      if(!ok) return;
+    }
+    form.reset();
+    otherField.hidden = true;
+    otherInput.removeAttribute('required');
+    whatsappInput.readOnly = false;
+    hideSuggestions();
+    outputSection.hidden = true;
+    outputBox.value = '';
+    charCount.textContent = '0 characters';
+    ['shopName','category','otherCategory'].forEach(clearFieldError);
+  });
+
+})();
+</script>
+
+</body>
+
+<!-- Mirrored from https://smartcsctools.org/visiting-card-maker.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 18:01:59 GMT -->
+</html>
