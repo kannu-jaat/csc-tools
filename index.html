@@ -583,6 +583,34 @@
           </p>
         </div>
 
+        <!-- ===== SMART CSC TOOLS: LIVE SEARCH (self-contained HTML block) ===== -->
+        <div class="sct-live-search-wrap" role="search" aria-label="Search tools">
+          <div class="sct-live-search-box">
+            <svg class="sct-live-search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
+              <path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <input
+              id="sctToolSearchInput"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Search all tools"
+              placeholder="Search tools... e.g. PDF, Photo, Aadhaar, Resume"
+            />
+            <span class="sct-live-badge"><span></span> LIVE</span>
+            <button id="sctToolSearchClear" class="sct-search-clear" type="button" aria-label="Clear search" hidden>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="sct-search-meta">
+            <span id="sctToolSearchStatus" aria-live="polite">Search across all tools</span>
+            <span>Results update as you type</span>
+          </div>
+        </div>
+
         <!-- Filters -->
         <div class="flex flex-wrap justify-center gap-4 mb-12">
           <button
@@ -3997,6 +4025,315 @@ document.querySelectorAll('.video-card').forEach(function(card) {
     document.getElementById('videos').scrollIntoView({ behavior: 'smooth' });
   });
 });
+</script>
+
+<!-- ===== SMART CSC TOOLS: LIVE SEARCH ENGINE ===== -->
+<style>
+  .sct-live-search-wrap {
+    width: min(100%, 760px);
+    margin: 0 auto 2.5rem;
+    padding: 0 2px;
+  }
+  .sct-live-search-box {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    background: #fff;
+    border: 2px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 8px 12px 8px 52px;
+    box-shadow: 0 10px 28px rgba(31, 41, 55, .08);
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .sct-live-search-box:focus-within {
+    border-color: #ab183d;
+    box-shadow: 0 0 0 4px rgba(171, 24, 61, .10), 0 12px 30px rgba(31, 41, 55, .09);
+  }
+  .sct-live-search-icon {
+    width: 23px;
+    height: 23px;
+    position: absolute;
+    left: 18px;
+    color: #9ca3af;
+    pointer-events: none;
+  }
+  #sctToolSearchInput {
+    width: 100%;
+    min-width: 0;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    color: #111827;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 10px 0 !important;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  #sctToolSearchInput::placeholder { color: #9ca3af; font-weight: 400; }
+  #sctToolSearchInput::-webkit-search-cancel-button { display: none; }
+  .sct-live-badge {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    padding: 6px 9px;
+    color: #047857;
+    background: #ecfdf5;
+    font-size: 10px;
+    letter-spacing: .08em;
+    font-weight: 800;
+  }
+  .sct-live-badge span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16,185,129,.13);
+    animation: sctLivePulse 1.5s infinite;
+  }
+  .sct-search-clear {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 10px;
+    color: #6b7280;
+    background: #f3f4f6;
+    cursor: pointer;
+  }
+  .sct-search-clear[hidden] { display: none !important; }
+  .sct-search-clear svg { width: 17px; height: 17px; }
+  .sct-search-clear:hover { color: #ab183d; background: #fce7ef; }
+  .sct-search-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 5px 0;
+    color: #6b7280;
+    font-size: 12px;
+  }
+  #sctToolSearchStatus { color: #ab183d; font-weight: 700; }
+  .sct-no-results {
+    margin-top: 18px;
+    padding: 38px 20px;
+    text-align: center;
+    border: 1px dashed #d1d5db;
+    border-radius: 18px;
+    background: #fff;
+  }
+  .sct-no-results[hidden] { display: none !important; }
+  .sct-no-results-icon {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 13px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fce7ef;
+    color: #ab183d;
+    font-size: 25px;
+  }
+  .sct-no-results h3 { margin: 0 0 6px; color: #1f2937; font-size: 18px; font-weight: 800; }
+  .sct-no-results p { margin: 0 0 17px; color: #6b7280; font-size: 14px; }
+  .sct-no-results button {
+    border: 0;
+    border-radius: 10px;
+    padding: 9px 16px;
+    color: #fff;
+    background: #ab183d;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  @keyframes sctLivePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; }
+  }
+  @media (max-width: 520px) {
+    .sct-live-search-wrap { margin-bottom: 2rem; }
+    .sct-live-search-box { min-height: 58px; gap: 7px; padding-left: 44px; border-radius: 15px; }
+    .sct-live-search-icon { left: 14px; width: 21px; height: 21px; }
+    #sctToolSearchInput { font-size: 14px; }
+    .sct-live-badge { padding: 5px 7px; font-size: 9px; }
+    .sct-search-meta { font-size: 11px; }
+  }
+</style>
+<script>
+(function () {
+  "use strict";
+
+  const searchInput = document.getElementById("sctToolSearchInput");
+  const clearButton = document.getElementById("sctToolSearchClear");
+  const statusText = document.getElementById("sctToolSearchStatus");
+  const toolsGrid = document.getElementById("toolsGrid");
+  if (!searchInput || !clearButton || !statusText || !toolsGrid) return;
+
+  const toolCards = Array.from(toolsGrid.querySelectorAll(".tool-card"));
+  const totalTools = toolCards.length;
+  let activeCategory = "all";
+
+  // Search title, description, image alt text, filename and category for every tool.
+  const indexedCards = toolCards.map(function (card) {
+    const title = card.querySelector("h3")?.textContent || "";
+    const description = card.querySelector("p")?.textContent || "";
+    const imageText = Array.from(card.querySelectorAll("img")).map(function (img) {
+      return img.getAttribute("alt") || "";
+    }).join(" ");
+    const linkText = Array.from(card.querySelectorAll("a[href]")).map(function (a) {
+      return (a.getAttribute("href") || "") + " " + (a.textContent || "");
+    }).join(" ");
+    const extra = card.getAttribute("data-search") || "";
+    return {
+      card: card,
+      category: card.getAttribute("data-category") || "",
+      text: normalizeSearchText([title, description, imageText, linkText, extra].join(" "))
+    };
+  });
+
+  // Common Hindi / Hinglish search words also find matching English tool names.
+  const searchAliases = {
+    "photo": ["photo", "image", "passport"],
+    "photos": ["photo", "image", "passport"],
+    "pic": ["photo", "image"],
+    "picture": ["photo", "image"],
+    "tasveer": ["photo", "image"],
+    "फोटो": ["photo", "image", "passport"],
+    "तस्वीर": ["photo", "image"],
+    "हस्ताक्षर": ["signature", "sign"],
+    "sign": ["signature", "sign"],
+    "signature": ["signature", "sign"],
+    "आधार": ["aadhaar", "aadhar", "id card", "government id"],
+    "aadhar": ["aadhaar", "aadhar", "id card"],
+    "aadhaar": ["aadhaar", "aadhar", "id card"],
+    "पीडीएफ": ["pdf"],
+    "दस्तावेज": ["document", "pdf", "id card"],
+    "दस्तावेज़": ["document", "pdf", "id card"],
+    "बायोडाटा": ["biodata", "resume"],
+    "शादी": ["marriage", "wedding"],
+    "गणना": ["calculator", "calculate"],
+    "कैलकुलेटर": ["calculator", "calculate"],
+    "बनाना": ["maker", "generator", "create"]
+  };
+
+  function normalizeSearchText(value) {
+    return String(value || "")
+      .toLocaleLowerCase()
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9ऀ-ॿ]+/g, " ")
+      .trim();
+  }
+
+  function buildQueryGroups(query) {
+    const words = normalizeSearchText(query).split(/\s+/).filter(Boolean);
+    return words.map(function (word) {
+      const alternatives = searchAliases[word] || [word];
+      return alternatives.map(normalizeSearchText).filter(Boolean);
+    });
+  }
+
+  const noResults = document.createElement("div");
+  noResults.className = "sct-no-results";
+  noResults.hidden = true;
+  noResults.innerHTML = '<div class="sct-no-results-icon">⌕</div>' +
+    '<h3 id="sctNoResultsTitle">No tools found</h3>' +
+    '<p id="sctNoResultsMessage">Try another name or keyword.</p>' +
+    '<button type="button" id="sctNoResultsClear">Clear Search</button>';
+  toolsGrid.parentElement.appendChild(noResults);
+
+  function updateActiveCategoryUI(category) {
+    document.querySelectorAll(".filter-btn").forEach(function (button) {
+      button.classList.toggle("active", button.getAttribute("data-category") === category);
+    });
+    document.querySelectorAll(".sidebar-link").forEach(function (link) {
+      link.classList.toggle("sidebar-active", link.getAttribute("data-category") === category);
+    });
+  }
+
+  function renderToolResults() {
+    const query = searchInput.value.trim();
+    const queryGroups = buildQueryGroups(query);
+    let visibleCount = 0;
+
+    indexedCards.forEach(function (item) {
+      const categoryMatches = activeCategory === "all" || item.category === activeCategory;
+      const searchMatches = queryGroups.length === 0 || queryGroups.every(function (group) {
+        return group.some(function (term) { return item.text.includes(term); });
+      });
+      const visible = categoryMatches && searchMatches;
+
+      item.card.style.display = visible ? "block" : "none";
+      item.card.style.opacity = visible ? "1" : "0";
+      item.card.style.transform = visible ? "scale(1)" : "scale(0.98)";
+      if (visible) visibleCount++;
+    });
+
+    clearButton.hidden = query.length === 0;
+    toolsGrid.style.display = visibleCount > 0 ? "grid" : "none";
+    noResults.hidden = visibleCount > 0;
+
+    if (query) {
+      statusText.textContent = visibleCount + (visibleCount === 1 ? " tool found" : " tools found") + " for “" + query + "”";
+    } else {
+      statusText.textContent = "Showing " + visibleCount + " of " + totalTools + " tools";
+    }
+
+    const noResultsTitle = document.getElementById("sctNoResultsTitle");
+    const noResultsMessage = document.getElementById("sctNoResultsMessage");
+    if (noResultsTitle && noResultsMessage) {
+      noResultsTitle.textContent = query ? "No matching tools found" : "No tools in this category";
+      noResultsMessage.textContent = query
+        ? "Try a shorter keyword, a different spelling, or clear the search."
+        : "Choose another category to see more tools.";
+    }
+  }
+
+  function clearSearch() {
+    searchInput.value = "";
+    renderToolResults();
+    searchInput.focus();
+  }
+
+  searchInput.addEventListener("input", renderToolResults);
+  clearButton.addEventListener("click", clearSearch);
+  noResults.querySelector("#sctNoResultsClear").addEventListener("click", clearSearch);
+  searchInput.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && searchInput.value) clearSearch();
+  });
+
+  // Capture category clicks before the page's older filter handlers so search
+  // and category filters always work together without editing the old scripts.
+  document.addEventListener("click", function (event) {
+    const control = event.target.closest(".filter-btn, .sidebar-link");
+    if (!control) return;
+
+    const category = control.getAttribute("data-category");
+    if (!category) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+
+    activeCategory = category;
+    updateActiveCategoryUI(category);
+    renderToolResults();
+
+    if (control.classList.contains("sidebar-link")) {
+      document.getElementById("tools").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, true);
+
+  updateActiveCategoryUI("all");
+  renderToolResults();
+})();
 </script>
 </body>
 
