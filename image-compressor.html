@@ -1119,6 +1119,22 @@
             }
         };
     </script>
+
+<!-- data-csc-full-cache-register -->
+<script>
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/csc-tools/sw.js', {
+      scope: '/csc-tools/',
+      updateViaCache: 'none'
+    }).catch(function (error) {
+      console.warn('Website offline cache could not start:', error);
+    });
+  });
+})();
+</script>
+
 </body>
 
 <!-- Mirrored from https://smartcsctools.org/image-compressor.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 17:58:06 GMT -->

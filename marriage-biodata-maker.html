@@ -503,6 +503,22 @@
     function init() { if(!loadState() || !sections.length) sections=initDefaultSections(); else { sortSections(); sections.forEach(s=>sortFields(s)); } setupPhoto(); renderFormBuilder(); updateAll(); document.getElementById("addSectionBtn").onclick=addNewSection; document.getElementById("resetAllBtn").onclick=resetAll; document.getElementById("downloadPdfBtn").onclick=downloadPDF; document.getElementById("downloadImageBtn").onclick=downloadImage; document.getElementById("printBtn").onclick=printBio; document.getElementById("templateTraditional").onclick=()=>{currentTemplate="traditional"; updateAll();}; document.getElementById("templateModern").onclick=()=>{currentTemplate="modern"; updateAll();}; document.getElementById("langEnBtn").onclick=()=>{currentLang="en"; renderFormBuilder(); updateAll();}; document.getElementById("langHiBtn").onclick=()=>{currentLang="hi"; renderFormBuilder(); updateAll();}; let borderSel=document.getElementById("borderStyleSelect"); borderSel.onchange=e=>{currentBorder=e.target.value; applyBorder(); saveState();}; borderSel.value=currentBorder; applyBorder(); initFaq(); }
     init();
   </script>
+
+<!-- data-csc-full-cache-register -->
+<script>
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/csc-tools/sw.js', {
+      scope: '/csc-tools/',
+      updateViaCache: 'none'
+    }).catch(function (error) {
+      console.warn('Website offline cache could not start:', error);
+    });
+  });
+})();
+</script>
+
 </body>
 
 <!-- Mirrored from https://smartcsctools.org/marriage-biodata-maker.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 17:57:48 GMT -->

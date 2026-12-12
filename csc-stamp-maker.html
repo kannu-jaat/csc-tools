@@ -910,6 +910,22 @@ if(document.fonts){
 // extra safety re-renders in case of slow network / late font swap
 [300, 800, 1500].forEach(t => setTimeout(render, t));
 </script>
+
+<!-- data-csc-full-cache-register -->
+<script>
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/csc-tools/sw.js', {
+      scope: '/csc-tools/',
+      updateViaCache: 'none'
+    }).catch(function (error) {
+      console.warn('Website offline cache could not start:', error);
+    });
+  });
+})();
+</script>
+
 </body>
 
 <!-- Mirrored from https://smartcsctools.org/csc-stamp-maker.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 17:58:30 GMT -->

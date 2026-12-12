@@ -895,6 +895,22 @@ Calculated using Smart CSC Tools Age Calculator`;
         // Initial calculation
         calculateAge();
     </script>
+
+<!-- data-csc-full-cache-register -->
+<script>
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/csc-tools/sw.js', {
+      scope: '/csc-tools/',
+      updateViaCache: 'none'
+    }).catch(function (error) {
+      console.warn('Website offline cache could not start:', error);
+    });
+  });
+})();
+</script>
+
 </body>
 
 <!-- Mirrored from https://smartcsctools.org/age-calculator.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 17:57:59 GMT -->

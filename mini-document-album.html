@@ -190,7 +190,23 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   <script src="_aistudio-iframeda03.html?v=2f1c016a"></script></head>
   <body>
     <div id="root"></div>
-  </body>
+  
+<!-- data-csc-full-cache-register -->
+<script>
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/csc-tools/sw.js', {
+      scope: '/csc-tools/',
+      updateViaCache: 'none'
+    }).catch(function (error) {
+      console.warn('Website offline cache could not start:', error);
+    });
+  });
+})();
+</script>
+
+</body>
 
 <!-- Mirrored from https://smartcsctools.org/mini-document-album.html by HTTrack Website Copier/3.x [XR&CO], Wed, 09 Dec 2026 18:01:59 GMT -->
 </html>
