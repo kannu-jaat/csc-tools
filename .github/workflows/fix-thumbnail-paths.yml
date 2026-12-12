@@ -1,0 +1,252 @@
+name: Fix Local Thumbnail Paths
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix-thumbnails:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create backup branch
+        id: backup
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BACKUP_BRANCH="backup-before-thumbnail-fix-${GITHUB_RUN_ID}"
+          git branch "$BACKUP_BRANCH" "$GITHUB_SHA"
+          git push origin "$BACKUP_BRANCH"
+          echo "branch=$BACKUP_BRANCH" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Thumbnail path repair"
+            echo "Backup created: $BACKUP_BRANCH"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Repair only image paths whose local files exist
+        id: repair
+        run: |
+          python3 <<'PY'
+          from pathlib import Path, PurePosixPath
+          from urllib.parse import urlsplit, urlunsplit, unquote, quote
+          import html as html_lib
+          import os
+          import re
+
+          ROOT = Path.cwd().resolve()
+          IMAGE_EXTS = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.avif', '.bmp', '.ico'}
+          SKIP_DIRS = {'.git', 'node_modules', 'hts-cache'}
+
+          def is_inside_root(path: Path) -> bool:
+              try:
+                  path.resolve(strict=False).relative_to(ROOT)
+                  return True
+              except ValueError:
+                  return False
+
+          def find_file_case_insensitive(relative_path: str):
+              """Resolve a repository-relative path, correcting letter-case only when unique."""
+              parts = PurePosixPath(relative_path).parts
+              current = ROOT
+              changed_case = False
+              for part in parts:
+                  if part in ('', '.'):
+                      continue
+                  if part == '..':
+                      return None, False
+                  exact = current / part
+                  if exact.exists():
+                      current = exact
+                      continue
+                  if not current.is_dir():
+                      return None, False
+                  matches = [p for p in current.iterdir() if p.name.casefold() == part.casefold()]
+                  if len(matches) != 1:
+                      return None, False
+                  current = matches[0]
+                  changed_case = True
+              if current.is_file():
+                  return current, changed_case
+              return None, False
+
+          def image_extension(path: str) -> bool:
+              return Path(path).suffix.lower() in IMAGE_EXTS
+
+          def repair_url(raw_url: str, document: Path):
+              """Return repaired URL only if the target file is present inside this repo."""
+              original = raw_url.strip()
+              decoded = html_lib.unescape(original)
+              if not decoded or decoded.startswith(('#', 'data:', 'blob:', 'javascript:')):
+                  return None, None
+              if decoded.startswith('//'):
+                  return None, None
+
+              parts = urlsplit(decoded)
+              if parts.scheme or parts.netloc:
+                  return None, None  # Keep external URLs unchanged.
+              path = unquote(parts.path)
+              if not path or not image_extension(path):
+                  return None, None
+
+              doc_rel = document.relative_to(ROOT).as_posix()
+              doc_parent = PurePosixPath(doc_rel).parent.as_posix()
+              if doc_parent == '.':
+                  doc_parent = ''
+
+              # First honour a correct path relative to the current HTML/CSS file.
+              if path.startswith('/'):
+                  relative_to_root = path.lstrip('/')
+              else:
+                  relative_to_root = os.path.normpath(os.path.join(doc_parent, path)).replace('\\', '/')
+
+              if relative_to_root not in ('..', '.') and not relative_to_root.startswith('../'):
+                  found, case_changed = find_file_case_insensitive(relative_to_root)
+                  if found and not case_changed:
+                      return None, None
+                  if found and case_changed:
+                      actual_rel = found.relative_to(ROOT).as_posix()
+                      new_rel = os.path.relpath(actual_rel, doc_parent or '.')
+                      new_path = quote(new_rel.replace(os.sep, '/'), safe="/!$&'()*+,;=:@-._~")
+                      return urlunsplit(('', '', new_path, parts.query, parts.fragment)), None
+
+              # HTTrack saved remote hosts as root-level folders (e.g. i.ytimg.com/...)
+              # but their URLs were left as ../host/path. Try that root-level mirrored file.
+              fallback = path.lstrip('/')
+              while fallback.startswith('../'):
+                  fallback = fallback[3:]
+              while fallback.startswith('./'):
+                  fallback = fallback[2:]
+
+              found, _ = find_file_case_insensitive(fallback)
+              if found:
+                  actual_rel = found.relative_to(ROOT).as_posix()
+                  new_rel = os.path.relpath(actual_rel, doc_parent or '.')
+                  new_path = quote(new_rel.replace(os.sep, '/'), safe="/!$&'()*+,;=:@-._~")
+                  return urlunsplit(('', '', new_path, parts.query, parts.fragment)), None
+
+              return None, f'{doc_rel}: {original}'
+
+          changed_files = []
+          unresolved = []
+          changed_urls = 0
+          tag_re = re.compile(r'<(?:img|source|video)\b[^>]*>', re.IGNORECASE | re.DOTALL)
+          attr_re = re.compile(r'(?P<prefix>\b(?:src|poster)\s*=\s*)(?P<quote>["\'])(?P<value>.*?)(?P=quote)', re.IGNORECASE | re.DOTALL)
+          srcset_re = re.compile(r'(?P<prefix>\bsrcset\s*=\s*)(?P<quote>["\'])(?P<value>.*?)(?P=quote)', re.IGNORECASE | re.DOTALL)
+          css_url_re = re.compile(r'url\(\s*(?P<quote>["\']?)(?P<url>[^)"\']+)(?P=quote)\s*\)', re.IGNORECASE)
+
+          def update_tag(match, document):
+              nonlocal_dummy = None
+              tag = match.group(0)
+              def attr_sub(m):
+                  global changed_urls
+                  val = m.group('value')
+                  fixed, missing = repair_url(val, document)
+                  if missing:
+                      unresolved.append(missing)
+                  if fixed:
+                      changed_urls += 1
+                      return m.group('prefix') + m.group('quote') + html_lib.escape(fixed, quote=False) + m.group('quote')
+                  return m.group(0)
+              tag = attr_re.sub(attr_sub, tag)
+
+              def srcset_sub(m):
+                  global changed_urls
+                  value = m.group('value')
+                  entries = []
+                  any_change = False
+                  # Standard srcset entries are comma-separated: URL followed by optional descriptor.
+                  for entry in value.split(','):
+                      bits = entry.strip().split()
+                      if not bits:
+                          entries.append(entry)
+                          continue
+                      fixed, missing = repair_url(bits[0], document)
+                      if missing:
+                          unresolved.append(missing)
+                      if fixed:
+                          bits[0] = fixed
+                          changed_urls += 1
+                          any_change = True
+                      entries.append(' '.join(bits))
+                  if any_change:
+                      return m.group('prefix') + m.group('quote') + html_lib.escape(', '.join(entries), quote=False) + m.group('quote')
+                  return m.group(0)
+              tag = srcset_re.sub(srcset_sub, tag)
+              return tag
+
+          def update_css_urls(text, document):
+              def sub(m):
+                  global changed_urls
+                  fixed, missing = repair_url(m.group('url').strip(), document)
+                  if missing:
+                      unresolved.append(missing)
+                  if fixed:
+                      changed_urls += 1
+                      q = m.group('quote')
+                      return 'url(' + q + fixed + q + ')'
+                  return m.group(0)
+              return css_url_re.sub(sub, text)
+
+          for file in ROOT.rglob('*'):
+              if not file.is_file() or any(part in SKIP_DIRS for part in file.relative_to(ROOT).parts):
+                  continue
+              suffix = file.suffix.lower()
+              if suffix not in {'.html', '.htm', '.css'}:
+                  continue
+              try:
+                  text = file.read_text(encoding='utf-8')
+              except UnicodeDecodeError:
+                  continue
+              original_text = text
+              if suffix in {'.html', '.htm'}:
+                  text = tag_re.sub(lambda m: update_tag(m, file), text)
+              text = update_css_urls(text, file)
+              if text != original_text:
+                  file.write_text(text, encoding='utf-8')
+                  changed_files.append(file.relative_to(ROOT).as_posix())
+
+          report = Path('/tmp/thumbnail-path-report.txt')
+          report.write_text(
+              'Files changed: ' + str(len(changed_files)) + '\n' +
+              'Image URL paths repaired: ' + str(changed_urls) + '\n\n' +
+              'Changed files:\n' + ('\n'.join(changed_files) or '(none)') +
+              '\n\nLocal image paths still missing (not changed):\n' +
+              ('\n'.join(sorted(set(unresolved))) or '(none found)'),
+              encoding='utf-8'
+          )
+          print(report.read_text(encoding='utf-8'))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              summary.write('## Repair report\n\n')
+              summary.write(f'- Files changed: **{len(changed_files)}**\n')
+              summary.write(f'- Image paths repaired: **{changed_urls}**\n')
+              summary.write(f'- Local image paths still missing: **{len(set(unresolved))}**\n\n')
+              summary.write('The workflow changes a URL only when the corresponding image file exists in the repository. External URLs and missing files are left unchanged.\n\n')
+              summary.write('<details><summary>Full report</summary>\n\n```text\n')
+              summary.write(report.read_text(encoding='utf-8'))
+              summary.write('\n```\n</details>\n')
+          PY
+
+      - name: Commit repaired paths
+        run: |
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Fix local thumbnail image paths for GitHub Pages"
+            git push origin HEAD:${GITHUB_REF_NAME}
+          else
+            echo "No repository-backed image path fixes were needed."
+            echo "No files changed, so no commit was created." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload repair report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: thumbnail-path-repair-report
+          path: /tmp/thumbnail-path-report.txt
+          if-no-files-found: ignore
