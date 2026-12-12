@@ -1,0 +1,66 @@
+name: Fix Website Root (with Backup)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix-website-root:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Create safety backup branch
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ ! -f "smartcsctools.org/index.html" ]; then
+            echo "ERROR: smartcsctools.org/index.html was not found. Nothing was changed."
+            exit 1
+          fi
+
+          if git ls-remote --exit-code --heads origin backup-before-pages-root-fix >/dev/null 2>&1; then
+            echo "ERROR: backup-before-pages-root-fix already exists. It was not overwritten."
+            echo "Delete that backup branch in GitHub only after you no longer need it, then run again."
+            exit 1
+          fi
+
+          git push origin HEAD:refs/heads/backup-before-pages-root-fix
+          echo "Safety backup created: backup-before-pages-root-fix"
+
+      - name: Move website contents to repository root
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # Copy everything, including hidden files, while preserving subfolders.
+          cp -a smartcsctools.org/. .
+          rm -rf smartcsctools.org
+          touch .nojekyll
+
+          test -f index.html || {
+            echo "ERROR: index.html is not present in the repository root after copy."
+            exit 1
+          }
+
+      - name: Commit and push changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Move website files to repository root for GitHub Pages"
+            git push origin HEAD:${{ github.event.repository.default_branch }}
+          fi
