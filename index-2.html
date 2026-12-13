@@ -198,7 +198,7 @@
     }
     </script>
 
-    <script src="https://cdn.tailwindcss.com/"></script>
+    
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
 
@@ -3990,15 +3990,7 @@ document.querySelectorAll('.video-card').forEach(function(card) {
 <!-- data-csc-full-cache-register -->
 <script>
 (function () {
-  if (!('serviceWorker' in navigator)) return;
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/csc-tools/sw.js', {
-      scope: '/csc-tools/',
-      updateViaCache: 'none'
-    }).catch(function (error) {
-      console.warn('Website offline cache could not start:', error);
-    });
-  });
+  );
 })();
 </script>
 

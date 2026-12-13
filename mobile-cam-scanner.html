@@ -79,7 +79,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 
-<script src="../cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 
 <style>
   :root{
@@ -1334,15 +1334,7 @@ $('newScanBtn2').addEventListener('click', resetAll);
 <!-- data-csc-full-cache-register -->
 <script>
 (function () {
-  if (!('serviceWorker' in navigator)) return;
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/csc-tools/sw.js', {
-      scope: '/csc-tools/',
-      updateViaCache: 'none'
-    }).catch(function (error) {
-      console.warn('Website offline cache could not start:', error);
-    });
-  });
+  );
 })();
 </script>
 

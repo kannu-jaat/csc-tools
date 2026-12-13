@@ -712,7 +712,7 @@ input, textarea, select{ -webkit-user-select:text; user-select:text; }
   </div>
 </footer>
 
-<script src="../cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+
 <script type="module">
 /* ============================================================
    Passport Photo Maker — SmartCSCTools
@@ -1426,15 +1426,7 @@ document.addEventListener("keydown", (e) => {
 <!-- data-csc-full-cache-register -->
 <script>
 (function () {
-  if (!('serviceWorker' in navigator)) return;
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/csc-tools/sw.js', {
-      scope: '/csc-tools/',
-      updateViaCache: 'none'
-    }).catch(function (error) {
-      console.warn('Website offline cache could not start:', error);
-    });
-  });
+  );
 })();
 </script>
 

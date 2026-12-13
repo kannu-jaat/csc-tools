@@ -41,11 +41,11 @@
     }
     </script>
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
     <!-- jsPDF -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
     <script>
     /* ---------------------------------------------------------------------------
        OpenCV loader
@@ -2018,15 +2018,7 @@
 <!-- data-csc-full-cache-register -->
 <script>
 (function () {
-  if (!('serviceWorker' in navigator)) return;
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/csc-tools/sw.js', {
-      scope: '/csc-tools/',
-      updateViaCache: 'none'
-    }).catch(function (error) {
-      console.warn('Website offline cache could not start:', error);
-    });
-  });
+  );
 })();
 </script>
 

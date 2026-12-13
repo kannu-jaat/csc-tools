@@ -7,15 +7,7 @@
 <!-- data-csc-full-cache-register -->
 <script>
 (function () {
-  if (!('serviceWorker' in navigator)) return;
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/csc-tools/sw.js', {
-      scope: '/csc-tools/',
-      updateViaCache: 'none'
-    }).catch(function (error) {
-      console.warn('Website offline cache could not start:', error);
-    });
-  });
+  );
 })();
 </script>
 

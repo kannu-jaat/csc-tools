@@ -39,7 +39,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com/" />
     
     <!-- Stylesheets -->
-    <script src="https://cdn.tailwindcss.com/"></script>
+    
     <link rel="stylesheet" href="../cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
     <link rel="stylesheet" href="../cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css" />
     
@@ -680,7 +680,7 @@
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2"></div>
 
     <!-- Scripts -->
-    <script src="../cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"></script>
+    
     
     <script>
         document.addEventListener("DOMContentLoaded", function() {
@@ -1122,15 +1122,7 @@
 <!-- data-csc-full-cache-register -->
 <script>
 (function () {
-  if (!('serviceWorker' in navigator)) return;
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/csc-tools/sw.js', {
-      scope: '/csc-tools/',
-      updateViaCache: 'none'
-    }).catch(function (error) {
-      console.warn('Website offline cache could not start:', error);
-    });
-  });
+  );
 })();
 </script>
 

@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com/">
     
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com/"></script>
+    
     
     <!-- Font Awesome -->
     <link rel="stylesheet" href="../cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -38,13 +38,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
     
     <!-- PDF.js -->
-    <script src="../cdnjs.cloudflare.com/ajax/libs/pdf.js/2.9.359/pdf.min.js"></script>
+    
     
     <!-- Mammoth.js for Word to HTML with perfect formatting -->
-    <script src="../cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
+    
     
     <!-- html2pdf.js for perfect PDF generation -->
-    <script src="../cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
     
     <style>
         * {
@@ -1035,15 +1035,7 @@
 <!-- data-csc-full-cache-register -->
 <script>
 (function () {
-  if (!('serviceWorker' in navigator)) return;
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/csc-tools/sw.js', {
-      scope: '/csc-tools/',
-      updateViaCache: 'none'
-    }).catch(function (error) {
-      console.warn('Website offline cache could not start:', error);
-    });
-  });
+  );
 })();
 </script>
 

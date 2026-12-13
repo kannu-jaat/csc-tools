@@ -19,19 +19,19 @@
     <meta property="og:type" content="website">
     
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com/"></script>
+    
     
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="../cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- html2canvas for image export -->
-    <script src="../cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
     
     <!-- jspdf for PDF generation -->
-    <script src="../cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
     
     <!-- EXIF.js for image orientation detection -->
-    <script src="../cdnjs.cloudflare.com/ajax/libs/exif-js/2.3.0/exif.js"></script>
+    
     
     <style>
         /*=========== CUSTOM STYLES ===========*/
@@ -2595,15 +2595,7 @@
 <!-- data-csc-full-cache-register -->
 <script>
 (function () {
-  if (!('serviceWorker' in navigator)) return;
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/csc-tools/sw.js', {
-      scope: '/csc-tools/',
-      updateViaCache: 'none'
-    }).catch(function (error) {
-      console.warn('Website offline cache could not start:', error);
-    });
-  });
+  );
 })();
 </script>
 
