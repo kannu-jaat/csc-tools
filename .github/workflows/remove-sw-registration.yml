@@ -1,0 +1,145 @@
+name: Remove Service Worker Registration
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  remove-registration:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create backup branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BACKUP_BRANCH="backup-before-sw-unregister-${GITHUB_RUN_ID}"
+          git push origin "HEAD:refs/heads/${BACKUP_BRANCH}"
+          echo "Backup created: ${BACKUP_BRANCH}"
+
+      - name: Remove Service Worker registration snippets
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          changed = []
+          remaining = []
+
+          def remove_registration_blocks(text):
+              original = text
+              ranges = []
+
+              # Find serviceWorker feature-detection if-blocks and remove only
+              # those blocks that actually contain a register() call.
+              pattern = re.compile(
+                  r'if\s*\([^{}]*serviceWorker[^{}]*\)\s*\{',
+                  re.IGNORECASE
+              )
+              for match in pattern.finditer(text):
+                  brace_start = match.end() - 1
+                  depth = 0
+                  quote = None
+                  escape = False
+                  end = None
+
+                  for i in range(brace_start, len(text)):
+                      ch = text[i]
+                      if quote:
+                          if escape:
+                              escape = False
+                          elif ch == '\\':
+                              escape = True
+                          elif ch == quote:
+                              quote = None
+                          continue
+                      if ch in ("'", '"', '`'):
+                          quote = ch
+                      elif ch == '{':
+                          depth += 1
+                      elif ch == '}':
+                          depth -= 1
+                          if depth == 0:
+                              end = i + 1
+                              break
+
+                  if end is not None:
+                      block = text[match.start():end]
+                      if re.search(
+                          r'navigator\s*\.\s*serviceWorker\s*\.\s*register\s*\(',
+                          block,
+                          re.IGNORECASE
+                      ):
+                          ranges.append((match.start(), end))
+
+              for begin, finish in reversed(ranges):
+                  text = text[:begin] + text[finish:]
+
+              # Remove standalone register() statements, preserving other code.
+              text = re.sub(
+                  r'navigator\s*\.\s*serviceWorker\s*\.\s*register\s*\([^;]*\)\s*;',
+                  '',
+                  text,
+                  flags=re.IGNORECASE
+              )
+
+              # Remove script elements only if empty after the edits.
+              text = re.sub(
+                  r'<script\b[^>]*>\s*</script\s*>',
+                  '',
+                  text,
+                  flags=re.IGNORECASE
+              )
+              return text, text != original
+
+          for path in Path('.').rglob('*'):
+              if not path.is_file() or path.suffix.lower() not in ('.html', '.htm'):
+                  continue
+              if '.git' in path.parts or '.github' in path.parts:
+                  continue
+
+              try:
+                  original = path.read_text(encoding='utf-8')
+              except UnicodeDecodeError:
+                  print(f"Skipped non-UTF8 file: {path}")
+                  continue
+
+              updated, did_change = remove_registration_blocks(original)
+              if did_change:
+                  path.write_text(updated, encoding='utf-8')
+                  changed.append(str(path))
+
+              if re.search(r'navigator\s*\.\s*serviceWorker\s*\.\s*register\s*\(', updated, re.I):
+                  remaining.append(str(path))
+
+          print("Changed HTML files:")
+          for name in changed:
+              print(" -", name)
+          print(f"Total changed: {len(changed)}")
+
+          if remaining:
+              print("\nWARNING: Possible registration calls remain in:")
+              for name in remaining:
+                  print(" -", name)
+              print("Review these files manually; no automatic broad script deletion was attempted.")
+          PY
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html' '*.htm'
+          if git diff --cached --quiet; then
+            echo "No Service Worker registration snippets found. Nothing to commit."
+          else
+            git commit -m "Remove service worker registration from HTML pages"
+            git push
+          fi
